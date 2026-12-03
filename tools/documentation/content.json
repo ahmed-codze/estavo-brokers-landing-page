@@ -38,7 +38,7 @@
       {
         "type": "code",
         "label": "Run the Estavo wizard",
-        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-1.0.0.tgz"
+        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-1.0.1.tgz"
       },
       {
         "type": "html",
@@ -47,7 +47,7 @@
       {
         "type": "code",
         "label": "Verify an installed connection",
-        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-1.0.0.tgz doctor"
+        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-1.0.1.tgz doctor"
       },
       {
         "type": "html",
