@@ -28,6 +28,34 @@
     ]
   },
   {
+    "id": "wizard",
+    "title": "Connect your AI coding agent",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Run the Estavo wizard inside the repository where you want to implement the integration. Requires Node.js 20 or newer. Your Estavo administrator must allow wizard/MCP discovery for the integration.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Run the Estavo wizard",
+        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-1.0.0.tgz"
+      },
+      {
+        "type": "html",
+        "html": "<ol><li>Select Claude Code, Codex, Cursor, VS Code/Copilot or generic MCP.</li><li>Paste your one-time Estavo credential link into the hidden terminal prompt. The wizard reveals it once; do not also consume it on the View key page. If already revealed, enter the API key and account UUID instead. Never paste private credentials into the AI chat.</li><li>The wizard validates access, stores backend credentials in a private git-ignored file, preserves other MCP entries and writes <code>ESTAVO_INTEGRATION.md</code>.</li><li>Restart/reload your coding agent, approve the Estavo MCP connection and send the implementation prompt printed by the wizard. Your agent reads the live subscription, gets the relevant guides/contracts and implements enabled workflows using its repository tools.</li><li>Let the agent run tests/build. Review any remaining production secrets, receiver registration, schedule activation or website setup before launching.</li></ol><p>The command also accepts <code>mcp add</code>. Use <code>--agent codex --run-agent</code> or <code>--agent claude --run-agent</code> to launch an installed CLI interactively with its normal approvals. Editor agents use their own chat. Generic MCP is provided for other compatible clients; tools without MCP or code-editing support need manual setup.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Verify an installed connection",
+        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-1.0.0.tgz doctor"
+      },
+      {
+        "type": "html",
+        "html": "<p>The MCP exposes four read-only onboarding tools: <code>estavo_profile</code>, <code>estavo_guide</code>, <code>estavo_contract</code> and <code>estavo_verify_connection</code>, plus the <code>implement_estavo</code> prompt. They do not grant subscriptions, submit media jobs or change business records. The API checks the current account on every call; your agent should refresh the profile before implementation and verification.</p><p>If setup fails after revealing a one-time link, credentials stay in the protected recovery file. Rerun the wizard with <code>--recover</code> in the same repository. If a previous setup exists, use doctor; replacement is never implicit. A lost/invalid link needs a replacement from Estavo.</p><div class=\"note\"><p><strong>Install and implement are separate checks.</strong> A connected MCP gives your agent the API knowledge. Your coding agent still needs repository access and its normal tool approvals to write and test your app. Production credentials must be supplied securely to your backend; do not include the <code>.estavo</code> folder in frontend bundles.</p></div>"
+      }
+    ]
+  },
+  {
     "id": "authentication",
     "title": "Authentication & access",
     "blocks": [
