@@ -30,3 +30,27 @@ For a local page preview, serve this directory over HTTP. Override the loader's 
 ## Daily examples across the landing pages
 
 The 32 current marketing pages preserve their approved artwork. Daily visual injection is disabled after a layout regression; the cached feed infrastructure remains available but is not displayed. Home sources now live in `tools/home/`; use `npm run build` after editing them or service templates. See [the contract, security boundaries, validation and activation runbook](docs/daily-content.md). The daily API, atomic publisher and timer are implemented; production activation is a separate deployment step.
+
+## Partner integration documentation
+
+`https://estavo-brokers.com/documentation` serves the standalone English partner
+API guide. It is intentionally absent from navigation and the sitemap and uses
+`noindex,nofollow`; anyone with the URL can read it. There are no real account
+credentials or customer records in the guide and no API request console.
+
+Edit `tools/documentation/content.json` and `documentation/documentation.css` or
+`documentation/documentation.js`, then run `npm run docs:build`. The build writes
+static HTML and fingerprints CSS/JS query strings for the existing long cache.
+The page remains readable without JavaScript; JavaScript adds search and copy.
+Run `npm test` before publishing. The existing daily publisher copies this
+standalone directory without adding it to marketing routes or navigation.
+
+API contract copies were reviewed against API commit
+`e4fdc99320d268c6732f35e990174e4026c2339c`. Refresh
+`documentation/downloads/platform.openapi.json` from the API's
+`docs/integrations/partner-platform.openapi.json` and the resale body schema
+from `docs/integrations/inventory-delivery/resale/request.schema.json` when the
+contract changes (use the generic Estavo title for the latter). Keep provider
+management keys, deployment instructions and partner-specific data out of the
+public guide. Source behavior comes from the v1 routes, platform schemas,
+service configuration and tracking wrapper; downloads state their own scope.
