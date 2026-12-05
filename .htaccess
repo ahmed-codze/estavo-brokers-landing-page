@@ -15,6 +15,9 @@ Redirect 301 /roi/en.html /market/en.html
 RedirectMatch 301 ^/roi/?$ /market/
 Redirect 301 /pricing/en.html /websites/en.html
 RedirectMatch 301 ^/pricing/?$ /websites/
+# Broker network page removed from public copy (owner, 5 Dec 2026)
+Redirect 301 /listings/en.html /websites/en.html
+RedirectMatch 301 ^/listings/?$ /websites/
 
 # ── Security headers ──────────────────────────────────────────────────────────
 <IfModule mod_headers.c>

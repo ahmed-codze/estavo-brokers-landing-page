@@ -90,14 +90,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://estavo-brokers.com/listings/</loc>
-    <xhtml:link rel="alternate" hreflang="ar" href="https://estavo-brokers.com/listings/" />
-    <xhtml:link rel="alternate" hreflang="en" href="https://estavo-brokers.com/listings/en.html" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://estavo-brokers.com/listings/" />
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://estavo-brokers.com/meta/</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="https://estavo-brokers.com/meta/" />
     <xhtml:link rel="alternate" hreflang="en" href="https://estavo-brokers.com/meta/en.html" />

@@ -21,13 +21,13 @@
       "key": "home",
       "ar": {
         "nav": "إستاڤو",
-        "title": "إستاڤو | بيانات وأدوات للبروكر وموقع عقاري باسمك",
-        "description": "بيانات المشاريع وخطط الدفع، أخبار السوق، Brokers AI وعروض PDF للبروكرز في مصر، وموقع عقاري باسمك من Estavo Sites"
+        "title": "إستاڤو | السوق، موقعك ووحداتك، ونشاط عملاءك",
+        "description": "للبروكر في مصر: مشاريع وخطط دفع المطورين، موقع باسمك عليه وحداتك الريسيل، ونشاط كل عميل على اللينك اللي بعتهوله، مجانا ومن غير نسبة من عمولتك"
       },
       "en": {
         "nav": "Estavo",
-        "title": "Estavo | Property data, broker tools and your branded website",
-        "description": "Search property data, compare payment plans, follow market news and create branded PDF offers, with Estavo Sites for your property website"
+        "title": "Estavo | The market, your website and units, and client activity",
+        "description": "For brokers in Egypt: developers' projects and payment plans, a website under your name with your resale units, and what each client viewed on the link you sent, free with no cut of your commission"
       },
       "in_header": false
     },
@@ -37,15 +37,15 @@
       "canonical_to": "/market/",
       "ar": {
         "nav": "بيانات السوق",
-        "title": "بيانات السوق وأدوات البروكر في Estavo Market",
+        "title": "بيانات السوق وأدوات البروكر | إستاڤو",
         "blurb": "بيانات العقارات وطريقة متابعتها",
-        "description": "بيانات المشاريع ونماذج الوحدات وخطط الدفع موجودة في Estavo Market، مع البحث والمقارنة وBrokers AI وعروض PDF مجانا حاليا"
+        "description": "بيانات المشاريع ونماذج الوحدات وخطط الدفع في السوق على إستاڤو، مع البحث والمقارنة ومساعد البروكر وعروض PDF مجانا"
       },
       "en": {
         "nav": "Market data",
-        "title": "Market data and broker tools in Estavo Market",
+        "title": "Market data and broker tools | Estavo",
         "blurb": "Property data and how it is maintained",
-        "description": "Find project, unit-type and payment-plan data in Estavo Market, with search, comparison, Brokers AI and branded PDF offers free for now"
+        "description": "Find project, unit-type and payment-plan data on Estavo, with search, comparison, the broker assistant and branded PDF offers, free"
       },
       "in_header": false,
       "in_solutions": false
@@ -54,16 +54,16 @@
       "path": "/market/",
       "key": "market",
       "ar": {
-        "nav": "Estavo Market",
-        "title": "Estavo Market | بيانات المشاريع وخطط الدفع للبروكرز",
+        "nav": "السوق",
+        "title": "السوق على إستاڤو | بيانات المشاريع وخطط الدفع للبروكرز",
         "blurb": "ادخل سوق العقارات للبروكر",
-        "description": "دور وقارن بين المشاريع وخطط الدفع، اسأل Brokers AI وجهز عرض PDF باسمك، مجانا بالكامل حاليا ومن غير نسبة من عمولتك"
+        "description": "دور وقارن بين المشاريع وخطط الدفع، اسأل مساعد البروكر وجهز عرض PDF باسمك، مجانا ومن غير نسبة من عمولتك"
       },
       "en": {
-        "nav": "Estavo Market",
-        "title": "Estavo Market | Project data and payment plans for brokers",
+        "nav": "The market",
+        "title": "The market on Estavo | Project data and payment plans for brokers",
         "blurb": "Enter the property marketplace for brokers",
-        "description": "Search projects, compare payment plans, ask Brokers AI and prepare branded PDF offers, completely free for now with no cut of your commission"
+        "description": "Search projects, compare payment plans, ask the broker assistant and prepare branded PDF offers, free with no cut of your commission"
       },
       "in_header": false,
       "in_solutions": true
@@ -74,12 +74,12 @@
       "ar": {
         "nav": "المطورين",
         "title": "المطورين العقاريين ومشاريعهم وأخبارهم | إستاڤو",
-        "description": "ابحث عن المطور وراجع مشاريعه وأخباره وبيانات مبيعاته لما تكون متاحة، من حسابك المجاني على Estavo Market"
+        "description": "ابحث عن المطور وراجع مشاريعه وأخباره وبيانات مبيعاته لما تكون متاحة، من حسابك المجاني على إستاڤو"
       },
       "en": {
         "nav": "Developers",
         "title": "Developer profiles, projects and news in Egypt | Estavo",
-        "description": "Search developer profiles, projects and news, with sales-team contacts where available, through your free Estavo Market account"
+        "description": "Search developer profiles, projects and news, with sales-team contacts where available, through your free Estavo account"
       },
       "in_header": true,
       "in_solutions": false
@@ -120,14 +120,14 @@
       "path": "/broker-ai/",
       "key": "broker-ai",
       "ar": {
-        "nav": "اسأل إستاڤو",
-        "title": "Brokers AI | مساعدك في البحث والمقارنة وعروض PDF",
-        "description": "اكتب ريكويست العميل، قارن المشاريع واحسب الأقساط بافتراضات واضحة وجهز عرض PDF باسمك من بيانات Estavo Market، مجانا بالكامل حاليا"
+        "nav": "مساعد البروكر",
+        "title": "مساعد البروكر | البحث والمقارنة وعروض PDF",
+        "description": "اكتب ريكويست العميل، قارن المشاريع واحسب الأقساط بافتراضات واضحة وجهز عرض PDF باسمك من بيانات السوق على إستاڤو، مجانا"
       },
       "en": {
-        "nav": "Ask Estavo",
-        "title": "Brokers AI | Search, compare and prepare branded offers",
-        "description": "Find projects for a client request, compare options, calculate installments with stated assumptions and prepare a branded PDF in Estavo Market"
+        "nav": "Broker assistant",
+        "title": "Broker assistant | Search, compare and prepare branded offers",
+        "description": "Find projects for a client request, compare options, calculate installments with stated assumptions and prepare a branded PDF, free"
       },
       "in_header": true,
       "in_solutions": false
@@ -136,16 +136,16 @@
       "path": "/websites/",
       "key": "websites",
       "ar": {
-        "nav": "موقع باسمك",
-        "title": "موقع عقاري باسمك للبروكر المستقل | Estavo Sites",
-        "blurb": "موقع عقاري باسمك، مليان ببيانات السوق وعقاراتك الخاصة",
-        "description": "اعرض مشاريع المدن ضمن باقتك وعقاراتك الخاصة على موقع باسمك ورقمك، عاين الموقع وحدد نطاق التفعيل والخدمات المناسبة ليك"
+        "nav": "موقعك ووحداتك",
+        "title": "موقعك باسمك ببلاش، ووحداتك عليه | إستاڤو",
+        "blurb": "موقع باسمك، عليه وحداتك وتعرف منه نشاط عملاءك",
+        "description": "موقع عقاري باسمك ببلاش: اعرض وحداتك الريسيل عليه، ابعت لعميلك الوحدة من لينكك بدل الـ Screenshots، واعرف هو اتفرج على إيه"
       },
       "en": {
-        "nav": "Branded website",
-        "title": "Your branded property website | Estavo Sites",
-        "blurb": "A property website under your name, already filled with market data and your own listings",
-        "description": "Present projects from your selected cities and your own listings under your brand, preview your website and choose its scope and optional services"
+        "nav": "Your website & units",
+        "title": "Your own property website, free, with your units | Estavo",
+        "blurb": "A website under your name, with your units and your clients’ activity",
+        "description": "A free property website under your name: show your resale units, send each unit from your own link instead of screenshots, and see what the client viewed"
       },
       "in_header": false,
       "in_solutions": true
@@ -154,16 +154,16 @@
       "path": "/ai/",
       "key": "ai",
       "ar": {
-        "nav": "Client AI",
-        "title": "مساعد AI لزوار موقعك العقاري | Estavo Sites",
+        "nav": "مساعد موقعك",
+        "title": "مساعد لزوار موقعك العقاري | إستاڤو",
         "blurb": "مساعد لعملاء موقعك",
-        "description": "خلي زوار موقعك يسألوا ويقارنوا من العقارات اللي بتعرضها، Client AI يعمل بهوية موقعك وضمن بياناته حسب باقتك"
+        "description": "خلي زوار موقعك يسألوا ويقارنوا من العقارات اللي بتعرضها، المساعد يرد بهوية موقعك ومن بياناته بس"
       },
       "en": {
-        "nav": "Client AI",
-        "title": "Client AI for your property website | Estavo Sites",
-        "blurb": "An assistant for your website buyers",
-        "description": "Help visitors search, ask and compare within the properties on your website, with Client AI under your brand and subject to your site plan"
+        "nav": "Website assistant",
+        "title": "An assistant for your property website visitors | Estavo",
+        "blurb": "An assistant for your website visitors",
+        "description": "Help visitors search, ask and compare within the properties on your website, with an assistant under your brand that answers only from your site"
       },
       "in_header": false,
       "in_solutions": true
@@ -190,16 +190,16 @@
       "path": "/marketing/",
       "key": "marketing",
       "ar": {
-        "nav": "العملاء والتسويق",
-        "title": "فهم ريكويست العميل قبل المتابعة | Estavo Sites",
-        "blurb": "اعرف ريكويست العميل قبل المكالمة",
-        "description": "راجع تفضيلات العميل وأسئلته اللي شاركها على موقعك جنب المشاريع اللي فتحها، وجهز متابعة مبنية على المعلومات المتاحة"
+        "nav": "نشاط عملاءك",
+        "title": "نشاط عملاءك على موقعك | إستاڤو",
+        "blurb": "اعرف كل عميل اتفرج على إيه",
+        "description": "الواتساب بيقولك العميل شاف بس، موقعك بيقولك فتح إيه ورجع كام مرة وبص على خطة الدفع ولا لأ، مجانا"
       },
       "en": {
-        "nav": "Buyers & marketing",
-        "title": "Buyer context for your next follow-up | Estavo Sites",
-        "blurb": "Know the request before you call",
-        "description": "Review buyer preferences and questions shared on your website alongside the projects viewed, then prepare a follow-up using the available context"
+        "nav": "Client activity",
+        "title": "Your clients’ activity on your website | Estavo",
+        "blurb": "See what each client viewed",
+        "description": "WhatsApp only tells you the client saw it; your website shows what they opened, how often they came back and whether they checked the payment plan, free"
       },
       "in_header": false,
       "in_solutions": true
@@ -209,33 +209,15 @@
       "key": "meta",
       "ar": {
         "nav": "ربط Meta",
-        "title": "ربط أحداث موقعك العقاري بحساب Meta | Estavo Sites",
+        "title": "ربط أحداث موقعك العقاري بحساب Meta | إستاڤو",
         "blurb": "ابعت تفاعلات موقعك لحسابك على Meta",
         "description": "وصل الأحداث المدعومة والمسموح بيها من موقعك لحساب Meta، مع تحكمك في الصلاحيات واحتفاظ فريقك بقرارات الحملات والميزانية"
       },
       "en": {
         "nav": "Meta connection",
-        "title": "Connect property website events to Meta | Estavo Sites",
+        "title": "Connect property website events to Meta | Estavo",
         "blurb": "Send website events to your Meta account",
         "description": "Send supported, permitted property website events to your Meta account, while your team controls permissions, campaign decisions and budget"
-      },
-      "in_header": false,
-      "in_solutions": true
-    },
-    {
-      "path": "/listings/",
-      "key": "listings",
-      "ar": {
-        "nav": "عقاراتك الخاصة",
-        "title": "اعرض وحداتك وتعاون مع شبكة البروكرز | Estavo Sites",
-        "blurb": "من موقعك لشبكة البروكرز",
-        "description": "ضيف وحداتك على موقعك وحدد العمولة وفعل توزيع وحدات إعادة البيع المؤهلة على شبكة إستاڤو، والتواصل والتفاوض يفضلوا معاك"
-      },
-      "en": {
-        "nav": "Your own listings",
-        "title": "List your properties and connect with brokers | Estavo Sites",
-        "blurb": "From your site to the broker network",
-        "description": "Add listings to your website, set the commission and distribute eligible resale properties through Estavo’s broker network, while handling the negotiation"
       },
       "in_header": false,
       "in_solutions": true
@@ -261,13 +243,13 @@
       "key": "enterprise",
       "ar": {
         "nav": "للشركات",
-        "title": "موقع عقاري لشركة الوساطة وفريقها | Estavo Sites",
-        "description": "موقع ببراند شركتك يجمع مشاريع المدن المختارة وعقارات الشركة وأدوار الفريق، التكلفة حسب الأعضاء والمدن والخدمات"
+        "title": "موقع عقاري لشركة الوساطة وفريقها | إستاڤو",
+        "description": "موقع ببراند شركتك ووحداتها وأدوار الفريق ببلاش، وتدفع بس لو عايزين مشاريع السوق الأولي للمدن اللي تختاروها محدثة على موقعكم"
       },
       "en": {
         "nav": "For companies",
-        "title": "A property website for your brokerage and team | Estavo Sites",
-        "description": "Bring selected city projects, company listings and team roles together on your brokerage website, with costs based on members, cities and optional services"
+        "title": "A property website for your brokerage and team | Estavo",
+        "description": "A website under your company brand with its units and team roles, free; you pay only to keep the primary market of your chosen cities updated on your site"
       },
       "in_header": true,
       "in_solutions": false
@@ -278,12 +260,12 @@
       "ar": {
         "nav": "أمثلة وتجارب",
         "title": "أمثلة البحث والمقارنة والموقع العقاري | إستاڤو",
-        "description": "شوف أمثلة Estavo Market للبحث والمقارنة وعروض PDF، وراجع شكل موقع البروكر أو شركة الوساطة قبل ما تختار البداية"
+        "description": "شوف أمثلة البحث والمقارنة وعروض PDF في السوق على إستاڤو، وراجع شكل موقع البروكر أو شركة الوساطة"
       },
       "en": {
         "nav": "Examples",
         "title": "Search, comparison and branded website examples | Estavo",
-        "description": "Explore Estavo Market search, comparison and PDF examples, then review individual and company website options before choosing where to start"
+        "description": "Explore search, comparison and PDF examples on Estavo, then review broker and company website examples"
       },
       "in_header": false,
       "in_solutions": false

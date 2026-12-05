@@ -39,16 +39,16 @@ const route = (r, lang) => (lang === 'ar' ? r : r.replace(/\/$/, '/en.html'));
 
 for (const [file, L] of [
     ['index.html', {
-        lang: 'ar', start: 'تصفح السوق مجانا', explore: 'اكتشف إستاڤو', website: 'اعمل موقعك', example: 'مثال توضيحي',
-        eyebrow: 'إستاڤو · مجتمع البروكرز في مصر', h1: ['داتا السوق وأدوات البروكر', 'عشان ترد على عميلك بوضوح'],
+        lang: 'ar', start: 'تصفح السوق مجانا', explore: 'اعمل موقعك ببلاش', website: 'اعمل موقعك ببلاش', example: 'مثال توضيحي',
+        eyebrow: 'إستاڤو · مجتمع البروكرز المحترفين في مصر', h1: ['اشتغل زي', 'البروكرز المحترفين'],
         tabs: ['جديد السوق', 'طلب عميل', 'كاش ولا تقسيط؟', 'الوظائف', 'ألعاب وتحديات'],
-        free: /مجاني بالكامل حاليا/, noCut: /من غير نسبة من عمولتك/, leadCap: 140,
+        free: /مجانا/, noCut: /من غير نسبة من عمولتك/, leadCap: 140,
     }],
     ['en.html', {
-        lang: 'en', start: 'Open Estavo Market free', explore: 'Explore Estavo', website: 'Create your website', example: 'Example',
-        eyebrow: 'Estavo · The broker community in Egypt', h1: ['Market data and broker tools', 'for a clearer client reply'],
+        lang: 'en', start: 'Open the market free', explore: 'Create your free website', website: 'Create your free website', example: 'Example',
+        eyebrow: 'Estavo · The professional broker community in Egypt', h1: ['Work like', 'a professional broker'],
         tabs: ['Market news', 'Client request', 'Cash or installments?', 'Jobs', 'Games & challenges'],
-        free: /completely free for now/i, noCut: /No cut of your commission/, leadCap: 170,
+        free: /\bfree\b/i, noCut: /No cut of your commission/, leadCap: 170,
     }],
 ]) {
     const ar = L.lang === 'ar';
@@ -97,7 +97,7 @@ for (const [file, L] of [
         assert.deepEqual(spans, L.h1, 'two lines; the second carries the gradient');
         const lead = text(hero.querySelector('.es-home-lead'));
         assert.ok(lead.length <= L.leadCap, `hero lead is ${lead.length} chars (about two lines)`);
-        assert.match(lead, ar ? /المشاريع.*خطط الدفع.*أخبار السوق.*Brokers AI.*Estavo Sites/ : /projects.*payment plans.*market news.*Brokers AI.*branded offers.*website/);
+        assert.match(lead, ar ? /خطط دفع المطورين.*وحداتك.*موقع باسمك.*لينكك.*صور وحداتك/ : /projects and payment plans.*units.*own website.*client viewed.*photos/);
 
         const links = [...hero.querySelectorAll('.es-home-actions a')];
         assert.equal(links.length, 2);
@@ -107,8 +107,9 @@ for (const [file, L] of [
         assert.equal(links[0].dataset.track, 'market_opened');
         assert.equal(links[0].dataset.position, 'hero');
         assert.equal(links[0].dataset.homeEvent, 'home_start_click');
-        // The second action is a quiet in-page link, not a competing button.
-        assert.equal(links[1].getAttribute('href'), '#home-destinations');
+        // The second action is a quiet link to the free website, not a competing button.
+        assert.equal(links[1].href, WEBSITE);
+        assert.equal(links[1].dataset.track, 'website_preview_started');
         assert.equal(text(links[1]), L.explore);
         assert.doesNotMatch(links[1].className, /es-home-btn/);
 
@@ -179,7 +180,7 @@ for (const [file, L] of [
         });
         const strip = doc.querySelector('#home-destinations .es-home-askstrip');
         assert.equal(strip.getAttribute('href'), route('broker-ai/', L.lang));
-        assert.match(text(strip), ar ? /وفي كل خطوة: اسأل إستاڤو/ : /And at every step: ask Estavo/);
+        assert.match(text(strip), ar ? /وفي كل خطوة: مساعد البروكر/ : /And at every step: the broker assistant/);
     });
 
     test(`${file}: data section carries the verified figures and their limits`, () => {
@@ -240,7 +241,7 @@ for (const [file, L] of [
 
 
 
-    test(`${file}: website section has one creation button, its timing and the plan boundary`, () => {
+    test(`${file}: website section has one creation button, the free offer and the paid boundary`, () => {
         const { doc } = load(file);
         const section = doc.querySelector('#home-website');
         const buttons = [...section.querySelectorAll('a.es-home-btn')];
@@ -249,10 +250,10 @@ for (const [file, L] of [
         assert.equal(text(buttons[0]), L.website);
         assert.equal(buttons[0].dataset.track, 'website_preview_started');
         const block = text(buttons[0].closest('.es-home-cta-block'));
-        assert.match(block, ar ? /حوالي 5 دقايق/ : /about 5 minutes/);
-        assert.doesNotMatch(block, /أقل من 5|under 5/);
-        assert.doesNotMatch(block, /مجان|\bfree\b/i);
-        assert.match(block, ar ? /المدن والـ ?AI وإمكانيات التسويق حسب الباقة/ : /cities, AI and marketing features follow your plan/);
+        // Owner decision (5 Dec 2026): the website is free; only unit enhancement and the primary market are paid. No prices.
+        assert.match(block, ar ? /ببلاش/ : /\bfree\b/i);
+        assert.match(block, ar ? /تحسن صور وحداتك.*السوق الأولي/ : /enhance your units.*primary market/);
+        assert.doesNotMatch(block, /جنيه|EGP|\d+ ?(جنيه|EGP)/);
         // Capabilities as a journey, then the two audiences.
         assert.deepEqual([...section.querySelectorAll('.es-home-caps a')].map((a) => a.getAttribute('href')),
             ['ai/', 'marketing/', 'meta/'].map((r) => route(r, L.lang)));
@@ -348,7 +349,7 @@ for (const [file, L] of [
         // SoftwareApplication lists the community pillars.
         const app = graph.find((node) => node['@type'] === 'SoftwareApplication');
         assert.ok(app.featureList.length >= 8);
-        assert.match(app.featureList.join(' '), ar ? /المطورين.*Estavo Daily.*وظايف.*(ألعاب|الألعاب).*Brokers AI/ : /Developer.*Estavo Daily.*jobs.*Games.*Brokers AI/);
+        assert.match(app.featureList.join(' '), ar ? /المطورين.*Estavo Daily.*وظايف.*(ألعاب|الألعاب).*مساعد البروكر/ : /Developer.*Estavo Daily.*jobs.*Games.*broker assistant/);
     });
 
     test(`${file}: metadata uses the community title`, () => {
@@ -364,8 +365,8 @@ for (const [file, L] of [
         const { doc } = load(file);
         const nav = doc.querySelector('.es-header').outerHTML + doc.querySelector('[data-drawer]').outerHTML;
         assert.doesNotMatch(nav, /examples\//);
-        assert.match(nav, ar ? /فهم العميل/ : /Client understanding/);
-        assert.doesNotMatch(nav, /مرتب|salary|Estavo Sites/);
+        assert.match(nav, ar ? /نشاط عملاءك/ : /Client activity/);
+        assert.doesNotMatch(nav, /مرتب|salary|Estavo Sites|listings\/|شبكة البروكرز|Broker network/);
         // Mascot slots stay empty until the final art exists (no reserved gap, no stand-in).
         assert.equal(doc.querySelectorAll('main .es-home-mascot').length, 0);
     });

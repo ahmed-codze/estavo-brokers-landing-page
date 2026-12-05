@@ -20,7 +20,7 @@ for (const lang of ['ar', 'en']) {
                     assert.doesNotMatch(label, /Market|تصفح السوق/, route.key);
                 }
                 if (a.dataset.track === 'market_opened') {
-                    assert.match(label, lang === 'ar' ? /السوق/ : /Market/, route.key);
+                    assert.match(label, lang === 'ar' ? /السوق/ : /market/i, route.key);
                 }
                 if (a.dataset.track === 'integration_enquiry_submitted') {
                     assert.match(label, lang === 'ar' ? /الربط/ : /integration/i, route.key);

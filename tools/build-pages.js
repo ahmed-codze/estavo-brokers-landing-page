@@ -176,7 +176,7 @@ function header(route, lang) {
     ? {
         href: routes.cta.market,
         track: 'market_opened',
-        label: isAr ? 'تصفح السوق مجانا' : 'Open Estavo Market free',
+        label: isAr ? 'تصفح السوق مجانا' : 'Open the market free',
         shortLabel: isAr ? 'تصفح السوق' : 'Open Market',
       }
     : route.key === 'integrations'
@@ -197,25 +197,25 @@ function header(route, lang) {
         ? {
             href: routes.cta.website_individual,
             track: 'website_preview_started',
-            label: isAr ? 'اعمل موقعك · حوالي ٥ دقايق' : 'Create your site · ~5 min',
+            label: isAr ? 'اعمل موقعك ببلاش' : 'Create your free website',
             shortLabel: isAr ? 'ابدأ دلوقتي' : 'Get started',
           }
       : {
           href: routes.cta.website,
           track: 'website_preview_started',
-          label: isAr ? 'اعمل موقعك · حوالي ٥ دقايق' : 'Create your site · ~5 min',
+          label: isAr ? 'اعمل موقعك ببلاش' : 'Create your free website',
           shortLabel: isAr ? 'ابدأ دلوقتي' : 'Get started',
         };
 
   const defaultLabel = isAr
-    ? 'اعمل موقعك · حوالي ٥ دقايق'
-    : 'Create your site · ~5 min';
+    ? 'اعمل موقعك ببلاش'
+    : 'Create your free website';
   const defaultShortLabel = isAr ? 'ابدأ دلوقتي' : 'Get started';
   const marketLabel = isAr
-    ? 'تصفح <bdi>Estavo Market</bdi> مجانا'
-    : 'Open Estavo Market free';
+    ? 'تصفح السوق مجانا'
+    : 'Open the market free';
   const marketShortLabel = isAr
-    ? 'تصفح <bdi>Market</bdi>'
+    ? 'تصفح السوق'
     : 'Open Market';
 
   const directRoutes = {
@@ -267,8 +267,8 @@ function header(route, lang) {
      the drawer and footer). */
   if (route.key === 'market') {
     const links = isAr
-      ? [['#daily', 'جديد السوق'], ['#data', 'بيانات المشاريع'], ['#compare', 'المقارنة'], ['#ai-expert', '<bdi>Brokers AI</bdi>'], ['#faq', 'الأسئلة الشائعة']]
-      : [['#daily', "What's new"], ['#data', 'Project data'], ['#compare', 'Compare'], ['#ai-expert', 'Brokers AI'], ['#faq', 'FAQ']];
+      ? [['#daily', 'جديد السوق'], ['#data', 'بيانات المشاريع'], ['#compare', 'المقارنة'], ['#ai-expert', 'مساعد البروكر'], ['#faq', 'الأسئلة الشائعة']]
+      : [['#daily', "What's new"], ['#data', 'Project data'], ['#compare', 'Compare'], ['#ai-expert', 'Broker assistant'], ['#faq', 'FAQ']];
     const nav = links.map(([href, label]) => `                <a href="${href}">${label}</a>`).join('\n');
     markup = markup
       .replace(/(<nav class="es-header__nav"[^>]*>)[\s\S]*?(<\/nav>)/, `$1\n${nav}\n            $2`)

@@ -6,6 +6,20 @@ Read this file before changing public copy, information architecture, layouts, i
 
 Last consolidated from the working site: **19 September 2026**; homepage sections updated **6 October 2026**.
 
+### Brand refactor — 5 December 2026 (owner direction, supersedes conflicting notes below)
+
+The commercial model and public vocabulary changed. Where any section below disagrees, this section wins.
+
+- **Model.** Free for every broker: the market (developer projects, prices, payment plans, news, the broker assistant, PDF offers), a website under the broker's own name, unlimited resale units on it, and client activity on the links they send. Paid upgrades only: (1) unit enhancement for resale units (photo enhancement, virtual furnishing/finishing, a tour inside the unit); (2) the primary market of chosen cities kept updated on the broker's or company's own website, instead of a data team. This reverses the 9 November instruction to remove free-website claims: say «موقعك ببلاش» / "your free website".
+- **No prices on any public page.** No EGP amounts, top-up packs, allowances or package mechanics in copy, metadata, popups or JSON-LD. Internal pricing notes in §4 stay internal.
+- **Broker network removed from public copy.** `/listings/` is out of routes, navigation, footer and sitemap and 301s to `/websites/` (`.htaccess`, `ops/nginx/knowledge.conf`). Do not mention distribution to other brokers, shared commission or the network until the owner brings it back.
+- **Plain Arabic product names.** السوق (was Estavo Market) · مساعد البروكر (was Brokers AI) · موقعك / موقعك ووحداتك (was Estavo Sites) · مساعد موقعك (was Client AI) · نشاط عملاءك (was فهم العميل / العملاء والتسويق). English: the market, the broker assistant, your website, the website assistant, client activity. Keep "Estavo Daily" and the game names.
+- **Positioning.** Estavo is for the serious, professional broker: «مجتمع البروكرز المحترفين في مصر». Homepage H1: «اشتغل زي البروكرز المحترفين» / "Work like a professional broker". The four things, in order: the market; your website and your resale units; your clients' activity; unit enhancement. No slogans beyond these plain statements.
+- **Why send from your own website** (the core website argument): your own link instead of the screenshots every broker forwards; you see what each client opened, how often they returned and whether they checked the payment plan (WhatsApp only says "seen"); a listing-site link shows the client other brokers' units, yours shows only yours.
+- **Navigation.** السوق (dropdown: المشاريع وخطط الدفع، جديد السوق، المطورين، مساعد البروكر) · موقعك ووحداتك · نشاط عملاءك · للشركات. Jobs and games live in the drawer's «المجتمع» group and the footer.
+- **Unit-enhancement page** is planned but not built: it needs real Estavo before/after results from the pilot, used with the broker's permission. Every edited image carries a "virtually staged" label; the original stays available; never hide defects or change size, view or layout.
+- **Still to decide by the owner:** whether the website assistant and the Meta connection are free or paid (copy currently avoids stating a price or package for either), and the esBrokers logo vs the Estavo name.
+
 ### Website copy — 9 November 2026
 
 Owner direction: remove free-website claims from all public copy, metadata, popups and onboarding. Use neutral website-creation wording. This supersedes earlier instructions below to advertise free Sites creation or preview; it does not change pricing logic, city grants or the separate free Market offer.

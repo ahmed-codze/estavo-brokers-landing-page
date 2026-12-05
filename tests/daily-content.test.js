@@ -63,7 +63,7 @@ test('daily rendering cannot replace approved scenes or inject an extra section'
   assert.equal(output.replace('<meta name="estavo-content-mode" content="approved-examples">\n',''),html);
  }
 });
-test('all 32 pages preserve the authored artwork and exclude the rejected selections UI',()=>{
+test('all 30 pages preserve the authored artwork and exclude the rejected selections UI',()=>{
  const root=path.resolve(__dirname,'..');let count=0;
  for(const r of require('../tools/routes.json').routes)for(const lang of ['ar','en']){
   const filename=lang==='ar'?'index.html':'en.html';
@@ -76,7 +76,7 @@ test('all 32 pages preserve the authored artwork and exclude the rejected select
   assert.doesNotMatch(html,/مختارات إستاڤو|Estavo selections|daily-content\.css/);
   dom.window.close();authored.window.close();count++;
  }
- assert.equal(count,32);
+ assert.equal(count,30);
 });
 test('home binds the edition into the approved cards without adding or removing elements',()=>{
  const root=path.resolve(__dirname,'..');

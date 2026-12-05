@@ -2137,6 +2137,9 @@ html body.es-landing .es-home-main .es-home-display {
 .es-home-hero .es-home-actions { gap: .75rem 1.5rem; }
 .es-home-link--quiet { color: var(--es-navy-950); }
 .es-home-link--quiet::after { content: "↓"; margin-inline-start: .4rem; text-decoration: none; display: inline-block; }
+/* A quiet link that leaves the page (hero → free website) points forward, not down. */
+.es-home-link--quiet.es-home-link--go::after { content: "←"; }
+[dir="ltr"] .es-home-link--quiet.es-home-link--go::after { content: "→"; }
 
 .es-home-assure {
   color: var(--es-ink-72);
