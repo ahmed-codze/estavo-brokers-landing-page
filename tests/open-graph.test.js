@@ -19,7 +19,7 @@ for (const [file, lang] of [['index.html', 'ar'], ['en.html', 'en']]) {
         for (const property of ['og:title', 'og:description', 'og:url', 'og:image']) {
           assert.ok(head.querySelector(`meta[property="${property}"]`)?.content, property);
         }
-        assert.equal(head.querySelector('meta[property="og:image"]').content, `https://estavo-brokers.com/assets/og/og-${lang}.jpg`);
+        assert.equal(head.querySelector('meta[property="og:image"]').content, `https://estavo-brokers.com/assets/og/og-${lang}-v2.jpg`);
         assert.ok(head.querySelector('meta[name="twitter:image"]'));
         assert.ok(head.querySelector('link[rel="canonical"]'));
         assert.equal(body.querySelectorAll('meta[property^="og:"]').length, 0);

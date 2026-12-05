@@ -150,8 +150,20 @@ function esc(s) {
     .replace(/"/g, '&quot;');
 }
 
+/* The shared design layer used to be inlined (≈129 KB) into every service
+   page. It is now written once to a hashed, cacheable stylesheet and linked,
+   so a broker moving between pages downloads it only once. The font
+   preconnect/link tags before it stay inline. */
 function criticalCss() {
-  return fs.readFileSync(path.join(__dirname, 'partials', 'critical.css'), 'utf8');
+  const raw = fs.readFileSync(path.join(__dirname, 'partials', 'critical.css'), 'utf8');
+  const open = raw.indexOf('<style id="es-design-critical">');
+  if (open < 0) return raw;
+  const close = raw.indexOf('</style>', open);
+  const css = raw.slice(open + '<style id="es-design-critical">'.length, close);
+  const rel = '/assets/css/site-critical.css';
+  const file = path.join(ROOT, rel.slice(1));
+  if (!fs.existsSync(file) || fs.readFileSync(file, 'utf8') !== css) fs.writeFileSync(file, css);
+  return raw.slice(0, open) + `<link rel="stylesheet" href="${versioned(rel)}" />` + raw.slice(close + '</style>'.length);
 }
 
 function partial(name) {
@@ -438,7 +450,7 @@ function buildPage(route, lang) {
     description: meta.description || meta.blurb || meta.title,
     canonical,
     altUrl,
-    ogImage: isAr ? 'og-ar.jpg' : 'og-en.jpg',
+    ogImage: isAr ? 'og-ar-v2.jpg' : 'og-en-v2.jpg',
     ogLocale: isAr ? 'ar_EG' : 'en_US',
     altLocale: isAr ? 'en_US' : 'ar_EG',
     noindex: Boolean(route.canonical_to || route.noindex),

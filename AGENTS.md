@@ -1066,3 +1066,12 @@ committed so the repository and deployed files stay in sync.
 - The homepage's local CSS/JS links are restamped by `stampHome()` in build-pages; never hand-edit their `?v=` hashes.
 - Enterprise page addresses the company owner in the singular throughout.
 - Meta and website assistant: buttons say only that the website is free, because whether Meta and the assistant are free is still an open decision.
+
+### Deep audit fixes — 5 December 2026 (night)
+- Share image is now `assets/og/og-{ar,en}-v2.jpg` (community positioning, current figures). The old og-ar/og-en.jpg showed the retired "مستشار البروكرز الذكي" brand; do not point pages back to them.
+- Retired and deleted: `estavo-brokers*.html`, `what-is-estavo-brokers*.html`, `index.old.html`, `en.old.html`, `listings/`. 301s to the homepage in `.htaccess` and `ops/nginx/knowledge.conf`; removed from the sitemap.
+- Search data (JSON-LD Organization/SoftwareApplication) and `site.webmanifest` describe Estavo as the professional broker community, matching the page copy.
+- Service pages link the shared design layer as `/assets/css/site-critical.css` (written by build-pages from `tools/partials/critical.css`) instead of inlining ~129 KB per page.
+- Header/footer logos use the 320/400px WebP files, not the 1563/4884px PNGs.
+- Homepage phone bar: home.css now carries the fixed-bar rules (the homepage does not load estavo-v3.css); before this it rendered under the footer and was never visible.
+- Still open: AI names (رغد support, مساعد البروكر, مساعد موقعك, Estavo AI game bot), stats dated 3 Oct 2026 (needs a fresh production count in tools/data/home-proof.json), page length on phones.

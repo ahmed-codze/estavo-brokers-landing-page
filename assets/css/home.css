@@ -1506,6 +1506,26 @@ html[dir="ltr"] body.es-landing .es-home-main :is(.es-home-h2, .es-home-closing 
 /* ============================================================
    Mobile sticky CTA (extends the shared .es-sticky-cta bar)
    ============================================================ */
+/* The homepage does not load the shared estavo-v3.css, so the fixed bar
+   rules it relies on are repeated here (fixed Dec 2026: before this the
+   bar rendered as a static block under the footer and was never seen). */
+.es-home-sticky.es-sticky-cta {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 900;
+  display: none;
+  padding: .625rem .875rem calc(.625rem + env(safe-area-inset-bottom));
+  background: color-mix(in srgb, #fff 94%, transparent);
+  backdrop-filter: blur(10px);
+  border-block-start: 1px solid #dfe4ea;
+}
+@media (max-width: 40rem) {
+  .es-home-sticky.es-sticky-cta { display: block; }
+  body:has(.es-home-sticky) .es-footer { padding-block-end: 5.5rem; }
+  body:has(.es-home-sticky):has(.raghad-support) .es-footer { padding-block-end: 11rem; }
+}
+
 .es-home-sticky {
   transition: transform var(--es-mo-base, 420ms) cubic-bezier(.22, .61, .36, 1), opacity 240ms ease;
 }

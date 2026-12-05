@@ -1,7 +1,7 @@
 {
-  "name": "Estavo — Egypt's real-estate inventory",
+  "name": "Estavo — the professional broker community in Egypt",
   "short_name": "Estavo",
-  "description": "Developer, project, unit, price and payment-plan information for Egypt, maintained by Estavo and used through search, a branded website, AI, or an integration.",
+  "description": "The whole market, a website under your name with your units, and client activity, free with no cut of your commission.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -10,7 +10,11 @@
   "theme_color": "#0b2239",
   "lang": "ar",
   "dir": "rtl",
-  "categories": ["business", "productivity", "real estate"],
+  "categories": [
+    "business",
+    "productivity",
+    "real estate"
+  ],
   "icons": [
     {
       "src": "assets/logo/Estavo%20Icon.png",
