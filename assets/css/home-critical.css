@@ -1173,8 +1173,8 @@
 }
 
 @media (max-width: 22rem) {
-  .es-home .es-header__actions > .es-header__lang { display: none; }
-  .es-home .es-drawer__lang { display: inline-flex; }
+  .es-header__actions > .es-header__lang { display: none; }
+  .es-drawer__lang { display: inline-flex; }
 }
 /* Section artwork: a vector stage on desktop, a composition made for phones. */
 @layer components {

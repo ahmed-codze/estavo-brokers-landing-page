@@ -1489,3 +1489,10 @@
   .es-header__actions .es-header-cta-long { display: none; }
   .es-header__actions .es-header-cta-short { display: inline; }
 }
+
+/* Very small phones (≤352px): let long button labels wrap instead of clipping. */
+@media (max-width: 22rem) {
+  .es-landing .mk .mk-btn,
+  .es-landing [data-mk-prio] { white-space: normal; text-align: center; line-height: 1.3; font-size: .72rem; padding-inline: .2rem; }
+  .es-landing .mk-step { max-inline-size: 100%; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); }
+}

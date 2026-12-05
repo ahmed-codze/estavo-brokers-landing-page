@@ -1224,3 +1224,8 @@ dd) { color: #fff; }
 .es-landing .mk .mk-tools li > .mk-ico { position: absolute; inset-inline-start: 0; inset-block-start: .25em; inline-size: 1.125rem; block-size: 1.125rem; padding: .18rem; border-radius: 50%; background: var(--mk-blue-soft); color: var(--mk-blue); stroke-width: 2.6; }
 .es-landing .mk .mk-tools b { color: var(--mk-ink); font-weight: 600; }
 @media (max-width: 47.999rem) { .es-landing .mk .mk-daily__copy .mk-btn { inline-size: 100%; min-block-size: 3.25rem; } }
+
+/* Very small phones: priority chips keep their full label. */
+@media (max-width: 22rem) {
+  .es-landing .mk .mk-prio button { font-size: .72rem; padding-inline: .2rem; white-space: normal; line-height: 1.25; }
+}

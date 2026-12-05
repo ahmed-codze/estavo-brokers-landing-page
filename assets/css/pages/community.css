@@ -60,6 +60,7 @@
 .es-landing .mk .cm-head .mk-lead { margin-inline: auto; }
 
 /* ── Copy + figure split ───────────────────────────────────── */
+.es-landing .cm-split > * { min-inline-size: 0; }
 .es-landing .cm-split {
   display: grid;
   gap: clamp(2rem, 5vw, 4.5rem);

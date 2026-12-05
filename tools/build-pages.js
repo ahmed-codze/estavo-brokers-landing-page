@@ -198,19 +198,19 @@ function header(route, lang) {
             href: routes.cta.website_individual,
             track: 'website_preview_started',
             label: isAr ? 'اعمل موقعك ببلاش' : 'Create your free website',
-            shortLabel: isAr ? 'ابدأ دلوقتي' : 'Get started',
+            shortLabel: isAr ? 'موقعك ببلاش' : 'Free website',
           }
       : {
           href: routes.cta.website,
           track: 'website_preview_started',
           label: isAr ? 'اعمل موقعك ببلاش' : 'Create your free website',
-          shortLabel: isAr ? 'ابدأ دلوقتي' : 'Get started',
+          shortLabel: isAr ? 'موقعك ببلاش' : 'Free website',
         };
 
   const defaultLabel = isAr
     ? 'اعمل موقعك ببلاش'
     : 'Create your free website';
-  const defaultShortLabel = isAr ? 'ابدأ دلوقتي' : 'Get started';
+  const defaultShortLabel = isAr ? 'موقعك ببلاش' : 'Free website';
   const marketLabel = isAr
     ? 'تصفح السوق مجانا'
     : 'Open the market free';

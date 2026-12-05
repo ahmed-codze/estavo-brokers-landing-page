@@ -472,7 +472,9 @@
 .es-landing .mk .ig-record__foot { max-inline-size: 52rem; margin: 1.5rem auto 0; color: var(--mk-ink-3); font-size: .875rem; line-height: 1.7; text-align: center; }
 
 /* ══ 4 · DELIVERY (navy) ════════════════════════════════════ */
-.es-landing .mk .ig-ways { display: grid; gap: 1rem; }
+.es-landing .mk .ig-ways { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+.es-landing .mk .ig-ways > * { min-inline-size: 0; }
+.es-landing .mk .ig-way :is(h3, li, p, code) { overflow-wrap: anywhere; }
 @media (min-width: 56rem) { .es-landing .mk .ig-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; } }
 .es-landing .mk .ig-way {
   display: flex;
