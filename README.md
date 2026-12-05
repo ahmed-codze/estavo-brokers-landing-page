@@ -54,3 +54,8 @@ contract changes (use the generic Estavo title for the latter). Keep provider
 management keys, deployment instructions and partner-specific data out of the
 public guide. Source behavior comes from the v1 routes, platform schemas,
 service configuration and tracking wrapper; downloads state their own scope.
+
+Write every guide for third-party developers. Describe actions on their own
+backend and API, and refer account changes to their Estavo contact. Never
+instruct partners to use Estavo staff panels, diagnostics or outbound settings.
+Keep the API's agent onboarding guides aligned with the public wording.

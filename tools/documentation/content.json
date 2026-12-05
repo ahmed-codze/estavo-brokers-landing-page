@@ -23,7 +23,7 @@
       },
       {
         "type": "html",
-        "html": "<div class=\"note\"><p><strong>Two different tokens.</strong> The Estavo API key authenticates your backend. The public PostHog project token goes in the frontend analytics configuration. The credentials page shows the PostHog token, ingestion host and project ID when analytics setup is ready. Register each website and fetch its tracking configuration before initializing tracking.</p></div>"
+        "html": "<div class=\"note\"><p><strong>Two different tokens.</strong> The Estavo API key authenticates your backend. The public PostHog project token goes in the frontend analytics configuration. <code>GET /analytics/configuration</code> returns your public PostHog token, ingestion host and project ID when analytics is ready. Register each website and fetch its tracking configuration before initializing tracking.</p></div>"
       },
       {
         "type": "html",
@@ -37,7 +37,7 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p>Run the Estavo wizard inside your application repository with Node.js 20 or newer. Your Estavo contact supplies an <strong>integration setup ID</strong> from Admin → Integrations. This ID lets your agent discover enabled features and API contracts; it does not authorize business API access.</p>"
+        "html": "<p>Run the Estavo wizard inside your application repository with Node.js 20 or newer. Your Estavo contact supplies an <strong>integration setup ID</strong>. This ID lets your agent discover enabled features and API contracts; it does not authorize business API access.</p>"
       },
       {
         "type": "code",
@@ -108,11 +108,11 @@
       },
       {
         "type": "html",
-        "html": "<p>Estavo can enable primary inventory, resale and chatbot access separately from workspaces, leads, viewings, saved searches, proposals, analytics, enhancement, furnishing, tours and walkthroughs. A disabled capability returns 403. Related resources must belong to your account and, where applicable, the same workspace.</p><p>Key replacement revokes the previous key immediately. If the one-time link expires or was already consumed, ask Estavo for a replacement. Save credentials before leaving the reveal page; the API key also clears after five minutes.</p>"
+        "html": "<p>Estavo can enable primary inventory, resale and chatbot access separately from workspaces, leads, viewings, saved searches, proposals, analytics, enhancement, furnishing, tours and walkthroughs. A disabled capability returns 403. Related resources must belong to your account and, where applicable, the same workspace.</p><p>Estavo supplies replacement credentials through a secure, one-time link. If the one-time link expires or was already consumed, ask Estavo for a replacement. Save credentials before leaving the reveal page; the API key also clears after five minutes.</p>"
       },
       {
         "type": "html",
-        "html": "<h3>Rotate keys without downtime</h3><p>In admin, choose immediate replacement, a one-hour overlap, or a 24-hour overlap. During overlap both the new key and the immediately previous key work with the same account key. Update the partner backend, verify its requests use the new key, then revoke the previous key from diagnostics. Rotation replaces any older overlap and invalidates old handoff links immediately. Current/previous last-used timestamps are sampled at most once per minute. Do not rotate in response to a missing analytics token. Suspected compromise should use immediate revocation.</p>"
+        "html": "<h3>Rotate your API key safely</h3><p>Coordinate key rotation with your Estavo contact. If an overlap period is agreed, install the replacement key in your backend secret manager before that period ends. Keep the same account key and verify that <code>GET /account</code> and your normal requests succeed with the replacement. Once the switch is verified, ask Estavo to revoke the previous key.</p><p>If you suspect a key has been exposed, contact Estavo immediately to revoke it and arrange a replacement. A missing PostHog token does not require API key rotation; check <code>GET /analytics/configuration</code> instead.</p>"
       }
     ]
   },
@@ -225,7 +225,7 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p>Implement a public HTTPS POST receiver authenticated with your receiving credentials, distinct from the Estavo API key. Validate the complete v5 project snapshot against the <a href=\"/documentation/downloads/inventory-push.schema.json\" download>inventory push schema</a> before committing. Persist a receipt keyed by Idempotency-Key. Return HTTP 200 JSON with status accepted and the matching batch_id after accepting the entire batch. A replay must return the original acknowledgement. Partial acceptance must not return success.</p><p>Estavo sends developers, projects and units arrays and X-Estavo-Schema-Version: 5. Deactivated snapshots remove public visibility. Preserve source ownership, process revision order, and reject malformed credentials and payloads. Register the receiver in admin outbound settings and coordinate delivery scheduling with Estavo. A saved URL does not activate a schedule.</p>"
+        "html": "<p>Implement a public HTTPS POST receiver authenticated with your receiving credentials, distinct from the Estavo API key. Validate the complete v5 project snapshot against the <a href=\"/documentation/downloads/inventory-push.schema.json\" download>inventory push schema</a> before committing. Persist a receipt keyed by Idempotency-Key. Return HTTP 200 JSON with status accepted and the matching batch_id after accepting the entire batch. A replay must return the original acknowledgement. Partial acceptance must not return success.</p><p>Estavo sends developers, projects and units arrays and X-Estavo-Schema-Version: 5. Deactivated snapshots remove public visibility. Preserve source ownership, process revision order, and reject malformed credentials and payloads. Provide your HTTPS receiver URL to your Estavo contact, arrange receiving credentials through a secure channel, and confirm the delivery schedule before going live.</p>"
       },
       {
         "type": "code",
@@ -578,7 +578,7 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p>Each analytics-enabled integration gets a dedicated PostHog project. Its client websites share that project and are separated by website, workspace and environment identifiers. Your website sends browser events <strong>directly to PostHog</strong>; Estavo does not proxy event traffic.</p><h3>Get the public configuration</h3><ol><li>Ask Estavo to enable analytics. Project creation runs asynchronously. The credentials page shows the public token once ready.</li><li><code>GET /analytics/configuration</code> returns enabled/configured/status, project_id, project_token, api_host and direct_ingestion. If setup is pending, failed or unavailable, no token is returned. Retry later or contact Estavo; no new API key is needed.</li><li>Register each client website with <code>POST /websites</code>. Use its exact HTTPS origin, without a path, and environment <code>production</code> or <code>sandbox</code>.</li><li>From your backend, fetch <code>GET /websites/{id}/tracking</code>. Embed only this public configuration in the frontend. It includes the website/workspace identity required by the tracking wrapper.</li></ol>"
+        "html": "<p>Each analytics-enabled integration gets a dedicated PostHog project. Its client websites share that project and are separated by website, workspace and environment identifiers. Your website sends browser events <strong>directly to PostHog</strong>; Estavo does not proxy event traffic.</p><h3>Get the public configuration</h3><ol><li>Ask your Estavo contact to enable analytics for your integration, then check the configuration endpoint below until setup is ready.</li><li><code>GET /analytics/configuration</code> returns enabled/configured/status, project_id, project_token, api_host and direct_ingestion. If setup is pending, failed or unavailable, no token is returned. Retry later or contact Estavo; no new API key is needed.</li><li>Register each client website with <code>POST /websites</code>. Use its exact HTTPS origin, without a path, and environment <code>production</code> or <code>sandbox</code>.</li><li>From your backend, fetch <code>GET /websites/{id}/tracking</code>. Embed only this public configuration in the frontend. It includes the website/workspace identity required by the tracking wrapper.</li></ol>"
       },
       {
         "type": "code",
@@ -601,7 +601,7 @@
       },
       {
         "type": "html",
-        "html": "<p>The wrapper starts opted out, disables autocapture, session replay and automatic page events, scopes identity/persistence to the website, and strips unapproved fields and default URLs. It checks the installation origin. Allow the returned ingestion host (for example <code>https://eu.i.posthog.com</code>) in your website’s <code>connect-src</code> CSP. A different subdomain is a different origin.</p><p>A project token alone does not supply attribution. Use the registered website configuration and wrapper instead of a bare PostHog initialization. The public token is a capture token, not a private query or management credential. Never reuse Estavo’s internal analytics token.</p>"
+        "html": "<p>The wrapper starts opted out, disables autocapture, session replay and automatic page events, scopes identity/persistence to the website, and strips unapproved fields and default URLs. It checks the installation origin. Allow the returned ingestion host (for example <code>https://eu.i.posthog.com</code>) in your website’s <code>connect-src</code> CSP. A different subdomain is a different origin.</p><p>A project token alone does not supply attribution. Use the registered website configuration and wrapper instead of a bare PostHog initialization. The public token is a capture token, not a private query or management credential. Use only the <code>project_token</code> returned for your integration.</p>"
       },
       {
         "type": "html",
@@ -983,7 +983,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Correlate an error with support</h3><p>Every v1 response includes <code>X-Request-ID</code>. Error bodies consistently include <code>code</code>, <code>message</code>, <code>request_id</code>, field <code>errors</code>, and <code>retry_after</code> (null when absent). Existing endpoint-specific fields remain. Retry-After is measured in seconds; wait it plus jitter. Never blindly retry credit exhaustion or permission errors. Reuse the same idempotency/message key after an uncertain write result.</p><p>Send Estavo the request_id, method, endpoint template and HTTP status. Admin diagnostics retains request metadata for 14 days, recent errors, 24-hour rate-limit counts, catalogue run status, failed AI job counts, analytics provisioning and key last-use/expiry. It never records raw URLs, request/response bodies, credentials, IP addresses or customer messages.</p>"
+        "html": "<h3>Correlate an error with support</h3><p>Every v1 response includes <code>X-Request-ID</code>. Error bodies consistently include <code>code</code>, <code>message</code>, <code>request_id</code>, field <code>errors</code>, and <code>retry_after</code> (null when absent). Existing endpoint-specific fields remain. Retry-After is measured in seconds; wait it plus jitter. Never blindly retry credit exhaustion or permission errors. Reuse the same idempotency/message key after an uncertain write result.</p><p>When contacting Estavo, include the <code>request_id</code>, HTTP method, endpoint template, HTTP status and error code. Describe the expected result and when the error occurred. Do not include API keys, signed URLs, customer messages or other personal data in support messages.</p>"
       },
       {
         "type": "code",
