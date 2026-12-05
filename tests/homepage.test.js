@@ -22,7 +22,7 @@ const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, '../tools/data/egypt
 const FIXTURE = JSON.parse(fs.readFileSync(path.join(__dirname, '../tools/data/home-fixture.json'), 'utf8'));
 const unit = (key) => FIXTURE.units.find((u) => u.key === key);
 const money = (m) => `${m.toFixed(1)}M`;
-const SECTIONS = ['home-hero', 'home-destinations', 'home-data', 'home-ai', 'home-website', 'home-today', 'home-integrations', 'home-faq', 'home-closing'];
+const SECTIONS = ['home-hero', 'home-destinations', 'home-website', 'home-enhance', 'home-data', 'home-ai', 'home-today', 'home-integrations', 'home-faq', 'home-closing'];
 const MONTHS = {
     ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
     en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -223,7 +223,7 @@ for (const [file, L] of [
     test(`${file}: section graphics are real product compositions with soft 3D objects`, () => {
         const { doc } = load(file);
         const arts = [...doc.querySelectorAll('main figure.fxp-sec-art')];
-        assert.deepEqual(arts.map((f) => f.closest('section').id), ['home-data', 'home-ai', 'home-website', 'home-integrations']);
+        assert.deepEqual(arts.map((f) => f.closest('section').id), ['home-website', 'home-data', 'home-ai', 'home-integrations']);
         arts.forEach((f) => {
             assert.ok(f.querySelector('.pd .pd__scene, .ws .ws-win'), 'product composition');
             const img = f.querySelector('img:not(.daily-brand)');

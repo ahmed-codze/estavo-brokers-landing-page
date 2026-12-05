@@ -2969,3 +2969,13 @@ html body.es-landing .es-home-main .es-home-closing__line { text-wrap: balance; 
 @media (max-width: 40rem) {
   .es-home-assure > span { white-space: normal; }
 }
+
+/* Unit enhancement (Dec 2026): illustrative unit card with the three options. */
+.es-home-enh { position: relative; margin: 0; display: grid; gap: 1rem; }
+.es-home-enh__card { position: relative; display: block; overflow: hidden; border-radius: 1.25rem; box-shadow: 0 24px 60px rgb(15 34 54 / 16%); aspect-ratio: 3 / 2; }
+.es-home-enh__card img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.es-home-enh__tag { position: absolute; inset-block-start: .9rem; inset-inline-start: .9rem; padding: .35rem .75rem; border-radius: 999px; background: rgb(255 255 255 / 92%); color: #163e69; font-size: .8rem; font-weight: 700; }
+.es-home-enh__opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; }
+.es-home-enh__opts > span { display: grid; justify-items: center; gap: .4rem; padding: .85rem .5rem; border: 1px solid rgb(22 62 105 / 12%); border-radius: 1rem; background: #fff; color: #0f2236; font-size: .85rem; font-weight: 700; text-align: center; }
+.es-home-enh__opts img { inline-size: 2.75rem; block-size: 2.75rem; }
+.es-home-enh .pd-ex { position: static; justify-self: center; margin: 0; }

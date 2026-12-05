@@ -1496,3 +1496,60 @@
   .es-landing [data-mk-prio] { white-space: normal; text-align: center; line-height: 1.3; font-size: .72rem; padding-inline: .2rem; }
   .es-landing .mk-step { max-inline-size: 100%; box-sizing: border-box; grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Serious-broker strip, injected by tools/build-pages.js before each page's
+   closing call to action. Self-contained so it reads the same on the
+   commercial (.es-*) and market (.mk-*) page systems. */
+.es-pro-strip {
+  padding-block: clamp(2.5rem, 6vw, 4rem);
+  padding-inline: 1rem;
+  background: linear-gradient(180deg, #f4f7fb 0%, #eaf0f7 100%);
+  border-block-start: 1px solid rgb(22 62 105 / 10%);
+}
+.es-pro-strip__in {
+  max-inline-size: 52rem;
+  margin-inline: auto;
+  text-align: center;
+}
+.es-pro-strip__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  margin: 0 0 .9rem;
+  padding: .35rem .85rem;
+  border: 1px solid rgb(22 62 105 / 14%);
+  border-radius: 999px;
+  background: #fff;
+  color: #163e69;
+  font-size: .8125rem;
+  font-weight: 700;
+}
+.es-pro-strip__eyebrow::before {
+  content: "";
+  inline-size: .45rem;
+  block-size: .45rem;
+  border-radius: 50%;
+  background: #2b6cb0;
+}
+.es-pro-strip__line {
+  margin: 0;
+  color: #0f2236;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+[dir="ltr"] .es-pro-strip__line { line-height: 1.3; letter-spacing: -.01em; }
+.es-pro-strip__facts {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .5rem 1.25rem;
+  margin: 1.1rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgb(15 34 54 / 70%);
+  font-size: .9rem;
+}
+.es-pro-strip__facts li { display: inline-flex; align-items: center; gap: .4rem; }
+.es-pro-strip__facts li::before { content: "✓"; color: #2b6cb0; font-weight: 700; }

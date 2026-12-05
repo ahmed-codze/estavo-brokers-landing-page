@@ -58,6 +58,10 @@ const ROUTE_ASSETS = {
     styles: ['/assets/css/commercial.css', '/assets/css/pages/meta.css'],
     scripts: ['/assets/js/commercial-page.js'],
   },
+  enhance: {
+    styles: ['/assets/css/pages/enhance.css'],
+    scripts: [],
+  },
 };
 
 /* Broker-community pages (Nov 2026) share the Market page system (.mk-*)
@@ -89,7 +93,7 @@ const FX_STYLES = ['/assets/css/pd.css', '/assets/css/fx-site.css'];
 const FX_SCRIPTS = ['/assets/js/pd.js', '/assets/js/try-popup.js'];
 /* Sites pages convert to website creation; every other page to free Estavo Market. */
 const TRY_AUDIENCE = { websites: 'individual', enterprise: 'company' };
-const SITE_ROUTES = new Set(['websites', 'enterprise', 'ai', 'marketing', 'meta', 'listings', 'examples']);
+const SITE_ROUTES = new Set(['websites', 'enterprise', 'ai', 'marketing', 'meta', 'listings', 'examples', 'enhance']);
 
 function routeStyles(key) {
   return [...(ROUTE_ASSETS[key]?.styles || []), ...FX_STYLES]
@@ -190,7 +194,7 @@ function header(route, lang) {
         ? {
             href: routes.cta.website_company,
             track: 'website_preview_started',
-            label: isAr ? 'ابدأ موقع شركتك' : 'Start your company website',
+            label: isAr ? 'ابدأ موقع شركتك ببلاش' : 'Start your company website free',
             shortLabel: isAr ? 'موقع شركتك' : 'Company site',
           }
       : route.key === 'websites'
@@ -230,6 +234,7 @@ function header(route, lang) {
     listings: 'listings',
     enterprise: 'enterprise',
     examples: 'examples',
+    enhance: 'enhance',
     developers: 'developers',
     jobs: 'jobs',
     challenges: 'challenges',
@@ -369,6 +374,28 @@ ${criticalCss()}
 `;
 }
 
+
+/* Serious-broker strip (Dec 2026 brand pass): every product page carries the
+   community mark and one plain line on how a professional broker uses that
+   tool. It sits just before the page's closing call to action. */
+const PRO_FACTS = {
+  ar: ['من غير نسبة من عمولتك', 'السوق وموقعك ونشاط عملاءك مجانا', '6,600+ بروكر مسجل'],
+  en: ['No cut of your commission', 'The market, your website and client activity are free', '6,600+ registered brokers'],
+};
+function proStrip(route, lang) {
+  const line = route[lang] && route[lang].pro;
+  if (!line) return '';
+  const isAr = lang === 'ar';
+  const facts = PRO_FACTS[lang].map((f) => `<li>${esc(f)}</li>`).join('');
+  return `<aside class="es-pro-strip" aria-label="${isAr ? 'مجتمع البروكرز المحترفين' : 'Professional broker community'}"><div class="es-pro-strip__in" data-reveal><p class="es-pro-strip__eyebrow">${isAr ? 'إستاڤو · مجتمع البروكرز المحترفين في مصر' : 'Estavo · The professional broker community in Egypt'}</p><p class="es-pro-strip__line">${isAr ? esc(line).replace(/([A-Za-z][A-Za-z0-9+ .]*[A-Za-z0-9+])/g, '<bdi>$1</bdi>') : esc(line)}</p><ul class="es-pro-strip__facts">${facts}</ul></div></aside>\n`;
+}
+function withProStrip(body, route, lang) {
+  const strip = proStrip(route, lang);
+  if (!strip) return body;
+  const at = body.lastIndexOf('<section');
+  return at < 0 ? body + strip : body.slice(0, at) + strip + body.slice(at);
+}
+
 function buildPage(route, lang) {
   const isAr = lang === 'ar';
   const meta = route[lang];
@@ -401,7 +428,7 @@ function buildPage(route, lang) {
   })
     + header(route, lang)
     + '\n    <main id="main">\n'
-    + decorateLandingBody(body, route, lang)
+    + decorateLandingBody(withProStrip(body, route, lang), route, lang)
     + '\n    </main>\n'
     + partial(`footer.${lang}.html`)
     + partial(`try.${SITE_ROUTES.has(route.key) ? 'site' : 'market'}.${lang}.html`)

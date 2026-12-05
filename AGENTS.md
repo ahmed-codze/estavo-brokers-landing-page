@@ -1053,3 +1053,11 @@ fetch and fast-forward it from `origin/main` after validation. Promote work from
 replace `main` with a snapshot or force-push to reconcile branches. Back up and
 review any server-local edits before switching or pulling; keep application fixes
 committed so the repository and deployed files stay in sync.
+
+### Brand pass — 5 December 2026 (evening)
+- Every product page carries a serious-broker strip before its closing CTA: the community eyebrow, one plain line per page (`pro` in `tools/routes.json`) and three facts. Injected by `withProStrip()` in `tools/build-pages.js`; styles in `assets/css/v3/premium.css` (`.es-pro-strip`). It is an `<aside>`, so it does not count toward section budgets.
+- New page `/enhance/` (تحسين الوحدات / Unit enhancement): photo enhancement, virtual furnishing and finishing, virtual tour. No prices; "cost is shown before you order". Rule: virtual furnishing/finishing is always labelled illustrative; never change size or view, never hide real defects. Real before/after images are still to come from the pilot; do not use invented ones.
+- Desktop nav now shows the four parts of the offer: السوق، موقعك ووحداتك، نشاط عملاءك، تحسين الوحدات، plus للشركات.
+- Homepage order: hero → destinations → website → enhancement → data → assistant → today → integrations → FAQ → closing (home section budget 10).
+- The news product is called جديد السوق / market news; Estavo Daily is the daily summary inside it.
+- Hero art SVG labels no longer say "Estavo Market".

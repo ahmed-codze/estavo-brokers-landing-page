@@ -1,0 +1,16 @@
+/* Unit enhancement page (Dec 2026). Builds on the shared es-* system. */
+.eh-step { display: grid; gap: .5rem; }
+.eh-step__n { display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 50%; background: #163e69; color: #fff; font-weight: 700; }
+.eh-note { margin-block-start: 1rem; color: rgb(15 34 54 / 68%); font-size: .9rem; }
+.eh-art { position: relative; margin: 0; display: grid; gap: 1rem; }
+.eh-card { position: relative; overflow: hidden; border-radius: 1.25rem; box-shadow: 0 24px 60px rgb(15 34 54 / 16%); aspect-ratio: 3 / 2; }
+.eh-card img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.eh-card__tag { position: absolute; inset-block-start: .9rem; inset-inline-start: .9rem; padding: .35rem .75rem; border-radius: 999px; background: rgb(255 255 255 / 92%); color: #163e69; font-size: .8rem; font-weight: 700; }
+.eh-opts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .75rem; margin: 0; padding: 0; list-style: none; }
+.eh-opts li { display: grid; justify-items: center; gap: .4rem; padding: .85rem .5rem; border: 1px solid rgb(22 62 105 / 12%); border-radius: 1rem; background: #fff; text-align: center; }
+.eh-opts img { inline-size: 2.75rem; block-size: 2.75rem; }
+.eh-opts b { color: #0f2236; font-size: .85rem; }
+.eh-art .pd-ex { position: static; justify-self: center; margin: 0; }
+.eh-why { max-inline-size: 48rem; }
+.eh-no li::before { content: "✕" !important; color: #b4483a !important; }
+.eh-art { min-inline-size: 0; align-self: center; }

@@ -57,13 +57,15 @@
         "nav": "السوق",
         "title": "السوق على إستاڤو | بيانات المشاريع وخطط الدفع للبروكرز",
         "blurb": "ادخل سوق العقارات للبروكر",
-        "description": "دور وقارن بين المشاريع وخطط الدفع، اسأل مساعد البروكر وجهز عرض PDF باسمك، مجانا ومن غير نسبة من عمولتك"
+        "description": "دور وقارن بين المشاريع وخطط الدفع، اسأل مساعد البروكر وجهز عرض PDF باسمك، مجانا ومن غير نسبة من عمولتك",
+        "pro": "البروكر المحترف بيرد على عميله بأرقام المطور وخطة الدفع، مش من الذاكرة"
       },
       "en": {
         "nav": "The market",
         "title": "The market on Estavo | Project data and payment plans for brokers",
         "blurb": "Enter the property marketplace for brokers",
-        "description": "Search projects, compare payment plans, ask the broker assistant and prepare branded PDF offers, free with no cut of your commission"
+        "description": "Search projects, compare payment plans, ask the broker assistant and prepare branded PDF offers, free with no cut of your commission",
+        "pro": "A professional broker answers with the developer's numbers and payment plan, not from memory"
       },
       "in_header": false,
       "in_solutions": true
@@ -74,12 +76,14 @@
       "ar": {
         "nav": "المطورين",
         "title": "المطورين العقاريين ومشاريعهم وأخبارهم | إستاڤو",
-        "description": "ابحث عن المطور وراجع مشاريعه وأخباره وبيانات مبيعاته لما تكون متاحة، من حسابك المجاني على إستاڤو"
+        "description": "ابحث عن المطور وراجع مشاريعه وأخباره وبيانات مبيعاته لما تكون متاحة، من حسابك المجاني على إستاڤو",
+        "pro": "البروكر المحترف عارف المطور ومشاريعه قبل ما العميل يسأل"
       },
       "en": {
         "nav": "Developers",
         "title": "Developer profiles, projects and news in Egypt | Estavo",
-        "description": "Search developer profiles, projects and news, with sales-team contacts where available, through your free Estavo account"
+        "description": "Search developer profiles, projects and news, with sales-team contacts where available, through your free Estavo account",
+        "pro": "A professional broker knows the developer and its projects before the client asks"
       },
       "in_header": true,
       "in_solutions": false
@@ -90,12 +94,14 @@
       "ar": {
         "nav": "الوظائف",
         "title": "وظائف العقارات في مصر حسب الشركة والخبرة | إستاڤو",
-        "description": "دور على وظائف العقارات حسب الشركة والمنطقة والخبرة، راجع تفاصيل الإعلان ومصدره وكمل التقديم على الموقع الأصلي"
+        "description": "دور على وظائف العقارات حسب الشركة والمنطقة والخبرة، راجع تفاصيل الإعلان ومصدره وكمل التقديم على الموقع الأصلي",
+        "pro": "البروكرز المحترفين بيختاروا شغلهم الجاي من كل الفرص المتاحة قدامهم"
       },
       "en": {
         "nav": "Jobs",
         "title": "Real-estate jobs by employer and experience | Estavo",
-        "description": "Find real-estate jobs by employer, area and experience, review each listing and its source, then apply through the original website"
+        "description": "Find real-estate jobs by employer, area and experience, review each listing and its source, then apply through the original website",
+        "pro": "Professional brokers choose their next role from every opening in front of them"
       },
       "in_header": true,
       "in_solutions": false
@@ -106,12 +112,14 @@
       "ar": {
         "nav": "ألعاب وتحديات",
         "title": "ألعاب البروكرز | الجاسوس وتغيير وش واسرق البيعة",
-        "description": "3 ألعاب جماعية عن المشاريع والمطورين والمناطق: الجاسوس، تغيير وش، واسرق البيعة. العب مع زمايلك من الموبايل، مجانا ومن غير حساب"
+        "description": "3 ألعاب جماعية عن المشاريع والمطورين والمناطق: الجاسوس، تغيير وش، واسرق البيعة. العب مع زمايلك من الموبايل، مجانا ومن غير حساب",
+        "pro": "البروكرز المحترفين بيراجعوا السوق حتى وهما بيلعبوا مع زمايلهم"
       },
       "en": {
         "nav": "Games & challenges",
         "title": "Broker games | Spy, Taghyeer Wesh and Steal the Deal",
-        "description": "Three group games about projects, developers and areas: Spy, Taghyeer Wesh and Steal the Deal. Play with colleagues on your phone, free with no account"
+        "description": "Three group games about projects, developers and areas: Spy, Taghyeer Wesh and Steal the Deal. Play with colleagues on your phone, free with no account",
+        "pro": "Professional brokers keep up with the market even while playing with colleagues"
       },
       "in_header": true,
       "in_solutions": false
@@ -122,12 +130,14 @@
       "ar": {
         "nav": "مساعد البروكر",
         "title": "مساعد البروكر | البحث والمقارنة وعروض PDF",
-        "description": "اكتب ريكويست العميل، قارن المشاريع واحسب الأقساط بافتراضات واضحة وجهز عرض PDF باسمك من بيانات السوق على إستاڤو، مجانا"
+        "description": "اكتب ريكويست العميل، قارن المشاريع واحسب الأقساط بافتراضات واضحة وجهز عرض PDF باسمك من بيانات السوق على إستاڤو، مجانا",
+        "pro": "البروكر المحترف بيرد على الريكويست بسرعة، ومن داتا يقدر يرجع لها"
       },
       "en": {
         "nav": "Broker assistant",
         "title": "Broker assistant | Search, compare and prepare branded offers",
-        "description": "Find projects for a client request, compare options, calculate installments with stated assumptions and prepare a branded PDF, free"
+        "description": "Find projects for a client request, compare options, calculate installments with stated assumptions and prepare a branded PDF, free",
+        "pro": "A professional broker answers a request quickly, from data he can check"
       },
       "in_header": true,
       "in_solutions": false
@@ -139,13 +149,15 @@
         "nav": "موقعك ووحداتك",
         "title": "موقعك باسمك ببلاش، ووحداتك عليه | إستاڤو",
         "blurb": "موقع باسمك، عليه وحداتك وتعرف منه نشاط عملاءك",
-        "description": "موقع عقاري باسمك ببلاش: اعرض وحداتك الريسيل عليه، ابعت لعميلك الوحدة من لينكك بدل الـ Screenshots، واعرف هو اتفرج على إيه"
+        "description": "موقع عقاري باسمك ببلاش: اعرض وحداتك الريسيل عليه، ابعت لعميلك الوحدة من لينكك بدل الـ Screenshots، واعرف هو اتفرج على إيه",
+        "pro": "البروكر المحترف بيبعت وحداته من لينك باسمه، مش Screenshots زي الباقي"
       },
       "en": {
         "nav": "Your website & units",
         "title": "Your own property website, free, with your units | Estavo",
         "blurb": "A website under your name, with your units and your clients’ activity",
-        "description": "A free property website under your name: show your resale units, send each unit from your own link instead of screenshots, and see what the client viewed"
+        "description": "A free property website under your name: show your resale units, send each unit from your own link instead of screenshots, and see what the client viewed",
+        "pro": "A professional broker sends units from a link under his name, not screenshots like everyone else"
       },
       "in_header": false,
       "in_solutions": true
@@ -157,13 +169,15 @@
         "nav": "مساعد موقعك",
         "title": "مساعد لزوار موقعك العقاري | إستاڤو",
         "blurb": "مساعد لعملاء موقعك",
-        "description": "خلي زوار موقعك يسألوا ويقارنوا من العقارات اللي بتعرضها، المساعد يرد بهوية موقعك ومن بياناته بس"
+        "description": "خلي زوار موقعك يسألوا ويقارنوا من العقارات اللي بتعرضها، المساعد يرد بهوية موقعك ومن بياناته بس",
+        "pro": "عند البروكر المحترف، العميل بيلاقي رد على سؤاله حتى وهو مشغول"
       },
       "en": {
         "nav": "Website assistant",
         "title": "An assistant for your property website visitors | Estavo",
         "blurb": "An assistant for your website visitors",
-        "description": "Help visitors search, ask and compare within the properties on your website, with an assistant under your brand that answers only from your site"
+        "description": "Help visitors search, ask and compare within the properties on your website, with an assistant under your brand that answers only from your site",
+        "pro": "With a professional broker, a client gets an answer even when the broker is busy"
       },
       "in_header": false,
       "in_solutions": true
@@ -175,13 +189,15 @@
         "nav": "الربط بمنصتك",
         "title": "ربط بيانات العقارات وخطط الدفع بمنصتك | إستاڤو",
         "blurb": "بيانات وAI جوه منصتك الحالية",
-        "description": "اربط موقعك أو تطبيقك ببيانات المشاريع والمطورين ونماذج الوحدات وخطط الدفع، بنطاق وطريقة تحديث متفق عليهم مع فريقك"
+        "description": "اربط موقعك أو تطبيقك ببيانات المشاريع والمطورين ونماذج الوحدات وخطط الدفع، بنطاق وطريقة تحديث متفق عليهم مع فريقك",
+        "pro": "منصتك تعرض داتا مشاريع محدثة زي ما البروكر المحترف محتاجها"
       },
       "en": {
         "nav": "Integrations",
         "title": "Property data integrations for your platform | Estavo",
         "blurb": "Data and AI inside your existing platform",
-        "description": "Connect your website or app to project, developer, unit-type and payment-plan data, with a scope and update method agreed with your team"
+        "description": "Connect your website or app to project, developer, unit-type and payment-plan data, with a scope and update method agreed with your team",
+        "pro": "Your platform shows up-to-date project data the way a professional broker needs it"
       },
       "in_header": false,
       "in_solutions": true
@@ -193,13 +209,15 @@
         "nav": "نشاط عملاءك",
         "title": "نشاط عملاءك على موقعك | إستاڤو",
         "blurb": "اعرف كل عميل اتفرج على إيه",
-        "description": "الواتساب بيقولك العميل شاف بس، موقعك بيقولك فتح إيه ورجع كام مرة وبص على خطة الدفع ولا لأ، مجانا"
+        "description": "الواتساب بيقولك العميل شاف بس، موقعك بيقولك فتح إيه ورجع كام مرة وبص على خطة الدفع ولا لأ، مجانا",
+        "pro": "البروكر المحترف بيكلم العميل وهو عارف هو مهتم بإيه"
       },
       "en": {
         "nav": "Client activity",
         "title": "Your clients’ activity on your website | Estavo",
         "blurb": "See what each client viewed",
-        "description": "WhatsApp only tells you the client saw it; your website shows what they opened, how often they came back and whether they checked the payment plan, free"
+        "description": "WhatsApp only tells you the client saw it; your website shows what they opened, how often they came back and whether they checked the payment plan, free",
+        "pro": "A professional broker calls a client knowing what the client cares about"
       },
       "in_header": false,
       "in_solutions": true
@@ -211,16 +229,36 @@
         "nav": "ربط Meta",
         "title": "ربط أحداث موقعك العقاري بحساب Meta | إستاڤو",
         "blurb": "ابعت تفاعلات موقعك لحسابك على Meta",
-        "description": "وصل الأحداث المدعومة والمسموح بيها من موقعك لحساب Meta، مع تحكمك في الصلاحيات واحتفاظ فريقك بقرارات الحملات والميزانية"
+        "description": "وصل الأحداث المدعومة والمسموح بيها من موقعك لحساب Meta، مع تحكمك في الصلاحيات واحتفاظ فريقك بقرارات الحملات والميزانية",
+        "pro": "البروكر المحترف بيصرف على إعلاناته على أساس اللي العميل عمله فعلا"
       },
       "en": {
         "nav": "Meta connection",
         "title": "Connect property website events to Meta | Estavo",
         "blurb": "Send website events to your Meta account",
-        "description": "Send supported, permitted property website events to your Meta account, while your team controls permissions, campaign decisions and budget"
+        "description": "Send supported, permitted property website events to your Meta account, while your team controls permissions, campaign decisions and budget",
+        "pro": "A professional broker spends on ads based on what clients actually did"
       },
       "in_header": false,
       "in_solutions": true
+    },
+    {
+      "path": "/enhance/",
+      "key": "enhance",
+      "ar": {
+        "nav": "تحسين الوحدات",
+        "title": "تحسين صور وحداتك العقارية | إستاڤو",
+        "description": "حسن صور وحداتك الريسيل والأولي، فرشها بشكل افتراضي، أو اعمل لها جولة، وكلها تظهر على موقعك وفي اللينك اللي بتبعته لعميلك",
+        "pro": "البروكر المحترف بيعرض وحدته بصور واضحة، عشان العميل يفهمها من أول نظرة"
+      },
+      "en": {
+        "nav": "Unit enhancement",
+        "title": "Enhance your property unit photos | Estavo",
+        "description": "Improve your resale and primary unit photos, stage them virtually or add a virtual tour, all shown on your website and in the link you send your client",
+        "pro": "A professional broker shows a unit in clear photos, so the client understands it at a glance"
+      },
+      "in_header": false,
+      "in_solutions": false
     },
     {
       "path": "/insights/",
@@ -228,12 +266,14 @@
       "ar": {
         "nav": "جديد السوق",
         "title": "إستاڤو ديلي | أخبار العقارات وإطلاقات المطورين",
-        "description": "تابع ملخص أخبار العقار والاقتصاد والإطلاقات المنشورة، مع مصادر الأخبار وربطها بالمشاريع والمطورين لما يكون متاح"
+        "description": "تابع ملخص أخبار العقار والاقتصاد والإطلاقات المنشورة، مع مصادر الأخبار وربطها بالمشاريع والمطورين لما يكون متاح",
+        "pro": "البروكر المحترف بيعرف جديد السوق قبل عميله"
       },
       "en": {
         "nav": "Market news",
         "title": "Estavo Daily | Property news and developer launches",
-        "description": "Follow property and economy news summaries and published launches, with original sources and links to related projects and developers where available"
+        "description": "Follow property and economy news summaries and published launches, with original sources and links to related projects and developers where available",
+        "pro": "A professional broker hears market news before the client does"
       },
       "in_header": true,
       "in_solutions": false
@@ -244,12 +284,14 @@
       "ar": {
         "nav": "للشركات",
         "title": "موقع عقاري لشركة الوساطة وفريقها | إستاڤو",
-        "description": "موقع ببراند شركتك ووحداتها وأدوار الفريق ببلاش، وتدفع بس لو عايزين مشاريع السوق الأولي للمدن اللي تختاروها محدثة على موقعكم"
+        "description": "موقع ببراند شركتك ووحداتها وأدوار الفريق ببلاش، وتدفع بس لو عايزين مشاريع السوق الأولي للمدن اللي تختاروها محدثة على موقعكم",
+        "pro": "في الشركة المحترفة، الفريق كله بيشتغل من نفس الداتا وباسم نفس البراند"
       },
       "en": {
         "nav": "For companies",
         "title": "A property website for your brokerage and team | Estavo",
-        "description": "A website under your company brand with its units and team roles, free; you pay only to keep the primary market of your chosen cities updated on your site"
+        "description": "A website under your company brand with its units and team roles, free; you pay only to keep the primary market of your chosen cities updated on your site",
+        "pro": "In a professional brokerage, the whole team works from the same data under one brand"
       },
       "in_header": true,
       "in_solutions": false
@@ -260,12 +302,14 @@
       "ar": {
         "nav": "أمثلة وتجارب",
         "title": "أمثلة البحث والمقارنة والموقع العقاري | إستاڤو",
-        "description": "شوف أمثلة البحث والمقارنة وعروض PDF في السوق على إستاڤو، وراجع شكل موقع البروكر أو شركة الوساطة"
+        "description": "شوف أمثلة البحث والمقارنة وعروض PDF في السوق على إستاڤو، وراجع شكل موقع البروكر أو شركة الوساطة",
+        "pro": "دي الأدوات اللي البروكرز المحترفين بيشتغلوا بيها على إستاڤو"
       },
       "en": {
         "nav": "Examples",
         "title": "Search, comparison and branded website examples | Estavo",
-        "description": "Explore search, comparison and PDF examples on Estavo, then review broker and company website examples"
+        "description": "Explore search, comparison and PDF examples on Estavo, then review broker and company website examples",
+        "pro": "These are the tools professional brokers use on Estavo"
       },
       "in_header": false,
       "in_solutions": false

@@ -232,7 +232,7 @@ function checkFile(file) {
   const isEnglish = /<html[^>]*lang="en"/.test(raw);
   if (isEnglish) {
     const arabicServiceLinks = raw.match(
-      /href="(?:\.\.)?\/(?:data|market|developers|jobs|challenges|broker-ai|websites|ai|integrations|marketing|meta|insights|listings|enterprise|examples)\/"/g
+      /href="(?:\.\.)?\/(?:data|market|developers|jobs|challenges|broker-ai|websites|ai|integrations|marketing|meta|insights|listings|enterprise|examples|enhance)\/"/g
     ) || [];
     if (arabicServiceLinks.length) {
       failures.push(`${arabicServiceLinks.length} English-page link(s) point to Arabic service routes`);
@@ -273,7 +273,7 @@ function checkFile(file) {
   // <template> blocks and do not count toward the visible funnel.
   const conversionPage = rel === 'index.html' || rel === 'en.html' ? 'home' : route;
   const visibleSectionBudget = {
-    home: 9,
+    home: 10,
     data: 1,
     market: 9,
     websites: 8,
@@ -285,6 +285,7 @@ function checkFile(file) {
     listings: 7,
     enterprise: 8,
     examples: 4,
+    enhance: 7,
     developers: 8,
     jobs: 8,
     challenges: 8,
@@ -449,7 +450,7 @@ function main() {
     const roots = ['index.html', 'en.html'];
     const dirs = ['data', 'market', 'developers', 'jobs', 'challenges', 'broker-ai',
       'websites', 'ai', 'integrations', 'marketing', 'meta',
-      'insights', 'listings', 'enterprise', 'examples'];
+      'insights', 'listings', 'enterprise', 'examples', 'enhance'];
     files = roots.map((f) => path.join(root, f));
     for (const d of dirs) {
       for (const f of ['index.html', 'en.html']) {
