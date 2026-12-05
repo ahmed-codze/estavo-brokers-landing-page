@@ -273,7 +273,7 @@ function checkFile(file) {
   // <template> blocks and do not count toward the visible funnel.
   const conversionPage = rel === 'index.html' || rel === 'en.html' ? 'home' : route;
   const visibleSectionBudget = {
-    home: 10,
+    home: 9,
     data: 1,
     market: 9,
     websites: 8,

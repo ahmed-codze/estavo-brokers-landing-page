@@ -1061,3 +1061,8 @@ committed so the repository and deployed files stay in sync.
 - Homepage order: hero → destinations → website → enhancement → data → assistant → today → integrations → FAQ → closing (home section budget 10).
 - The news product is called جديد السوق / market news; Estavo Daily is the daily summary inside it.
 - Hero art SVG labels no longer say "Estavo Market".
+- Every inner page hero shows the community label (`withHeroCommunity()` in build-pages, `.es-hero-community` in v3/premium.css), hidden on ≤352px phones so the free button stays on the first screen.
+- Homepage: the integrations section was removed (platforms are not the broker audience); it stays reachable from the FAQ, menu and footer. The homepage also carries the serious-broker band before its closing, which now leads with both free actions. Home section budget is back to 9.
+- The homepage's local CSS/JS links are restamped by `stampHome()` in build-pages; never hand-edit their `?v=` hashes.
+- Enterprise page addresses the company owner in the singular throughout.
+- Meta and website assistant: buttons say only that the website is free, because whether Meta and the assistant are free is still an open decision.

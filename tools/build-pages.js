@@ -396,6 +396,23 @@ function withProStrip(body, route, lang) {
   return at < 0 ? body + strip : body.slice(0, at) + strip + body.slice(at);
 }
 
+/* Community label in every hero (Dec 2026 brand pass): the same mark the
+   homepage opens with, placed just above the page's own eyebrow so a
+   visitor sees it without scrolling. */
+function withHeroCommunity(body, route, lang) {
+  if (!(route[lang] && route[lang].pro)) return body;
+  const first = body.indexOf('<section');
+  const end = first < 0 ? -1 : body.indexOf('</section>', first);
+  if (end < 0) return body;
+  const hero = body.slice(first, end);
+  const m = hero.match(/<(p|span) class="(?:mk-eyebrow|hero-eyebrow|es-eyebrow)[^"]*"[^>]*>/);
+  if (!m) return body;
+  const label = lang === 'ar' ? 'إستاڤو · مجتمع البروكرز المحترفين في مصر' : 'Estavo · The professional broker community in Egypt';
+  const chip = `<span class="es-hero-community"><span class="es-hero-community__chip">${esc(label)}</span></span>`;
+  const at = first + m.index;
+  return body.slice(0, at) + chip + body.slice(at);
+}
+
 function buildPage(route, lang) {
   const isAr = lang === 'ar';
   const meta = route[lang];
@@ -428,7 +445,7 @@ function buildPage(route, lang) {
   })
     + header(route, lang)
     + '\n    <main id="main">\n'
-    + decorateLandingBody(withProStrip(body, route, lang), route, lang)
+    + decorateLandingBody(withHeroCommunity(withProStrip(body, route, lang), route, lang), route, lang)
     + '\n    </main>\n'
     + partial(`footer.${lang}.html`)
     + partial(`try.${SITE_ROUTES.has(route.key) ? 'site' : 'market'}.${lang}.html`)
@@ -448,12 +465,21 @@ ${scripts ? `${scripts}\n` : ''}    <script src="${versioned('/assets/js/v3/esta
   return path.relative(OUTPUT, outFile);
 }
 
+/* The homepage is hand-authored, so its local CSS/JS links are restamped
+   here with the same content hash the service pages use. A hand-written
+   hash would keep serving a stale file from the immutable cache. Links
+   with a non-hex tag (e.g. a dated loader) are left alone. */
+function stampHome(html) {
+  return html.replace(/(href|src)="(assets\/[^"?]+\.(?:css|js))\?v=[0-9a-f]{10}"/g,
+    (m, attr, rel) => `${attr}="${versioned('/' + rel).slice(1)}"`);
+}
+
 function main() {
   const written = [];
   for (const [file, lang] of [['index.html', 'ar'], ['en.html', 'en']]) {
     const source = path.join(__dirname, 'home', file);
     if (fs.existsSync(source)) {
-      fs.writeFileSync(path.join(OUTPUT, file), withDaily(fs.readFileSync(source, 'utf8'), 'home', lang));
+      fs.writeFileSync(path.join(OUTPUT, file), withDaily(stampHome(fs.readFileSync(source, 'utf8')), 'home', lang));
       written.push(file);
     }
   }

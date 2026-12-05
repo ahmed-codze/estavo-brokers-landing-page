@@ -22,7 +22,7 @@ const MAP = JSON.parse(fs.readFileSync(path.join(__dirname, '../tools/data/egypt
 const FIXTURE = JSON.parse(fs.readFileSync(path.join(__dirname, '../tools/data/home-fixture.json'), 'utf8'));
 const unit = (key) => FIXTURE.units.find((u) => u.key === key);
 const money = (m) => `${m.toFixed(1)}M`;
-const SECTIONS = ['home-hero', 'home-destinations', 'home-website', 'home-enhance', 'home-data', 'home-ai', 'home-today', 'home-integrations', 'home-faq', 'home-closing'];
+const SECTIONS = ['home-hero', 'home-destinations', 'home-website', 'home-enhance', 'home-data', 'home-ai', 'home-today', 'home-faq', 'home-closing'];
 const MONTHS = {
     ar: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'],
     en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
@@ -223,7 +223,7 @@ for (const [file, L] of [
     test(`${file}: section graphics are real product compositions with soft 3D objects`, () => {
         const { doc } = load(file);
         const arts = [...doc.querySelectorAll('main figure.fxp-sec-art')];
-        assert.deepEqual(arts.map((f) => f.closest('section').id), ['home-website', 'home-data', 'home-ai', 'home-integrations']);
+        assert.deepEqual(arts.map((f) => f.closest('section').id), ['home-website', 'home-data', 'home-ai']);
         arts.forEach((f) => {
             assert.ok(f.querySelector('.pd .pd__scene, .ws .ws-win'), 'product composition');
             const img = f.querySelector('img:not(.daily-brand)');
@@ -269,15 +269,11 @@ for (const [file, L] of [
         assert.equal(main.querySelector('a[href*="examples/"]'), null);
     });
 
-    test(`${file}: integrations is a compact B2B door with AI as an optional branch`, () => {
+    test(`${file}: integrations stay reachable from the FAQ (section removed, Dec 2026 brand pass)`, () => {
         const { doc } = load(file);
-        const section = doc.querySelector('#home-integrations');
-        const a = section.querySelector('.es-home-actions a');
+        assert.equal(doc.querySelector('#home-integrations'), null);
+        const a = doc.querySelector('#home-faq a[data-home-event="home_integrations_click"]');
         assert.equal(a.getAttribute('href'), route('integrations/', L.lang));
-        const art = section.querySelector('figure.fxp-sec-art');
-        assert.ok(art && art.querySelector('.pd'));
-        assert.match(text(section), ar ? /اختياري/ : /optional/i, 'AI stays an optional branch');
-        assert.doesNotMatch(text(section), ar ? /فوري|في دقايق/ : /instant|in minutes/i, 'integration scope is agreed, never instant');
     });
 
     test(`${file}: illustrations invite no input they cannot handle`, () => {

@@ -95,13 +95,13 @@
         "nav": "الوظائف",
         "title": "وظائف العقارات في مصر حسب الشركة والخبرة | إستاڤو",
         "description": "دور على وظائف العقارات حسب الشركة والمنطقة والخبرة، راجع تفاصيل الإعلان ومصدره وكمل التقديم على الموقع الأصلي",
-        "pro": "البروكرز المحترفين بيختاروا شغلهم الجاي من كل الفرص المتاحة قدامهم"
+        "pro": "كل وظائف العقارات المفتوحة في مكان واحد، وتقدم من الإعلان الأصلي"
       },
       "en": {
         "nav": "Jobs",
         "title": "Real-estate jobs by employer and experience | Estavo",
         "description": "Find real-estate jobs by employer, area and experience, review each listing and its source, then apply through the original website",
-        "pro": "Professional brokers choose their next role from every opening in front of them"
+        "pro": "Every open real-estate job in one place, and you apply on the original listing"
       },
       "in_header": true,
       "in_solutions": false
@@ -113,13 +113,13 @@
         "nav": "ألعاب وتحديات",
         "title": "ألعاب البروكرز | الجاسوس وتغيير وش واسرق البيعة",
         "description": "3 ألعاب جماعية عن المشاريع والمطورين والمناطق: الجاسوس، تغيير وش، واسرق البيعة. العب مع زمايلك من الموبايل، مجانا ومن غير حساب",
-        "pro": "البروكرز المحترفين بيراجعوا السوق حتى وهما بيلعبوا مع زمايلهم"
+        "pro": "ألعاب عن المشاريع والمطورين والمناطق، تلعبها مع زمايلك في أي استراحة"
       },
       "en": {
         "nav": "Games & challenges",
         "title": "Broker games | Spy, Taghyeer Wesh and Steal the Deal",
         "description": "Three group games about projects, developers and areas: Spy, Taghyeer Wesh and Steal the Deal. Play with colleagues on your phone, free with no account",
-        "pro": "Professional brokers keep up with the market even while playing with colleagues"
+        "pro": "Games about projects, developers and areas, played with colleagues in any break"
       },
       "in_header": true,
       "in_solutions": false
@@ -137,7 +137,7 @@
         "nav": "Broker assistant",
         "title": "Broker assistant | Search, compare and prepare branded offers",
         "description": "Find projects for a client request, compare options, calculate installments with stated assumptions and prepare a branded PDF, free",
-        "pro": "A professional broker answers a request quickly, from data he can check"
+        "pro": "A professional broker answers a request quickly, from data they can check"
       },
       "in_header": true,
       "in_solutions": false
@@ -157,7 +157,7 @@
         "title": "Your own property website, free, with your units | Estavo",
         "blurb": "A website under your name, with your units and your clients’ activity",
         "description": "A free property website under your name: show your resale units, send each unit from your own link instead of screenshots, and see what the client viewed",
-        "pro": "A professional broker sends units from a link under his name, not screenshots like everyone else"
+        "pro": "A professional broker sends units from a link under their own name, not screenshots like everyone else"
       },
       "in_header": false,
       "in_solutions": true
@@ -190,14 +190,14 @@
         "title": "ربط بيانات العقارات وخطط الدفع بمنصتك | إستاڤو",
         "blurb": "بيانات وAI جوه منصتك الحالية",
         "description": "اربط موقعك أو تطبيقك ببيانات المشاريع والمطورين ونماذج الوحدات وخطط الدفع، بنطاق وطريقة تحديث متفق عليهم مع فريقك",
-        "pro": "منصتك تعرض داتا مشاريع محدثة زي ما البروكر المحترف محتاجها"
+        "pro": "منصتك تعرض نفس داتا المشاريع اللي البروكرز المحترفين بيشتغلوا بيها"
       },
       "en": {
         "nav": "Integrations",
         "title": "Property data integrations for your platform | Estavo",
         "blurb": "Data and AI inside your existing platform",
         "description": "Connect your website or app to project, developer, unit-type and payment-plan data, with a scope and update method agreed with your team",
-        "pro": "Your platform shows up-to-date project data the way a professional broker needs it"
+        "pro": "Your platform shows the same project data professional brokers work with"
       },
       "in_header": false,
       "in_solutions": true

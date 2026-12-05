@@ -1553,3 +1553,33 @@
 }
 .es-pro-strip__facts li { display: inline-flex; align-items: center; gap: .4rem; }
 .es-pro-strip__facts li::before { content: "✓"; color: #2b6cb0; font-weight: 700; }
+
+/* Community label above each inner page's hero eyebrow (build-pages). The
+   block wrapper takes the hero's own alignment; the chip sizes to its text. */
+.es-hero-community { display: block; margin-block-end: .75rem; }
+.es-hero-community__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: .45rem;
+  max-inline-size: 100%;
+  padding: .3rem .8rem;
+  border: 1px solid rgb(22 62 105 / 14%);
+  border-radius: 999px;
+  background: rgb(255 255 255 / 85%);
+  color: #163e69;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.es-hero-community__chip::before {
+  content: "";
+  flex: none;
+  inline-size: .42rem;
+  block-size: .42rem;
+  border-radius: 50%;
+  background: #2b6cb0;
+}
+.es-dark .es-hero-community__chip,
+.es-hero--dark .es-hero-community__chip { background: rgb(255 255 255 / 10%); border-color: rgb(255 255 255 / 25%); color: #fff; }
+/* Smallest phones: keep the free action on the first screen. */
+@media (max-width: 22rem) { .es-hero-community { display: none; } }
