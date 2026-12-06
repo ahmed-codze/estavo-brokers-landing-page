@@ -399,7 +399,7 @@ function proStrip(route, lang) {
   if (!line) return '';
   const isAr = lang === 'ar';
   const facts = PRO_FACTS[lang].map((f) => `<li>${esc(f)}</li>`).join('');
-  return `<aside class="es-pro-strip" aria-label="${isAr ? 'مجتمع البروكرز المحترفين' : 'Professional broker community'}"><div class="es-pro-strip__in" data-reveal><p class="es-pro-strip__eyebrow">${isAr ? 'إستاڤو · مجتمع البروكرز المحترفين في مصر' : 'Estavo · The professional broker community in Egypt'}</p><p class="es-pro-strip__line">${isAr ? esc(line).replace(/([A-Za-z][A-Za-z0-9+ .]*[A-Za-z0-9+])/g, '<bdi>$1</bdi>') : esc(line)}</p><ul class="es-pro-strip__facts">${facts}</ul></div></aside>\n`;
+  return `<aside class="es-pro-strip" aria-label="${isAr ? 'الجيل الجديد من البروكرز المحترفين' : 'New generation of professional brokers'}"><div class="es-pro-strip__in" data-reveal><p class="es-pro-strip__eyebrow">${isAr ? 'إستاڤو · الجيل الجديد من البروكرز المحترفين في مصر' : 'Estavo · The new generation of professional brokers in Egypt'}</p><p class="es-pro-strip__line">${isAr ? esc(line).replace(/([A-Za-z][A-Za-z0-9+ .]*[A-Za-z0-9+])/g, '<bdi>$1</bdi>') : esc(line)}</p><ul class="es-pro-strip__facts">${facts}</ul></div></aside>\n`;
 }
 function withProStrip(body, route, lang) {
   const strip = proStrip(route, lang);
@@ -419,7 +419,7 @@ function withHeroCommunity(body, route, lang) {
   const hero = body.slice(first, end);
   const m = hero.match(/<(p|span) class="(?:mk-eyebrow|hero-eyebrow|es-eyebrow)[^"]*"[^>]*>/);
   if (!m) return body;
-  const label = lang === 'ar' ? 'إستاڤو · مجتمع البروكرز المحترفين في مصر' : 'Estavo · The professional broker community in Egypt';
+  const label = lang === 'ar' ? 'إستاڤو · الجيل الجديد من البروكرز المحترفين في مصر' : 'Estavo · The new generation of professional brokers in Egypt';
   const chip = `<span class="es-hero-community"><span class="es-hero-community__chip">${esc(label)}</span></span>`;
   const at = first + m.index;
   return body.slice(0, at) + chip + body.slice(at);
@@ -450,7 +450,7 @@ function buildPage(route, lang) {
     description: meta.description || meta.blurb || meta.title,
     canonical,
     altUrl,
-    ogImage: isAr ? 'og-ar-v2.jpg' : 'og-en-v2.jpg',
+    ogImage: isAr ? 'og-ar-v3.jpg' : 'og-en-v3.jpg',
     ogLocale: isAr ? 'ar_EG' : 'en_US',
     altLocale: isAr ? 'en_US' : 'ar_EG',
     noindex: Boolean(route.canonical_to || route.noindex),
