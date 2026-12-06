@@ -57,7 +57,7 @@
 .es-home-dest__name { position: relative; z-index: 2; font-size: 1.2rem !important; }
 .es-home-dest__name::after { content: none !important; }
 .es-home-dest__line { position: relative; z-index: 2; }
-@media (min-width: 64.001rem) { .es-home-dests > li:first-child { grid-column: span 2; } }
+@media (min-width: 64.001rem) { .es-home-dests > li:nth-child(-n+4) { grid-column: span 2; } }
 @media (max-width: 64rem) { .es-home-dests { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
 @media (max-width: 36rem) {
   .es-home-dests { display: flex !important; gap: .9rem !important; overflow-x: auto; scroll-snap-type: x mandatory; padding-block-end: .75rem;
@@ -91,10 +91,10 @@
   .dest-chip--b { animation: pd-bob 8s 1s ease-in-out infinite; }
 }
 @media (min-width: 64.001rem) {
-  .es-home-dests > li:first-child .dest-cover { aspect-ratio: 32 / 11; }
-  .es-home-dests > li:first-child .dest-cover .fxp-dest-orb { inline-size: 20%; }
-  .es-home-dests > li:first-child .dest-chip--a { inset-inline-start: 10%; inset-block-start: 22%; }
-  .es-home-dests > li:first-child .dest-chip--b { inset-inline-end: 10%; inset-block-end: 22%; }
+  .es-home-dests > li:nth-child(-n+4) .dest-cover { aspect-ratio: 32 / 11; }
+  .es-home-dests > li:nth-child(-n+4) .dest-cover .fxp-dest-orb { inline-size: 20%; }
+  .es-home-dests > li:nth-child(-n+4) .dest-chip--a { inset-inline-start: 10%; inset-block-start: 22%; }
+  .es-home-dests > li:nth-child(-n+4) .dest-chip--b { inset-inline-end: 10%; inset-block-end: 22%; }
 }
 
 
@@ -153,10 +153,10 @@
 .es-home-dest:hover .dest-cover .fxp-dest-orb { transform: translateY(-6px) rotate(-4deg); }
 .dest-cover::after { inset-inline: auto 6%; inline-size: 30%; inset-block-end: 4%; }
 @media (min-width: 64.001rem) {
-  .es-home-dests > li:first-child .dc { inline-size: 40%; inset-block-start: 9%; }
-  .es-home-dests > li:first-child .dc-photo { aspect-ratio: 16 / 7; }
-  .es-home-dests > li:first-child .dest-cover .fxp-dest-orb { inline-size: 18%; inset-inline-end: 18% !important; inset-block-end: 14%; }
-  .es-home-dests > li:first-child .dc { font-size: 1.9cqi; }
+  .es-home-dests > li:nth-child(-n+4) .dc { inline-size: 40%; inset-block-start: 9%; }
+  .es-home-dests > li:nth-child(-n+4) .dc-photo { aspect-ratio: 16 / 7; }
+  .es-home-dests > li:nth-child(-n+4) .dest-cover .fxp-dest-orb { inline-size: 18%; inset-inline-end: 18% !important; inset-block-end: 14%; }
+  .es-home-dests > li:nth-child(-n+4) .dc { font-size: 1.9cqi; }
 }
 
 /* real photo backdrop under the component (owner: real looks + icons) */
@@ -261,7 +261,7 @@
 .br-stats b { color: #163e69; } .br-stats em { font-style: normal; font-size: .75em; } .br-stats svg { inline-size: 3.2em; }
 .es-home-dest--site .dest-cover .fxp-dest-orb { inline-size: 24%; inset-block-end: auto; top: 8% !important; inset-inline: auto 4% !important; }
 .es-home-dest--site .dc-bg { display: none; }
-@media (min-width: 64.001rem) { .es-home-dests > li:first-child .dc { font-size: 1.75cqi; inline-size: 44%; } }
+@media (min-width: 64.001rem) { .es-home-dests > li:nth-child(-n+4) .dc { font-size: 1.75cqi; inline-size: 44%; } }
 
 /* today: product picture (Estavo Daily + launches) beside a compact story list */
 .es-home-today { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); grid-template-areas: "head head" "art list";
@@ -481,3 +481,11 @@ html body.es-landing .es-home-main .es-home-story--lead .es-home-story__title { 
 @media (max-width: 47.99rem) { .try-sticky { inset-block-end: max(5.25rem, calc(env(safe-area-inset-bottom) + 4.5rem)); } }
 .try-pop { z-index: 10050; }
 @media (min-width: 40.001rem) { .try-pop__guide { inset-inline-start: -7rem; inline-size: 7rem; } }
+
+/* Unit enhancement tile (Dec 2026): one unit photo with the three options. */
+.es-home-dest--enhance .dest-cover { background: radial-gradient(70% 80% at 50% 45%, #fff, rgb(255 255 255 / 0%) 60%), linear-gradient(160deg, #e4eefa, #f1f6fd 55%, #f9fbff); }
+.dc--enh { background: #fff; border-radius: .9em; box-shadow: 0 14px 34px rgb(15 34 54 / 14%); }
+.dc--enh .dc-photo { aspect-ratio: 16 / 9; }
+.enh-chips { display: flex; flex-wrap: wrap; gap: .35em; padding: .6em .65em .7em; }
+.enh-chips > span { padding: .2em .6em; border-radius: 999px; background: #eef3f9; color: #163e69; font-size: .72em; font-weight: 700; white-space: nowrap; }
+@media (min-width: 64.001rem) { .es-home-dests > li:nth-child(-n+4) .br-stats { font-size: 1.75cqi; } }

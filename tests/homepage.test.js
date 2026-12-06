@@ -171,7 +171,7 @@ for (const [file, L] of [
         const { doc } = load(file);
         const tiles = [...doc.querySelectorAll('#home-destinations .es-home-dest')];
         assert.deepEqual(tiles.map((a) => a.getAttribute('href')),
-            ['market/', 'market/#pdf-feature', 'developers/', 'insights/', 'jobs/', 'challenges/', 'websites/'].map((r) => (L.lang === 'ar' ? r : r.includes('#') ? r.replace('#', 'en.html#') : route(r, L.lang))));
+            ['market/', 'websites/', 'enhance/', 'market/#pdf-feature', 'developers/', 'insights/', 'jobs/', 'challenges/'].map((r) => (L.lang === 'ar' ? r : r.includes('#') ? r.replace('#', 'en.html#') : route(r, L.lang))));
         tiles.forEach((a) => {
             const orb = a.querySelector('.fxp-dest-orb');
             assert.ok(orb && orb.getAttribute('aria-hidden') === 'true', 'pillar icon is decorative');
