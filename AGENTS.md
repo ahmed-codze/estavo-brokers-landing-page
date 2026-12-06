@@ -1075,3 +1075,4 @@ committed so the repository and deployed files stay in sync.
 - Header/footer logos use the 320/400px WebP files, not the 1563/4884px PNGs.
 - Homepage phone bar: home.css now carries the fixed-bar rules (the homepage does not load estavo-v3.css); before this it rendered under the footer and was never visible.
 - Still open: AI names (رغد support, مساعد البروكر, مساعد موقعك, Estavo AI game bot), stats dated 3 Oct 2026 (needs a fresh production count in tools/data/home-proof.json), page length on phones.
+- Homepage hero (owner, 6 Dec 2026): H1 «الجيل الجديد / من البروكرز المحترفين» ("The new generation / of professional brokers") with a one-line lead: know every market update easily and fast, show all your units the new-generation way. Keep the lead short.

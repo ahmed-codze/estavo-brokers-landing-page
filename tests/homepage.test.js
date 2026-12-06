@@ -40,13 +40,13 @@ const route = (r, lang) => (lang === 'ar' ? r : r.replace(/\/$/, '/en.html'));
 for (const [file, L] of [
     ['index.html', {
         lang: 'ar', start: 'تصفح السوق مجانا', explore: 'اعمل موقعك ببلاش', website: 'اعمل موقعك ببلاش', example: 'مثال توضيحي',
-        eyebrow: 'إستاڤو · مجتمع البروكرز المحترفين في مصر', h1: ['اشتغل زي', 'البروكرز المحترفين'],
+        eyebrow: 'إستاڤو · مجتمع البروكرز المحترفين في مصر', h1: ['الجيل الجديد', 'من البروكرز المحترفين'],
         tabs: ['جديد السوق', 'طلب عميل', 'كاش ولا تقسيط؟', 'الوظائف', 'ألعاب وتحديات'],
         free: /مجانا/, noCut: /من غير نسبة من عمولتك/, leadCap: 140,
     }],
     ['en.html', {
         lang: 'en', start: 'Open the market free', explore: 'Create your free website', website: 'Create your free website', example: 'Example',
-        eyebrow: 'Estavo · The professional broker community in Egypt', h1: ['Work like', 'a professional broker'],
+        eyebrow: 'Estavo · The professional broker community in Egypt', h1: ['The new generation', 'of professional brokers'],
         tabs: ['Market news', 'Client request', 'Cash or installments?', 'Jobs', 'Games & challenges'],
         free: /\bfree\b/i, noCut: /No cut of your commission/, leadCap: 170,
     }],
@@ -97,7 +97,7 @@ for (const [file, L] of [
         assert.deepEqual(spans, L.h1, 'two lines; the second carries the gradient');
         const lead = text(hero.querySelector('.es-home-lead'));
         assert.ok(lead.length <= L.leadCap, `hero lead is ${lead.length} chars (about two lines)`);
-        assert.match(lead, ar ? /خطط دفع المطورين.*وحداتك.*موقع باسمك.*لينكك.*صور وحداتك/ : /projects and payment plans.*units.*own website.*client viewed.*photos/);
+        assert.match(lead, ar ? /جديد في السوق.*وحداتك.*الجيل الجديد/ : /market update.*units.*new-generation/);
 
         const links = [...hero.querySelectorAll('.es-home-actions a')];
         assert.equal(links.length, 2);
