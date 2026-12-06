@@ -14,3 +14,17 @@
 .eh-why { max-inline-size: 48rem; }
 .eh-no li::before { content: "✕" !important; color: #b4483a !important; }
 .eh-art { min-inline-size: 0; align-self: center; }
+
+/* Dec 2026: before/after hero and a picture on each "what we do" panel. */
+.eh-card.sc { container-type: size; }
+.eh-card.sc .sc__in { font-size: 4.6cqb; }
+.eh-card.sc .ba i { inset-block-start: 1.2em; }
+.eh-pic { position: relative; display: block; aspect-ratio: 16 / 9; margin-block-end: .9rem; border-radius: .8rem; overflow: hidden; container-type: size; background: #eef3f9; }
+.eh-pic .sc__in { font-size: 8cqb; }
+.eh-pic .ba i { inset-block-start: .7em; }
+.eh-stage, .eh-tour { position: absolute; inset: 0; }
+.eh-stage img, .eh-tour img { inline-size: 100%; block-size: 100%; }
+.eh-stage .sc-pill { position: absolute; inset-block-end: .7em; inset-inline-start: .7em; font-size: .62em; }
+.eh-tour i { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; inline-size: 4.4em; block-size: 4.4em; border-radius: 50%; background: rgb(255 255 255 / 92%); color: #163e69; font-weight: 700; box-shadow: 0 .5em 1.2em rgb(15 34 54 / 35%); }
+.eh-tour i bdi { display: inline; }
+.es-panel:has(.eh-pic)::before, .es-panel:has(.eh-pic) > svg:first-child { display: none !important; }
