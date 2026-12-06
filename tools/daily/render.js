@@ -14,7 +14,7 @@ const MONTHS = {
   en: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
 };
 const T = {
-  ar: { data: 'بيانات إستاڤو', units: 'تحديثات الوحدات', unitsSub: 'نماذج وحدات من إستاڤو', from: 'يبدأ من', sqm: 'م²', area: 'المساحة', rooms: 'الغرف', handover: 'الاستلام', news: 'أخبار', newsType: 'جديد السوق · أخبار', launchType: 'إطلاق جديد', launchSum: p => `${p} · التفاصيل على صفحة الإطلاق جوه إستاڤو`, jobType: 'وظيفة مفتوحة', apply: 'التقديم على الإعلان الأصلي', today: 'النهارده', yesterday: 'امبارح', daysAgo: n => `من ${n} أيام`, full_time: 'دوام كامل', part_time: 'دوام جزئي', contract: 'عقد', internship: 'تدريب' },
+  ar: { data: 'بيانات إستاڤو', units: 'تحديثات الوحدات', unitsSub: 'نماذج وحدات من إستاڤو', from: 'يبدأ من', sqm: 'م²', area: 'المساحة', rooms: 'الغرف', handover: 'الاستلام', news: 'أخبار', newsType: 'أخبار السوق', launchType: 'إطلاق جديد', launchSum: p => `${p} · التفاصيل على صفحة الإطلاق جوه إستاڤو`, jobType: 'وظيفة مفتوحة', apply: 'التقديم على الإعلان الأصلي', today: 'النهارده', yesterday: 'امبارح', daysAgo: n => `من ${n} أيام`, full_time: 'دوام كامل', part_time: 'دوام جزئي', contract: 'عقد', internship: 'تدريب' },
   en: { data: 'Estavo data', units: 'Unit updates', unitsSub: 'Unit types from Estavo', from: 'from', sqm: 'm²', area: 'Area', rooms: 'Beds', handover: 'Handover', news: 'News', newsType: 'Market news', launchType: 'New launch', launchSum: p => `${p} · details on the launch page in Estavo`, jobType: 'Open job', apply: 'apply on the original listing', today: 'Today', yesterday: 'Yesterday', daysAgo: n => `${n} days ago`, full_time: 'Full time', part_time: 'Part time', contract: 'Contract', internship: 'Internship' },
 };
 

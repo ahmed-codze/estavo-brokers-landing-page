@@ -82,7 +82,7 @@ function buildStory(edition) {
   const dailyItems = lang => {
     // Row icons follow the template: launch, update, project, investment.
     const out = [];
-    const cat = lang === 'ar' ? { l: 'الإطلاقات', n: 'جديد السوق' } : { l: 'Launches', n: 'Market news' };
+    const cat = lang === 'ar' ? { l: 'الإطلاقات', n: 'أخبار السوق' } : { l: 'Launches', n: 'Market news' };
     if (L[0]) out.push([lang === 'ar' ? 'إطلاق' : 'Launch', L[0].title[lang], cat.l]);
     for (const n of N) if (out.length < 4) out.push([lang === 'ar' ? 'أخبار' : 'News', n.title[lang], cat.n]);
     for (const l of L.slice(1)) if (out.length < 4) out.push([lang === 'ar' ? 'إطلاق' : 'Launch', l.title[lang], cat.l]);

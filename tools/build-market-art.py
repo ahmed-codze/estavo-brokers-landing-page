@@ -385,7 +385,7 @@ STORY = {'years': {'B': 7, 'A': 8, 'C': 6}, 'area': {'B': '158', 'A': '165', 'C'
 C = {
     'ar': {
         'brand': 'Estavo Market', 'example': 'مثال توضيحي',
-        'dash_search': 'ابحث في المشاريع والمطورين والأخبار', 't_news': 'جديد السوق', 'today': 'النهارده',
+        'dash_search': 'ابحث في المشاريع والمطورين والأخبار', 't_news': 'أخبار السوق', 'today': 'النهارده',
         'news': [('إطلاق', 'مشروع ب يطرح مرحلة جديدة في التجمع'), ('تحديث', 'خطة سداد مشروع ب بقت على 7 سنين'),
                  ('اقتصاد', 'قراءة سريعة في أثر الفايدة على الشراء')],
         't_launch': 'الإطلاقات الجديدة', 'launch_badge': 'قيد الإطلاق', 'launch_name': 'مشروع ب · مرحلة جديدة', 'launch_meta': 'التجمع · سكني',
@@ -1722,7 +1722,7 @@ def change(lang, compact):
 
 
 TITLES = {
-    'hero': {'ar': 'مثال توضيحي: شاشة Estavo Market اليومية بجديد السوق والإطلاقات وتحديثات المشاريع',
+    'hero': {'ar': 'مثال توضيحي: شاشة Estavo Market اليومية بأخبار السوق والإطلاقات وتحديثات المشاريع',
              'en': 'Example: the Estavo Market daily screen with market news, launches and project updates'},
     'daily': {'ar': 'مثال توضيحي: موجز إستاڤو ديلي اليومي عن السوق', 'en': 'Example: the Estavo Daily market brief'},
     'record': {'ar': 'مثال توضيحي: بيانات مشروع في Estavo Market', 'en': 'Example: project data in Estavo Market'},

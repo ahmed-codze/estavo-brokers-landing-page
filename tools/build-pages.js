@@ -184,7 +184,7 @@ function header(route, lang) {
     developers: { href: routes.cta.developers, track: 'developers_opened', label: isAr ? 'تصفح المطورين' : 'Browse developers', shortLabel: isAr ? 'المطورين' : 'Developers' },
     jobs: { href: routes.cta.jobs, track: 'jobs_opened', label: isAr ? 'شوف الوظائف المتاحة' : 'See open jobs', shortLabel: isAr ? 'الوظائف' : 'Jobs' },
     challenges: { href: routes.cta.game, track: 'game_opened', label: isAr ? 'العب دلوقتي' : 'Play now', shortLabel: isAr ? 'العب' : 'Play' },
-    insights: { href: routes.cta.daily, track: 'daily_opened', label: isAr ? 'تابع جديد السوق' : 'Follow market news', shortLabel: isAr ? 'جديد السوق' : 'News' },
+    insights: { href: routes.cta.daily, track: 'daily_opened', label: isAr ? 'تابع أخبار السوق' : 'Follow market news', shortLabel: isAr ? 'أخبار السوق' : 'News' },
   };
   const action = deepActions[route.key]
     ? { ...deepActions[route.key], keepPath: true }
@@ -284,7 +284,7 @@ function header(route, lang) {
      the drawer and footer). */
   if (route.key === 'market') {
     const links = isAr
-      ? [['#daily', 'جديد السوق'], ['#data', 'بيانات المشاريع'], ['#compare', 'المقارنة'], ['#ai-expert', 'مساعد البروكر'], ['#faq', 'الأسئلة الشائعة']]
+      ? [['#daily', 'أخبار السوق'], ['#data', 'بيانات المشاريع'], ['#compare', 'المقارنة'], ['#ai-expert', 'مساعد البروكر'], ['#faq', 'الأسئلة الشائعة']]
       : [['#daily', "What's new"], ['#data', 'Project data'], ['#compare', 'Compare'], ['#ai-expert', 'Broker assistant'], ['#faq', 'FAQ']];
     const nav = links.map(([href, label]) => `                <a href="${href}">${label}</a>`).join('\n');
     markup = markup
