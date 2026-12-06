@@ -51,8 +51,8 @@ const ROUTE_ASSETS = {
     scripts: ['/assets/js/commercial-page.js'],
   },
   enterprise: {
-    styles: ['/assets/css/commercial.css', '/assets/css/pages/enterprise.css'],
-    scripts: ['/assets/js/commercial-page.js'],
+    styles: ['/assets/css/pages/kit.css'],
+    scripts: [],
   },
   meta: {
     styles: ['/assets/css/commercial.css', '/assets/css/pages/meta.css'],
