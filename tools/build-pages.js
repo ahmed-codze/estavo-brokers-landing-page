@@ -38,13 +38,17 @@ const ROUTE_ASSETS = {
     styles: ['/assets/css/market.css'],
     scripts: ['/assets/js/market-landing.js'],
   },
+  marketing: {
+    styles: ['/assets/css/pages/kit.css'],
+    scripts: [],
+  },
   websites: {
     styles: ['/assets/css/commercial.css', '/assets/css/pages/websites.css'],
     scripts: ['/assets/js/commercial-page.js'],
   },
   ai: {
-    styles: ['/assets/css/commercial.css', '/assets/css/pages/ai.css'],
-    scripts: ['/assets/js/commercial-page.js', '/assets/js/ai-conversation.js'],
+    styles: ['/assets/css/pages/kit.css'],
+    scripts: [],
   },
   listings: {
     styles: ['/assets/css/commercial.css', '/assets/css/pages/listings.css'],
@@ -55,8 +59,8 @@ const ROUTE_ASSETS = {
     scripts: [],
   },
   meta: {
-    styles: ['/assets/css/commercial.css', '/assets/css/pages/meta.css'],
-    scripts: ['/assets/js/commercial-page.js'],
+    styles: ['/assets/css/pages/kit.css'],
+    scripts: [],
   },
   enhance: {
     styles: ['/assets/css/pages/enhance.css'],
