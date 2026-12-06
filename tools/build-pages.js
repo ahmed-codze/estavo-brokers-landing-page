@@ -38,6 +38,10 @@ const ROUTE_ASSETS = {
     styles: ['/assets/css/market.css'],
     scripts: ['/assets/js/market-landing.js'],
   },
+  examples: {
+    styles: ['/assets/css/pages/kit.css'],
+    scripts: [],
+  },
   marketing: {
     styles: ['/assets/css/pages/kit.css'],
     scripts: [],

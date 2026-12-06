@@ -17,6 +17,7 @@
 .pk-panel h3, .pk-step h3, .pk-list h3 { margin-block-end: .35rem; }
 .pk-step { display: grid; gap: .5rem; align-content: start; }
 .pk-step__n { display: inline-grid; place-items: center; inline-size: 2.25rem; block-size: 2.25rem; border-radius: 50%; background: #163e69; color: #fff; font-weight: 700; }
+.pk-link { display: inline-block; margin-block-start: .7rem; font-weight: 700; }
 .pk-center { display: flex; justify-content: center; }
 .pk-after { margin-block-start: 1.5rem; color: rgb(15 34 54 / 70%); font-size: .95rem; text-align: center; }
 .pk-after a { color: #163e69; font-weight: 700; }

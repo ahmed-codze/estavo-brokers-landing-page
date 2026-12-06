@@ -37,7 +37,7 @@ def page(P,lang):
         body=''
         if k=='cards':
             g='es-grid-2' if len(s['cards'])%2==0 and len(s['cards'])!=3 else 'es-grid-3'
-            body='<div class="'+g+' es-mt-8" data-reveal-stagger>'+''.join('<article class="es-panel pk-panel">'+pic(c[0](ar))+'<h3>'+t(c[1])+'</h3><p>'+t(c[2])+'</p></article>' for c in s['cards'])+'</div>'
+            body='<div class="'+g+' es-mt-8" data-reveal-stagger>'+''.join('<article class="es-panel pk-panel">'+pic(c[0](ar))+'<h3>'+t(c[1])+'</h3><p>'+t(c[2])+'</p>'+(('<a class="es-text-link pk-link" href="'+(c[3][0] if ar else c[3][1])+'">'+t(c[3][2])+'</a>') if len(c)>3 else '')+'</article>' for c in s['cards'])+'</div>'
             if s.get('after'): body+='<p class="pk-after" data-reveal>'+t(s['after'])+'</p>'
         elif k=='steps':
             body='<div class="es-grid-3 es-mt-8" data-reveal-stagger>'+''.join('<article class="es-panel pk-step"><span class="pk-step__n">'+str(i+1)+'</span><h3>'+t(c[0])+'</h3><p>'+t(c[1])+'</p></article>' for i,c in enumerate(s['steps']))+'</div>'
