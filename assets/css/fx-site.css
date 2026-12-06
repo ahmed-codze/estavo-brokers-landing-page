@@ -494,3 +494,46 @@ html body.es-landing .es-home-main .es-home-story--lead .es-home-story__title { 
   .es-home-dests > li:nth-child(-n+4) .dc { inline-size: 56%; font-size: 2.1cqi; }
   .es-home-dests > li:nth-child(-n+4) .br-stats { font-size: 2cqi; }
 }
+
+/* ── Destination covers v2 (6 Dec 2026, owner: "card images still bad") ──
+   No stock-photo backgrounds and no 3D toy icons. Each cover is one clean
+   product screen plus the outcome it gives the broker, stated in a chip. */
+.es-home-dests .dest-cover > .dc-bg,
+.es-home-dests .dest-cover > .fxp-dest-orb,
+.es-home-dests .dest-cover > .br-stats { display: none !important; }
+.es-home-dests .dest-cover::after { content: none; }
+.es-home-dests .dest-cover {
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(43 108 176 / 16%), transparent 60%),
+    linear-gradient(160deg, #eaf1fa 0%, #f6f9fd 60%, #ffffff 100%) !important;
+  border-radius: 1rem;
+}
+.es-home-dests .es-home-dest--enhance .dest-cover,
+.es-home-dests .es-home-dest--game .dest-cover {
+  background:
+    radial-gradient(120% 90% at 85% 0%, rgb(214 158 46 / 16%), transparent 60%),
+    linear-gradient(160deg, #fbf4e6 0%, #fdfaf3 60%, #ffffff 100%) !important;
+}
+.es-home-dests > li .dest-cover > .dc {
+  inset-inline: 0 !important; margin-inline: auto; inset-block-start: 9% !important;
+  inline-size: 84% !important; font-size: 3.1cqi !important;
+  box-shadow: 0 26px 46px -24px rgb(15 34 54 / 40%), 0 0 0 1px rgb(22 62 105 / 9%);
+}
+.dc-out { position: absolute; z-index: 3; inset-block-end: 7%; inset-inline-end: 4%; display: grid; justify-items: end; gap: .45em; font-size: 3.4cqi; }
+.dc-out > span { display: inline-flex; align-items: center; gap: .45em; padding: .4em .8em; border-radius: 999px; background: #0f2a47; color: #fff; font-weight: 700; line-height: 1.3; white-space: nowrap; box-shadow: 0 10px 22px -10px rgb(15 34 54 / 55%); }
+.dc-out > span::before { content: ""; flex: none; inline-size: .5em; block-size: .5em; border-radius: 50%; background: #48c78e; }
+/* before / after */
+.enh-ba { position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+.enh-ba > span { position: relative; display: block; overflow: hidden; }
+.enh-ba .dc-photo { inline-size: 200%; max-inline-size: none; aspect-ratio: 16 / 9; }
+.enh-ba__a .dc-photo { margin-inline-start: -100%; }
+.enh-ba__b .dc-photo { filter: brightness(.58) saturate(.45) contrast(.88) blur(.6px); }
+.enh-ba i { position: absolute; inset-block-start: .5em; inset-inline-start: .5em; padding: .15em .6em; border-radius: 999px; background: rgb(15 34 54 / 78%); color: #fff; font-size: .72em; font-style: normal; font-weight: 700; }
+.enh-ba__a i { background: #1b6a41; }
+.enh-ba::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 50%; inline-size: 2px; background: #fff; }
+@media (min-width: 64.001rem) {
+  .es-home-dests > li:nth-child(-n+4) .dest-cover > .dc { inset-inline: 5% auto !important; margin-inline: 0; inline-size: 56% !important; font-size: 2.1cqi !important; }
+  .es-home-dests > li:nth-child(-n+4) .dc-out { inset-block: 0; align-content: center; inset-inline-end: 5%; font-size: 2.15cqi; gap: .6em; }
+  .es-home-dests > li:nth-child(-n+4) .dc-out > span { padding: .55em 1em; }
+}
+@media (max-width: 64rem) { .dc-out { font-size: 4cqi; } .dc-out > span:nth-child(n+2) { display: none; } }
