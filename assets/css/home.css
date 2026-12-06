@@ -3056,3 +3056,14 @@ html body.es-landing .es-home-main .es-home-closing__line { text-wrap: balance; 
 }
 .es-pro-strip__facts li { display: inline-flex; align-items: center; gap: .4rem; }
 .es-pro-strip__facts li::before { content: "✓"; color: #2b6cb0; font-weight: 700; }
+
+/* Destination cards (Dec 2026): each card ends with a visible next step, and
+   a "free" pill where the product is free. */
+.es-home-dest__go { position: relative; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .55rem; margin-block-start: .5rem; color: #163e69; font-size: .9rem; font-weight: 700; }
+.es-home-dest__go > span::after { content: " ←"; display: inline-block; transition: transform .25s ease; }
+[dir="ltr"] .es-home-dest__go > span::after { content: " →"; }
+.es-home-dest:hover .es-home-dest__go > span::after { transform: translateX(-4px); }
+[dir="ltr"] .es-home-dest:hover .es-home-dest__go > span::after { transform: translateX(4px); }
+.es-home-dest__free { padding: .12rem .55rem; border-radius: 999px; background: #e3f3ea; color: #1b6a41; font-size: .75rem; font-style: normal; font-weight: 700; white-space: nowrap; }
+@media (max-width: 36rem) { .es-home-dest__go { grid-column: 2; margin-block-start: .2rem; font-size: .82rem; } }
+@media (min-width: 36.001rem) { .es-home-dest { grid-template-rows: auto auto 1fr auto; } .es-home-dest__go { align-self: end; } }

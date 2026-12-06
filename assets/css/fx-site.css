@@ -489,3 +489,8 @@ html body.es-landing .es-home-main .es-home-story--lead .es-home-story__title { 
 .enh-chips { display: flex; flex-wrap: wrap; gap: .35em; padding: .6em .65em .7em; }
 .enh-chips > span { padding: .2em .6em; border-radius: 999px; background: #eef3f9; color: #163e69; font-size: .72em; font-weight: 700; white-space: nowrap; }
 @media (min-width: 64.001rem) { .es-home-dests > li:nth-child(-n+4) .br-stats { font-size: 1.75cqi; } }
+/* Wide work-tool cards: the product screen is the picture, so make it larger. */
+@media (min-width: 64.001rem) {
+  .es-home-dests > li:nth-child(-n+4) .dc { inline-size: 56%; font-size: 2.1cqi; }
+  .es-home-dests > li:nth-child(-n+4) .br-stats { font-size: 2cqi; }
+}
