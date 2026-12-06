@@ -465,3 +465,4 @@
 .sites-builder-section span { font-size: max(.78rem, 12.5px); }
 .sites-preview-note { font-size: max(.8125rem, 13px); }
 .commercial-proof__kicker { font-size: max(.8rem, 12.5px); }
+@media (max-width: 40rem) { .sites-hero__promise { display: none; } }
