@@ -97,7 +97,7 @@ for (const [file, L] of [
         assert.deepEqual(spans, L.h1, 'two lines; the second carries the gradient');
         const lead = text(hero.querySelector('.es-home-lead'));
         assert.ok(lead.length <= L.leadCap, `hero lead is ${lead.length} chars (about two lines)`);
-        assert.match(lead, ar ? /جديد في السوق.*وحداتك.*الجيل الجديد/ : /market update.*units.*new-generation/);
+        assert.match(lead, ar ? /جديد في السوق.*وحداتك.*موقع باسمك/ : /market update.*units.*website under your name/);
 
         const links = [...hero.querySelectorAll('.es-home-actions a')];
         assert.equal(links.length, 2);
