@@ -466,3 +466,60 @@
 .sites-preview-note { font-size: max(.8125rem, 13px); }
 .commercial-proof__kicker { font-size: max(.8rem, 12.5px); }
 @media (max-width: 40rem) { .sites-hero__promise { display: none; } }
+
+/* Dec 2026: concept cards carry a small scene instead of a number; the
+   example site shows real photos instead of grey blocks. */
+.sites-concept__grid article { padding-block-start: 1rem; }
+.sites-concept__grid .cc-art { position: relative; display: block; aspect-ratio: 16 / 8; margin-block-end: .5rem; border-radius: .8rem; overflow: hidden; container-type: size;
+  background: radial-gradient(120% 90% at 85% 0%, rgb(43 108 176 / 16%), transparent 60%), linear-gradient(160deg, #eaf1fa, #f6f9fd 60%, #fff); letter-spacing: 0; }
+.sites-concept__grid .cc-art span, .sites-concept__grid .cc-art small, .sites-concept__grid .cc-art b, .sites-concept__grid .cc-art em { color: inherit; font-size: inherit; letter-spacing: 0; }
+.cc-art .sc__in { font-size: 8cqb; }
+.cc-units { display: flex !important; gap: .7em; }
+.cc-u { position: relative; inline-size: 6.6em; padding: .35em .35em .5em; border-radius: .7em; background: #fff; box-shadow: 0 .9em 1.8em -1em rgb(15 34 54 / 45%), 0 0 0 1px rgb(22 62 105 / 9%); }
+.cc-u:nth-child(2) { transform: translateY(-.5em); }
+.cc-u img { inline-size: 100%; block-size: 4.2em; border-radius: .5em; margin-block-end: .3em; }
+.sites-concept__grid .cc-u b { color: #163e69; font-size: 1em; line-height: 1.2; }
+.sites-concept__grid .cc-u small { position: absolute; inset-block-start: .65em; inset-inline-start: .65em; padding: .05em .5em; border-radius: 999px; background: rgb(255 255 255 / 92%); color: #1b6a41; font-size: .55em; font-weight: 700; }
+.cc-id { display: flex !important; align-items: center; gap: 1em; padding: 1em 1.2em; border-radius: 1em; background: #fff; box-shadow: 0 1em 2em -1.1em rgb(15 34 54 / 45%), 0 0 0 1px rgb(22 62 105 / 9%); }
+.cc-id img { flex: none; inline-size: 4.4em; block-size: 4.4em; border-radius: 50%; object-position: 62% 30%; }
+.sites-concept__grid .cc-id b { color: #0f2236; font-size: 1.05em; }
+.sites-concept__grid .cc-id small { color: rgb(15 34 54 / 62%); font-size: .62em; }
+.sites-concept__grid .cc-id em { inline-size: max-content; margin-block-start: .5em; padding: .3em .9em; border-radius: .5em; background: #1faa59; color: #fff; font-size: .68em; font-weight: 700; }
+.cc-devs { display: grid !important; justify-items: center; gap: .9em; }
+.cc-devs__row { display: flex !important; gap: .6em; }
+.cc-devs .dv { inline-size: 4.2em; block-size: 4.2em; display: grid !important; place-items: center; border-radius: .9em; background: #fff; box-shadow: 0 .8em 1.6em -1em rgb(15 34 54 / 40%), 0 0 0 1px rgb(22 62 105 / 9%); }
+.cc-devs .dv img { inline-size: 2.8em; block-size: 2.8em; object-fit: contain; }
+.sites-concept__grid .cc-devs .sc-pill { color: #fff; font-size: .7em; }
+.builder-preview__grid article > img { grid-row: 1 / 3; inline-size: 100%; block-size: 100%; min-block-size: 3rem; object-fit: cover; border-radius: .3rem; }
+
+/* "The usual way" comparison: each reason carries its own picture. */
+.commercial-proof--vs .commercial-proof__grid { gap: 1rem; }
+.commercial-proof--vs .commercial-proof__item { grid-template-columns: minmax(0, 1fr); align-items: start; gap: .5rem; padding: 0 !important; border: 0 !important; }
+.commercial-proof--vs .commercial-proof__title { font-size: 1.1rem; }
+.commercial-proof--vs .commercial-proof__detail { font-size: .9rem; line-height: 1.7; }
+.cp-art { position: relative; display: block; aspect-ratio: 16 / 9; margin-block-end: .6rem; border-radius: 1rem; overflow: hidden; container-type: size;
+  background: linear-gradient(160deg, #f3f5f8, #fafbfc); border: 1px solid rgb(22 62 105 / 9%); }
+.cp-art .sc__in { font-size: 7cqb; }
+.vs-shots { display: flex !important; gap: .6em; }
+.vs-shot { inline-size: 6em; padding: .3em .3em .45em; border-radius: .6em; background: #fff; box-shadow: 0 .8em 1.6em -1em rgb(15 34 54 / 40%), 0 0 0 1px rgb(22 62 105 / 9%); text-align: center; }
+.vs-shot img { inline-size: 100%; block-size: 6.4em; border-radius: .4em; filter: saturate(.6); }
+.cp-art .vs-shot small { margin-block-start: .3em; font-size: .62em; color: rgb(15 34 54 / 60%); }
+.vs-shot bdi { display: inline; }
+.vs-portal { inline-size: 19em; border-radius: .8em; background: #fff; overflow: hidden; box-shadow: 0 1em 2em -1.2em rgb(15 34 54 / 45%), 0 0 0 1px rgb(22 62 105 / 9%); }
+.vs-portal__bar { padding: .35em .8em; background: #eef1f5; color: rgb(15 34 54 / 60%); font-size: .58em; font-weight: 700; }
+.vs-portal__grid { display: grid !important; grid-template-columns: repeat(4, 1fr); gap: .4em; padding: .5em; }
+.vs-tile { position: relative; border-radius: .45em; overflow: hidden; opacity: .78; }
+.vs-tile img { inline-size: 100%; block-size: 5.4em; }
+.cp-art .vs-tile small { position: absolute; inset-inline: 0; inset-block-end: 0; padding: .2em .1em; background: rgb(15 34 54 / 72%); color: #fff; font-size: .48em; font-weight: 700; text-align: center; }
+.vs-tile.is-mine { opacity: 1; box-shadow: 0 0 0 .16em #163e69; }
+.cp-art .vs-tile.is-mine small { background: #163e69; }
+.vs-seen { display: grid !important; justify-items: center; gap: .5em; }
+.vs-seen__wa { display: flex !important; align-items: center; gap: .6em; padding: .45em 1em; border-radius: .8em; background: #dcf8c6; }
+.cp-art .vs-seen__wa b { font-size: .9em; } .vs-seen__wa i { color: #34b7f1; font-weight: 700; letter-spacing: -.1em; }
+.cp-art .vs-seen__arrow { padding: .1em .7em; border-radius: 999px; background: #163e69; color: #fff; font-size: .56em; font-weight: 700; }
+.vs-seen__act { padding: .6em 1.1em; border-radius: .9em; background: #fff; box-shadow: 0 1em 2em -1.2em rgb(15 34 54 / 45%), 0 0 0 1px rgb(22 62 105 / 9%); text-align: center; }
+.cp-art .vs-seen__act b { font-size: .92em; color: #1b6a41; } .vs-seen__act bdi { display: inline; }
+.cp-art .vs-seen__act small { font-size: .62em; }
+@media (max-width: 40rem) { .commercial-proof--vs .commercial-proof__detail { display: block !important; } .commercial-proof--vs .commercial-proof__item { padding-block: .6rem !important; } }
+.cp-art .sc__in { font-size: 9cqb; }
+.cc-u { inline-size: 6em; }
