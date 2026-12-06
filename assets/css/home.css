@@ -3067,3 +3067,25 @@ html body.es-landing .es-home-main .es-home-closing__line { text-wrap: balance; 
 .es-home-dest__free { padding: .12rem .55rem; border-radius: 999px; background: #e3f3ea; color: #1b6a41; font-size: .75rem; font-style: normal; font-weight: 700; white-space: nowrap; }
 @media (max-width: 36rem) { .es-home-dest__go { grid-column: 2; margin-block-start: .2rem; font-size: .82rem; } }
 @media (min-width: 36.001rem) { .es-home-dest { grid-template-rows: auto auto 1fr auto; } .es-home-dest__go { align-self: end; } }
+
+/* Homepage enhancement section: the before/after scene (shared .ba styles in fx-site.css). */
+.es-home-enh__card.sc { container-type: size; }
+.es-home-enh__card.sc .sc__in { font-size: 4.6cqb; }
+.es-home-enh__card.sc .ba i { inset-block-start: 1.2em; }
+
+/* Phones (Dec 2026 owner pass): less talking. Keep the headline, one line
+   and the action; drop helper sentences and the step lists. */
+@media (max-width: 40rem) {
+  .es-home-micro,
+  .es-home-steps,
+  .es-home-today__art,
+  .es-pro-strip__facts,
+  #home-ai .es-home-note,
+  .es-home-caps .es-home-cap > span { display: none !important; }
+  .es-home-caps .es-home-cap { padding-block: .7rem; }
+  [data-home-today] .es-home-story:nth-of-type(n+5) { display: none; }
+  .es-home-story__sum { display: none; }
+  .es-home-band { padding-block: 2.75rem; }
+  .es-home-lead { font-size: .98rem; }
+  .es-home-assure { display: flex; flex-wrap: wrap; gap: .25rem .9rem; }
+}

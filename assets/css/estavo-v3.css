@@ -6226,3 +6226,17 @@
 /* Smallest phones: keep the free action on the first screen. */
 @media (max-width: 22rem) { .es-hero-community { display: none; } }
 
+/* Phones (Dec 2026 owner pass): less talking on every product page. Section
+   headings on these pages already state the point, so the supporting
+   sentence under them is dropped on small screens. Limits, notes and
+   honesty lines stay. The hero keeps its lead. */
+@media (max-width: 40rem) {
+  main section:not(.mk-hero):not(.jb-hero) .mk-lead,
+  .mk-close__assure,
+  main > section:not(:first-of-type) .section-body,
+  main > section:not(:first-of-type) .es-section-head .es-lead,
+  .mk-close__sub,
+  .cta-subtitle,
+  .commercial-proof__detail { display: none !important; }
+}
+
