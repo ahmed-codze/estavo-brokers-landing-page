@@ -1,0 +1,1009 @@
+[
+  {
+    "id": "quick-start",
+    "title": "Quick start",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Use the production base URL below for server-to-server requests. Your Estavo contact enables the capabilities included in your integration; an API key does not grant every service automatically.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Production API base URL",
+        "text": "https://api-brokers.estavo.space/api/integrations/v1"
+      },
+      {
+        "type": "html",
+        "html": "<ol><li>Open the secure credential link from Estavo. Click <strong>View key</strong>, copy the account key, then copy and securely store the API key. The link works once and expires after one hour. Copying the API key clears it from the page.</li><li>Put the API key and account key in your backend environment. Never include the private API key in website JavaScript, mobile bundles or public repositories.</li><li>Call <code>GET /account</code> to verify authentication and inspect your enabled permissions.</li><li>Choose a workflow below. Start with reference IDs for inventory, customers for CRM workflows, or a registered website for analytics.</li></ol>"
+      },
+      {
+        "type": "code",
+        "label": "Check your account · backend shell",
+        "text": "export ESTAVO_BASE_URL=\"https://api-brokers.estavo.space/api/integrations/v1\"\n# Set these securely in your server environment; values below are placeholders.\nexport ESTAVO_API_KEY=\"YOUR_PRIVATE_API_KEY\"\nexport ESTAVO_ACCOUNT_KEY=\"YOUR_ACCOUNT_UUID\"\n\ncurl --fail-with-body \"$ESTAVO_BASE_URL/account\" \\\n  -H \"Authorization: Bearer $ESTAVO_API_KEY\" \\\n  -H \"X-Estavo-Account-Key: $ESTAVO_ACCOUNT_KEY\" \\\n  -H \"Accept: application/json\""
+      },
+      {
+        "type": "html",
+        "html": "<div class=\"note\"><p><strong>Two different tokens.</strong> The Estavo API key authenticates your backend. The public PostHog project token goes in the frontend analytics configuration. <code>GET /analytics/configuration</code> returns your public PostHog token, ingestion host and project ID when analytics is ready. Register each website and fetch its tracking configuration before initializing tracking.</p></div>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: upload → verified asset → quote → approved credits → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Walkthrough jobs and unrestricted live inventory lookups are not included. Chatbot developer fallback is disabled. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
+      }
+    ]
+  },
+  {
+    "id": "wizard",
+    "title": "Connect your AI coding agent",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Run the Estavo wizard inside your application repository with Node.js 20 or newer. Your Estavo contact supplies an <strong>integration setup ID</strong>. This ID lets your agent discover enabled features and API contracts; it does not authorize business API access.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Run the Estavo wizard",
+        "text": "npx -y @estavo/wizard@latest"
+      },
+      {
+        "type": "html",
+        "html": "<ol><li>The wizard detects a single installed agent automatically; otherwise use arrows and Enter to select Claude Code, Codex, Cursor CLI or VS Code/Copilot. Other MCP clients use Manual setup only. Install and sign in to your agent first.</li><li>Enter only the integration setup ID (starting with <code>EST-</code>). Do not enter an API key, account key or credential link.</li><li>Review the exact project folder and enabled features. Choose <strong>Start implementation</strong>, <strong>Configure only</strong> or <strong>Cancel</strong>. The wizard checks CLI availability; login and AI subscription are handled by your agent. Your agent uses your own AI account and normal approvals.</li><li>The wizard configures MCP, preserves unrelated entries, and creates <code>ESTAVO_INTEGRATION.md</code> and <code>ESTAVO.env.example</code> with empty values.</li><li>The wizard starts your installed coding agent automatically with the full implementation prompt. Approve workspace and Estavo MCP access if prompted. The agent reads the live enabled features and contracts, implements the workflows, and runs mocked tests/build.</li><li><strong>After implementation, configure your own backend credentials manually.</strong> Fill <code>ESTAVO_API_KEY</code> and <code>ESTAVO_ACCOUNT_KEY</code> in your backend environment or secret manager. These values never go through the wizard or MCP.</li></ol><p>The wizard does not request, read, save, redeem or verify secret keys. Existing environment files are untouched. Missing runtime credentials are reported as pending manual configuration, not as a failed setup or a verified business connection.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Configure an installed coding agent directly",
+        "text": "npx -y @estavo/wizard@latest --agent codex --integration EST-YOUR_SETUP_ID"
+      },
+      {
+        "type": "html",
+        "html": "<p><code>mcp add</code> aliases setup. Agent launch is automatic with normal approvals. No prompt copying is needed. Use <code>--no-start</code> for configuration only, including generic MCP clients.</p><p><code>doctor</code> and <code>estavo_verify_setup</code> check setup metadata only. The MCP also exposes <code>estavo_profile</code>, <code>estavo_guide</code>, <code>estavo_contract</code> and the <code>implement_estavo</code> prompt. No tool can grant subscriptions, access customer records, validate runtime keys or submit paid jobs. Disabled wizard access takes effect on the next call.</p><div class=\"note\"><p><strong>Setup and production activation are separate.</strong> Your agent needs repository tools to implement and test the app. After you privately add credentials, verify the business connection in your own environment. Receiver registration, scheduling and website tracking configuration may still be required.</p></div>"
+      },
+      {
+        "type": "code",
+        "label": "Resume implementation in the same project",
+        "text": "npx -y @estavo/wizard@latest resume"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Recovery and completion</h3><p>Invalid or unknown setup IDs can be retried. If agent launch fails or implementation is interrupted, rerun the wizard or use <code>resume</code>. It refreshes enabled features and reuses the matching existing MCP setup without replacing code, configuration or environment files. Changed or mismatched setup needs review. Capacity and network errors retain their retry guidance.</p><p>The agent must produce <code>ESTAVO_IMPLEMENTATION_REPORT.md</code> with per-feature status, changed files, exact test/build results, missing credential names and deployment/scheduling/receiver/PostHog tasks. <strong>Implementation tested · Activation pending</strong> is appropriate only after all required features and checks pass. Agent startup or exit alone does not prove completion. Add credentials privately afterward and verify live runtime connectivity and direct PostHog ingestion in your own environment.</p>"
+      }
+    ]
+  },
+  {
+    "id": "authentication",
+    "title": "Authentication & access",
+    "blocks": [
+      {
+        "type": "table",
+        "label": "Credentials and request headers",
+        "head": [
+          "Header / value",
+          "When to use it"
+        ],
+        "rows": [
+          [
+            "Authorization: Bearer <api_key>",
+            "Required on authenticated partner API requests. Private; backend only."
+          ],
+          [
+            "X-Estavo-Account-Key: <account_uuid>",
+            "Required with the API key. Public account identifier; not a replacement for the API key."
+          ],
+          [
+            "Accept: application/json",
+            "Request JSON responses."
+          ],
+          [
+            "Content-Type: application/json",
+            "For JSON writes. Send an object, including {} for actions with no options."
+          ],
+          [
+            "Idempotency-Key: <uuid>",
+            "Required on new platform writes: resources, proposal actions, uploads, quotes and service jobs."
+          ],
+          [
+            "X-Estavo-Sync-ID: <sync_id>",
+            "Use the same returned sync ID on every page of an inventory pull."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Estavo can enable primary inventory, resale and chatbot access separately from workspaces, leads, viewings, saved searches, proposals, analytics, enhancement, furnishing, tours and walkthroughs. A disabled capability returns 403. Related resources must belong to your account and, where applicable, the same workspace.</p><p>Estavo supplies replacement credentials through a secure, one-time link. If the one-time link expires or was already consumed, ask Estavo for a replacement. Save credentials before leaving the reveal page; the API key also clears after five minutes.</p>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Rotate your API key safely</h3><p>Coordinate key rotation with your Estavo contact. If an overlap period is agreed, install the replacement key in your backend secret manager before that period ends. Keep the same account key and verify that <code>GET /account</code> and your normal requests succeed with the replacement. Once the switch is verified, ask Estavo to revoke the previous key.</p><p>If you suspect a key has been exposed, contact Estavo immediately to revoke it and arrange a replacement. A missing PostHog token does not require API key rotation; check <code>GET /analytics/configuration</code> instead.</p>"
+      }
+    ]
+  },
+  {
+    "id": "write-safety",
+    "title": "Writes, retries & pagination",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<h3>Make retries safe</h3><p>Generate a UUID once for each logical platform write and save it with the operation and exact JSON body. Retry a timeout with the <strong>same key, endpoint and body</strong>. A completed write replays its stored response; a conflicting reuse returns 409. Do not generate a fresh key after an ambiguous timeout, especially for a paid media job.</p><p>Resale and offerings instead use <code>event_id</code> in the body. Chatbot messages use <code>client_message_id</code>. The catalogue sync start uses its hourly admission contract rather than platform write receipts.</p><h3>Resource response shape</h3><p>Platform resources are wrapped in <code>data</code>. Business fields live inside that resource’s <code>data</code>; identity, status and revision are alongside it. The following is illustrative, not a live record.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Example platform resource",
+        "text": "{\n  \"data\": {\n    \"id\": \"RESOURCE_UUID\",\n    \"workspace_id\": \"WORKSPACE_UUID\",\n    \"external_id\": \"crm-a:lead-123\",\n    \"revision\": 1,\n    \"status\": \"new\",\n    \"data\": {\n      \"customer_id\": \"CUSTOMER_UUID\"\n    },\n    \"created_at\": \"2026-12-04T10:00:00Z\",\n    \"updated_at\": \"2026-12-04T10:00:00Z\"\n  }\n}"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Update without overwriting another change</h3><p>Read the current resource, then PATCH with its current <code>revision</code>. The server increments the revision. On 409, read it again and reconcile the change before issuing a new write with a new key. External IDs and workspace ownership cannot change.</p><h3>Follow the right cursor</h3><p>Resource lists accept <code>workspace_id</code>, <code>updated_since</code>, <code>after</code> and <code>per_page</code> (1–100). When <code>meta.has_more</code> is true, pass <code>meta.next_cursor</code> as <code>after</code>. Catalogue feeds use <code>cursor</code> instead; live searches use page numbers. Do not mix these pagination schemes.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Update a lead · PATCH /leads/{lead_id}",
+        "text": "{\n  \"revision\": 1,\n  \"status\": \"contacted\"\n}"
+      }
+    ]
+  },
+  {
+    "id": "inventory",
+    "title": "Pull the catalogue",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Your backend pulls Estavo’s primary catalogue; you control when to refresh your own database. One new full synchronization is allowed per account every <strong>3,600 seconds</strong>. Keep the last complete local catalogue available while downloading the next one.</p><ol><li><code>POST /catalog/syncs</code> with <code>{}</code>. Save <code>data.sync_id</code> and <code>data.until_revision</code>. The response also provides expiry and the next allowed start time.</li><li>Send <code>X-Estavo-Sync-ID</code> on every catalogue request. Download developers, unit types, cities, areas, amenities and projects. Pin the same <code>until_revision</code> across all feeds.</li><li>For each feed, follow the opaque <code>meta.next_cursor</code> as <code>cursor</code> while <code>meta.has_more</code> is true. Use at most 250 records per page.</li><li>Download <code>/catalog/units?per_page=250</code>. Its cursor is numeric; follow <code>meta.next_cursor</code> in <code>cursor</code> until complete.</li><li>Publish your replacement inventory only after all pages succeed. In the full unit export, reconcile units absent from the completed feed as withdrawn.</li></ol>"
+      },
+      {
+        "type": "code",
+        "label": "Start a synchronization · backend shell",
+        "text": "curl --fail-with-body -X POST \"$ESTAVO_BASE_URL/catalog/syncs\" \\\n  -H \"Authorization: Bearer $ESTAVO_API_KEY\" \\\n  -H \"X-Estavo-Account-Key: $ESTAVO_ACCOUNT_KEY\" \\\n  -H \"Accept: application/json\" \\\n  -H \"Content-Type: application/json\" \\\n  --data '{}'\n\n# Set SYNC_ID and UNTIL_REVISION from the response before requesting pages.\ncurl --fail-with-body \"$ESTAVO_BASE_URL/catalog/projects?per_page=100&until_revision=$UNTIL_REVISION\" \\\n  -H \"Authorization: Bearer $ESTAVO_API_KEY\" \\\n  -H \"X-Estavo-Account-Key: $ESTAVO_ACCOUNT_KEY\" \\\n  -H \"X-Estavo-Sync-ID: $SYNC_ID\" \\\n  -H \"Accept: application/json\""
+      },
+      {
+        "type": "table",
+        "label": "Catalogue routes",
+        "head": [
+          "Method",
+          "Path",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "POST",
+            "/catalog/syncs",
+            "Begin the account’s hourly pull."
+          ],
+          [
+            "GET",
+            "/catalog/developers",
+            "Developer records."
+          ],
+          [
+            "GET",
+            "/catalog/unit-types",
+            "Unit-type reference records."
+          ],
+          [
+            "GET",
+            "/catalog/cities",
+            "City records."
+          ],
+          [
+            "GET",
+            "/catalog/areas",
+            "Area records."
+          ],
+          [
+            "GET",
+            "/catalog/amenities",
+            "Amenity records."
+          ],
+          [
+            "GET",
+            "/catalog/projects",
+            "Projects, permitted public media and payment-plan data."
+          ],
+          [
+            "GET",
+            "/catalog/units",
+            "Full unit reconciliation export."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>A run is resumable for two hours; identical page requests replay persisted results. A second start within an hour returns 429 with <code>resume_sync_id</code> and <code>Retry-After</code>. Resume the existing run rather than starting another one.</p><p>Reference/project feeds support <code>after_revision</code> for later incremental windows, with <code>revision</code> and <code>deleted</code> tombstones. Commit the watermark only after all relevant feeds finish. The unit export is a full reconciliation feed, not a unit tombstone feed.</p><div class=\"note\"><p><strong>Confirm before making an offer.</strong> A pinned revision is not a frozen snapshot of unit availability. Inventory may change during traversal; the next hourly reconciliation repairs changes. Revalidate price, payment plan and availability before presenting current terms.</p></div>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Stable unit snapshot and deletion feed</h3><p>For a durable unit export, start the hourly run with <code>{\"snapshot\":true}</code>. Capture reads fresh SQL inventory in one repeatable-read transaction and stores serialized unit rows before acknowledging success. Every subsequent <code>GET /catalog/units</code> page uses those stored rows. Use the returned opaque numeric cursor; do not construct it from unit IDs. Standard reference/project feeds retain their existing revision-window behavior and are not frozen by unit snapshot mode.</p><p>After the next hourly snapshot, compare retained runs with <code>GET /catalog/unit-changes?sync_id=CURRENT&amp;base_sync_id=PREVIOUS</code>. It returns changed/new unit records and <code>{\"unit_id\":123,\"deleted\":true}</code> tombstones. Paginate using the returned cursor and commit local changes only after the final page. Baselines are account-scoped, must precede the current run, and must still be retained. If a baseline is missing, perform a full snapshot. Unit pages are resumable for two hours; expired runs are removed after a further day. A snapshot is inventory at capture time; always revalidate live offer terms before commitment. Sandbox cannot request a full snapshot.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Start a stable snapshot · backend only",
+        "text": "curl -X POST \"$ESTAVO_API_URL/catalog/syncs\" \\\n  -H \"Authorization: Bearer $ESTAVO_API_KEY\" \\\n  -H \"X-Estavo-Account-Key: $ESTAVO_ACCOUNT_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"snapshot\":true}'\n# Save data.sync_id; page GET /catalog/units using X-Estavo-Sync-ID.\n# Follow meta.next_cursor until meta.has_more is false."
+      }
+    ]
+  },
+  {
+    "id": "inventory-push",
+    "title": "Receive inventory pushes",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Implement a public HTTPS POST receiver authenticated with your receiving credentials, distinct from the Estavo API key. Validate the complete v5 project snapshot against the <a href=\"/documentation/downloads/inventory-push.schema.json\" download>inventory push schema</a> before committing. Persist a receipt keyed by Idempotency-Key. Return HTTP 200 JSON with status accepted and the matching batch_id after accepting the entire batch. A replay must return the original acknowledgement. Partial acceptance must not return success.</p><p>Estavo sends developers, projects and units arrays and X-Estavo-Schema-Version: 5. Deactivated snapshots remove public visibility. Preserve source ownership, process revision order, and reject malformed credentials and payloads. Provide your HTTPS receiver URL to your Estavo contact, arrange receiving credentials through a secure channel, and confirm the delivery schedule before going live.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Receiver acknowledgement · only after durable full-batch acceptance",
+        "text": "{\"status\":\"accepted\",\"batch_id\":\"<the received batch_id>\"}"
+      }
+    ]
+  },
+  {
+    "id": "live-inventory",
+    "title": "Live inventory & calculations",
+    "blocks": [
+      {
+        "type": "table",
+        "label": "Live inventory routes",
+        "head": [
+          "Method",
+          "Path",
+          "Input / behavior"
+        ],
+        "rows": [
+          [
+            "GET",
+            "/references/cities, /references/areas, /references/unit-types",
+            "Reference IDs for either primary or resale permission; separate endpoints."
+          ],
+          [
+            "GET",
+            "/primary/units",
+            "Live filtered primary inventory; page and per_page, maximum 50/page."
+          ],
+          [
+            "GET",
+            "/primary/budget-units",
+            "Requires city_id, down_payment and monthly_budget. Optional inventory filters; page and per_page, maximum 50/page."
+          ],
+          [
+            "GET",
+            "/primary/units/{unit_id}",
+            "Requires payment_plan_id; use 0 for a cash purchase."
+          ],
+          [
+            "GET",
+            "/primary/developer-price",
+            "Requires project_id, unit_type_id and area_sqm for developer comparison."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Primary reads require primary inventory access. Use numeric IDs returned by Estavo, not guessed IDs or translated labels. Budget calculations use target bands around down payment and monthly budget (20% tolerance); they are not strict spending ceilings. Check the returned range and payment economics before showing a match as affordable. Amounts are EGP.</p><p>Use the live routes for an individual visitor’s search or offer validation. They do not provide a second bulk export contract around the hourly catalogue limit.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Budget search · GET",
+        "text": "/primary/budget-units?city_id=CITY_ID&down_payment=1000000&monthly_budget=30000&per_page=20"
+      },
+      {
+        "type": "table",
+        "label": "Primary search filters (units and budget-units)",
+        "head": [
+          "Filter",
+          "Accepted input / meaning"
+        ],
+        "rows": [
+          [
+            "q",
+            "Text search, maximum 100 characters."
+          ],
+          [
+            "developer_id, project_id, city_id, unit_type_id",
+            "Positive Estavo reference IDs. project_ids[] accepts up to 5,000 IDs."
+          ],
+          [
+            "unit_kind",
+            "residential or commercial; mixed types may match either."
+          ],
+          [
+            "bedrooms",
+            "Exact whole bedroom count, 0–30."
+          ],
+          [
+            "min_area, max_area",
+            "Area in square metres; maximum must be at least minimum."
+          ],
+          [
+            "min_price, max_price",
+            "Total EGP price bounds matched against finishing options."
+          ],
+          [
+            "finishing",
+            "unfinished, semi_finished, finished or fully_finished."
+          ],
+          [
+            "amenity",
+            "Amenity slug, maximum 140 characters."
+          ],
+          [
+            "delivery_by, delivery_year",
+            "YYYY-MM-DD delivery cutoff or a year from 2000–2100."
+          ],
+          [
+            "status",
+            "available, by_request, on_hold, sold_out, launching_soon or launching."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Developer comparison returns a median starting-price estimate, its match_basis, sample_count, confidence and as_of. It can fall back from exact type/area to type or category per-square-metre pricing. A null data result means no eligible comparison; it is not a zero valuation. Present it as an estimate and confirm current commercial terms.</p>"
+      }
+    ]
+  },
+  {
+    "id": "resale",
+    "title": "Resale synchronization",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p><code>POST /resale</code> sends a full snapshot whenever your CRM listing changes. The server assigns ownership to your integration’s brokerage; you cannot set brokerage, website or local unit ownership. <code>GET /resale</code> searches this integration’s permitted published resale and offerings.</p><p>Generate one <code>event_id</code> UUID per delivery and preserve the exact payload on retries. Keep a stable, case-sensitive <code>crm_listing_id</code> for the property and increase its integer <code>revision</code> for every change. A successful acknowledgement is HTTP 200 and includes the mapped <code>estavo_unit_id</code>. Old revisions cannot overwrite newer stock; conflicts return 409.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Inactive fictional listing · POST /resale",
+        "text": "{\n  \"event_id\": \"GENERATE_A_UUID\",\n  \"listing\": {\n    \"crm_listing_id\": \"crm-a:demo-001\",\n    \"revision\": 1,\n    \"project_id\": null,\n    \"city_id\": 1,\n    \"area_id\": 1,\n    \"unit_type_id\": 1,\n    \"title_en\": \"Integration demo — not for sale\",\n    \"currency\": \"EGP\",\n    \"finishing_options\": [\n      {\"finishing_type\": \"fully_finished\", \"min_price\": 12000000, \"max_price\": 14000000}\n    ],\n    \"size_sqm\": 165,\n    \"is_active\": false,\n    \"listing_status\": \"off_market\",\n    \"image_urls\": []\n  }\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p>Replace all reference IDs with your lookup results; the example’s IDs are placeholders. Area must belong to the city. A linked project must use its matching city and area. Use <code>project_id: null</code> for standalone resale.</p><p><strong>Prices belong in finishing options.</strong> Send a nonempty <code>finishing_options</code> array with unique finishing types and nonnegative integer EGP minimum/maximum prices. Maximum must be at least minimum. Top-level <code>price_egp</code> and scalar <code>finishing_type</code> are rejected. See the downloadable resale schema for every field and finishing enum.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Listing lifecycle",
+        "head": [
+          "State",
+          "is_active",
+          "listing_status"
+        ],
+        "rows": [
+          [
+            "Available",
+            "true",
+            "available"
+          ],
+          [
+            "Reserved",
+            "true",
+            "reserved"
+          ],
+          [
+            "Withdrawn",
+            "false",
+            "off_market"
+          ],
+          [
+            "Sold",
+            "false",
+            "sold"
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Every newer snapshot replaces CRM-owned fields in full. Omitted optional values clear earlier values; omitted or empty images clear the gallery. Deactivation still requires the full required listing fields. Omission from a feed does not withdraw a listing; send a newer inactive snapshot. There is no DELETE route.</p><p>Optional fields cover bedrooms, bathrooms, delivery, coordinates, descriptions, commercial terms and up to 20 distinct public HTTPS image URLs. Private seller details are not returned in public inventory. The full schema defines limits and accepted values.</p><p>Resale search accepts location/type references, price, size, bedroom and finishing filters, <code>page</code>, <code>per_page</code> (maximum 7) and <code>locale</code> (<code>ar</code>/<code>en</code>).</p>"
+      }
+    ]
+  },
+  {
+    "id": "offerings",
+    "title": "Contract transfers & fractions",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p><code>POST /offerings</code> stores contract transfers and fractional interests separately from whole-unit resale. It requires resale/chatbot permission. Send <code>event_id</code> and an <code>offering</code> object. Use a stable <code>external_id</code>, increasing <code>revision</code>, and <code>asset_type</code> of <code>contract_transfer</code> or <code>fraction</code>.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Fictional fraction · POST /offerings",
+        "text": "{\n  \"event_id\": \"GENERATE_A_UUID\",\n  \"offering\": {\n    \"external_id\": \"crm-a:share-001\",\n    \"revision\": 1,\n    \"asset_type\": \"fraction\",\n    \"is_active\": true,\n    \"available_until\": \"REPLACE_WITH_FUTURE_ISO_DATETIME\",\n    \"title\": \"Example ownership share\",\n    \"city_name\": \"Example city\",\n    \"unit_type\": \"apartment\",\n    \"price_egp\": 500000,\n    \"asset_price_egp\": 1000000,\n    \"remaining_egp\": 500000,\n    \"shares_held\": 1,\n    \"shares_total\": 8\n  }\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p><code>price_egp</code> means <strong>cash due now</strong>, including your buyer fees; <code>asset_price_egp</code> is the contract/share value and <code>remaining_egp</code> is additional installments. Never display a share price as a whole-property price. Fractions require integer shares with 1 ≤ held ≤ total; the server derives the percentage.</p><p>Withdraw with an event ID and <code>external_id</code>, higher <code>revision</code>, <code>asset_type</code> and <code>is_active: false</code>. Expired/inactive records disappear from public search. Private holder names, contact details, documents and arbitrary JSON are rejected. Offering filters use partner-local names rather than Estavo reference IDs. Search fractions with <code>GET /resale?asset_type=fraction</code>.</p>"
+      }
+    ]
+  },
+  {
+    "id": "workspaces",
+    "title": "Workspaces & shared records",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>A workspace groups a client’s website and customer workflows inside your integration. Explicit workspaces are useful when you serve several clients. If a resource omits <code>workspace_id</code>, the account’s default workspace is selected or created. All related records must use that same workspace.</p><p>External IDs are unique per integration and resource kind, not per workspace. Namespace them, for example <code>client-a:lead-123</code>. Resource IDs returned by Estavo are UUIDs; retain them in your system.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Shared resource operations",
+        "head": [
+          "Method",
+          "Path",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "GET / POST",
+            "/workspaces",
+            "List / create; requires workspaces capability."
+          ],
+          [
+            "GET / POST",
+            "/websites",
+            "List / register; requires analytics capability."
+          ],
+          [
+            "GET / POST",
+            "/customers, /leads",
+            "Separate endpoints; requires leads capability."
+          ],
+          [
+            "GET / POST",
+            "/viewings",
+            "List / create; requires viewings capability."
+          ],
+          [
+            "GET / POST",
+            "/saved-searches",
+            "List / create; requires saved_searches capability."
+          ],
+          [
+            "GET / POST",
+            "/proposals",
+            "List / create; requires proposals capability."
+          ],
+          [
+            "GET / PATCH",
+            "/{resource}/{id}",
+            "Read / update each resource above. PATCH requires current revision."
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "label": "Create a workspace · POST /workspaces",
+        "text": "{\n  \"external_id\": \"client-a:workspace\",\n  \"name\": \"Client A\"\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p>Every POST/PATCH here needs <code>Idempotency-Key</code>. Create resource fields directly in the request body, not inside a <code>data</code> envelope. Customer contact records use name plus optional email, phone and contact_permission. Save contact details only with the appropriate permission.</p>"
+      }
+    ]
+  },
+  {
+    "id": "leads",
+    "title": "Leads & viewings",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Connect a website inquiry to an operational record: create a customer, create its lead, then request a viewing against that lead. Request leads and viewings capabilities together for this workflow. Analytics events describe successful actions; they do not create customer records or book appointments.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Create customer · POST /customers",
+        "text": "{\n  \"external_id\": \"client-a:buyer-123\",\n  \"name\": \"Example buyer\",\n  \"contact_permission\": true\n}"
+      },
+      {
+        "type": "code",
+        "label": "Create lead · POST /leads",
+        "text": "{\n  \"external_id\": \"client-a:lead-123\",\n  \"customer_id\": \"CUSTOMER_UUID\",\n  \"website_id\": \"WEBSITE_UUID\",\n  \"property\": {\"source\": \"primary\", \"id\": \"UNIT_ID\", \"payment_plan_id\": 0},\n  \"message\": \"Please arrange a viewing\",\n  \"attribution\": {\n    \"visitor_id\": \"OPAQUE_TRACKER_VISITOR_ID\",\n    \"session_id\": \"OPAQUE_TRACKER_SESSION_ID\",\n    \"utm_source\": \"google\"\n  }\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p>Optional property sources are <code>primary</code>, your permitted <code>resale</code>, or an opaque <code>external</code> reference. Primary/resale references enforce the corresponding inventory permission and public visibility. Lead property IDs are strings. Lead states: <code>new</code>, <code>assigned</code>, <code>contacted</code>, <code>qualified</code>, <code>won</code>, <code>lost</code>. Use PATCH with revision for assignment or state changes.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Request viewing · POST /viewings",
+        "text": "{\n  \"external_id\": \"client-a:viewing-123\",\n  \"lead_id\": \"LEAD_UUID\",\n  \"requested_at\": \"REPLACE_WITH_FUTURE_ISO_DATETIME\",\n  \"timezone\": \"Africa/Cairo\"\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p>Viewing creation requires a future time and IANA timezone. It starts <code>requested</code>. Confirm with status <code>confirmed</code> and <code>confirmed_at</code>; then it can become <code>completed</code>, <code>cancelled</code> or return to <code>requested</code> for rescheduling. Cancelled viewings can be requested again; completed viewings cannot reopen. An inquiry does not automatically confirm an appointment.</p><p>After the lead/viewing API acknowledges success, capture <code>inquiry_submitted</code> or <code>viewing_requested</code>. Use <code>tracker.context()</code> to obtain opaque visitor/session attribution when consent is present. Keep names, phone numbers, emails and messages in business records, never in PostHog events.</p>"
+      }
+    ]
+  },
+  {
+    "id": "saved-searches",
+    "title": "Saved searches & matching",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Create a customer’s criteria and let Estavo check for matching stock hourly. This requires saved_searches plus the chosen primary or resale inventory permission. Results are available by polling; <strong>no buyer alerts, emails, WhatsApp messages or other notifications are sent</strong>.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Create a saved search · POST /saved-searches",
+        "text": "{\n  \"external_id\": \"client-a:search-123\",\n  \"customer_id\": \"CUSTOMER_UUID\",\n  \"inventory_source\": \"primary\",\n  \"criteria\": {\n    \"city_id\": 1,\n    \"unit_type_id\": 1,\n    \"min_price\": 8000000,\n    \"max_price\": 14000000,\n    \"min_bedrooms\": 2,\n    \"max_bedrooms\": 3\n  }\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p>Replace example reference IDs. Criteria support city_id, area_id, project_id, unit_type_id, min_price, max_price, min_bedrooms and max_bedrooms. Price bounds are total EGP prices, not installment budgets. Set status <code>active</code>, <code>paused</code> or <code>deleted</code> through revision-safe PATCH.</p><p><code>GET /saved-searches/{id}/matches</code> returns current cards and <code>meta.total</code>, <code>checked_at</code>, <code>truncated</code> and <code>notifications_enabled: false</code>. Up to 50 primary or 7 resale matches are cached. Newly created searches may have no results until their first matching run. Check freshness instead of treating an unchecked search as no demand.</p>"
+      }
+    ]
+  },
+  {
+    "id": "proposals",
+    "title": "Branded proposals & PDFs",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Create an Arabic or English draft combining 1–10 permitted properties, selected payment plans, photos and agent details. Estavo resolves property details into a snapshot. Primary and resale access remain enforced; external property references are not accepted for proposals.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Create proposal · POST /proposals",
+        "text": "{\n  \"external_id\": \"client-a:proposal-123\",\n  \"title\": \"Your selected properties\",\n  \"locale\": \"en\",\n  \"brand_name\": \"Example brokerage\",\n  \"agent_name\": \"Example agent\",\n  \"expires_at\": \"REPLACE_WITH_FUTURE_ISO_DATETIME\",\n  \"properties\": [{\"source\": \"primary\", \"id\": 123, \"payment_plan_id\": 0}],\n  \"notes\": \"Confirm current availability and final terms before booking.\"\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p>Replace property IDs and choose an eligible plan. <code>payment_plan_id: 0</code> explicitly selects cash. Optional fields include customer_id and agent_contact.</p><ol><li><code>POST /proposals/{id}/publish</code> with <code>{}</code> and a fresh idempotency key queues PDF rendering.</li><li>Poll <code>GET /proposals/{id}</code> until status is <code>published</code>. Use the returned <code>data.data.share_url</code>.</li><li><code>GET /proposals/{id}/pdf</code> downloads the PDF using backend credentials.</li><li><code>POST /proposals/{id}/revoke</code> with <code>{}</code> disables the public link.</li></ol><p>Published snapshots are immutable; create a new proposal to change terms. If rendering fails, publish again with a new key. Expiry or account suspension also disables public access. Photos use bounded trusted thumbnails with a text-only fallback when unavailable.</p>"
+      }
+    ]
+  },
+  {
+    "id": "chatbot",
+    "title": "AI chatbot",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>The chatbot answers buyers using your integration’s published resale and public contract-transfer/fraction offerings. It requires resale/chatbot access and an available chatbot credit balance. The private Estavo credential stays on your backend; proxy your website’s chat through it.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Start conversation · POST /chatbot/conversations",
+        "text": "{\n  \"visitor_id\": \"opaque-client-visitor-123\",\n  \"locale\": \"en\",\n  \"developer_inventory\": \"disabled\"\n}"
+      },
+      {
+        "type": "code",
+        "label": "Send message · POST /chatbot/conversations/{conversation_id}/messages",
+        "text": "{\n  \"client_message_id\": \"GENERATE_A_UUID\",\n  \"message\": \"Show me resale apartments below 15 million EGP.\"\n}"
+      },
+      {
+        "type": "html",
+        "html": "<p>The start response supplies <code>data.conversation_id</code> and a welcome message. Message responses contain <code>data.reply</code>, public <code>recommendations</code> and <code>credits_remaining</code>. Use the same message UUID and text after a timeout. Changed text or a different conversation with the same UUID returns <code>message_conflict</code> (409).</p><p>One successful buyer message costs one chatbot credit; welcomes, exact retries and failed replies are free. Credits do not renew automatically. Check <code>GET /chatbot/credits</code> for <code>data.remaining</code> and <code>data.used</code>. These credits are separate from media service credits.</p><p>Developer inventory is disabled by default. With primary permission, set <code>developer_inventory: \"fallback\"</code> for a conversation; developer results are used on explicit buyer requests or as the permitted fallback after partner search. Seller names and contacts are excluded from search results and AI input.</p><p>Serialize messages within a conversation. On <code>conversation_busy</code> (409), retry later with the same message ID/text. <code>chatbot_busy</code> (429) includes Retry-After; capacity is bounded to eight active turns globally and normally four per account. Empty credit balance returns <code>chatbot_credits_exhausted</code> (429).</p>"
+      }
+    ]
+  },
+  {
+    "id": "analytics",
+    "title": "Direct PostHog analytics",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Each analytics-enabled integration gets a dedicated PostHog project. Its client websites share that project and are separated by website, workspace and environment identifiers. Your website sends browser events <strong>directly to PostHog</strong>; Estavo does not proxy event traffic.</p><h3>Get the public configuration</h3><ol><li>Ask your Estavo contact to enable analytics for your integration, then check the configuration endpoint below until setup is ready.</li><li><code>GET /analytics/configuration</code> returns enabled/configured/status, project_id, project_token, api_host and direct_ingestion. If setup is pending, failed or unavailable, no token is returned. Retry later or contact Estavo; no new API key is needed.</li><li>Register each client website with <code>POST /websites</code>. Use its exact HTTPS origin, without a path, and environment <code>production</code> or <code>sandbox</code>.</li><li>From your backend, fetch <code>GET /websites/{id}/tracking</code>. Embed only this public configuration in the frontend. It includes the website/workspace identity required by the tracking wrapper.</li></ol>"
+      },
+      {
+        "type": "code",
+        "label": "Register website · POST /websites",
+        "text": "{\n  \"external_id\": \"client-a:website\",\n  \"name\": \"Client A website\",\n  \"origin\": \"https://example.com\",\n  \"environment\": \"production\"\n}"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Install the frontend tracker</h3><p>Install <code>posthog-js</code>. Download the <a href=\"https://api-brokers.estavo.space/integrations/estavo-tracking.mjs\" download>Estavo tracking wrapper</a> and vendor it in your frontend bundle. Check <code>configured</code> before initializing. Fetch website configuration through your backend, not with private Estavo credentials in the browser.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Install PostHog SDK",
+        "text": "npm install posthog-js"
+      },
+      {
+        "type": "code",
+        "label": "Frontend tracking · after website configuration is loaded",
+        "text": "import posthog from 'posthog-js';\nimport { createEstavoTracker } from './estavo-tracking.mjs';\n\n// publicWebsiteConfiguration is data from GET /websites/{id}/tracking.\nconst tracker = createEstavoTracker(posthog, publicWebsiteConfiguration);\n\n// Call only after the visitor's actual consent decision.\ntracker.consent(true);\ntracker.track('property_viewed', {\n  property_id: 123,\n  property_source: 'primary',\n  project_id: 456,\n  locale: 'en'\n});\n\n// Add these opaque references to the backend lead attribution, if present.\nconst attribution = tracker.context();\n\n// When consent is withdrawn:\ntracker.consent(false);"
+      },
+      {
+        "type": "html",
+        "html": "<p>The wrapper starts opted out, disables autocapture, session replay and automatic page events, scopes identity/persistence to the website, and strips unapproved fields and default URLs. It checks the installation origin. Allow the returned ingestion host (for example <code>https://eu.i.posthog.com</code>) in your website’s <code>connect-src</code> CSP. A different subdomain is a different origin.</p><p>A project token alone does not supply attribution. Use the registered website configuration and wrapper instead of a bare PostHog initialization. The public token is a capture token, not a private query or management credential. Use only the <code>project_token</code> returned for your integration.</p>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Required agent implementation checklist</h3><p>When analytics is enabled, implement this workflow as part of the integration automatically. Read this analytics guide, the events guide and the platform contract before coding. Use the official <a href=\"https://posthog.com/docs/libraries/js\">PostHog JavaScript SDK documentation</a>, <a href=\"https://posthog.com/docs/libraries/js/config\">configuration reference</a>, <a href=\"https://posthog.com/docs/product-analytics/capture-events\">event capture guide</a> and <a href=\"https://posthog.com/docs/libraries/js/security\">browser SDK security guide</a> for SDK usage. Estavo’s wrapper and approved event schema define the integration-specific behavior.</p><ol><li>Install posthog-js and vendor the linked Estavo wrapper. Initialize once in browser-only code, after public website configuration is available. For SSR applications, defer initialization to the client lifecycle.</li><li>Use the returned api_host directly. Do not add a proxy, Estavo ingestion endpoint, backend event forwarding or a hardcoded project token. Private Estavo API keys and PostHog query/management keys never belong in the frontend.</li><li>Connect consent controls to tracker.consent; never assume acceptance. Wire enabled property/search/save/comparison/contact/proposal/tour UI events through tracker.track using the events guide. Capture inquiry/viewing success only after the business API succeeds. Keep contact details, messages and full URLs out of event properties.</li><li>Generate backend registration/configuration code using empty runtime credentials. Pending analytics configuration must disable tracking gracefully and retry sensibly; it must not block the website.</li><li>Test no capture before consent or after withdrawal, approved event names/properties, registered origin, website/workspace attribution, direct ingestion host, unavailable configuration and duplicate initialization. Mock SDK/network calls during setup. After the partner manually adds credentials, verify a consented browser request goes to the returned PostHog ingestion host and appears in the dedicated project. Do not claim live ingestion verified before that check.</li></ol>"
+      }
+    ]
+  },
+  {
+    "id": "events",
+    "title": "Tracking events & privacy",
+    "blocks": [
+      {
+        "type": "table",
+        "label": "Approved event names",
+        "head": [
+          "Event",
+          "Capture when"
+        ],
+        "rows": [
+          [
+            "property_viewed",
+            "A visitor opens a property detail."
+          ],
+          [
+            "search_performed",
+            "A visitor submits structured search criteria."
+          ],
+          [
+            "search_results_viewed",
+            "Search results are displayed; include result_count, including zero."
+          ],
+          [
+            "property_saved",
+            "A visitor saves a property."
+          ],
+          [
+            "comparison_viewed",
+            "A comparison is viewed."
+          ],
+          [
+            "contact_clicked",
+            "A contact channel is clicked; this is not a confirmed inquiry."
+          ],
+          [
+            "inquiry_submitted",
+            "The backend acknowledges successful lead creation."
+          ],
+          [
+            "viewing_requested",
+            "The backend acknowledges a viewing request."
+          ],
+          [
+            "proposal_viewed",
+            "A shared proposal is viewed."
+          ],
+          [
+            "tour_opened",
+            "A tour is opened."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Allowed custom properties: <code>property_id</code>, <code>property_source</code>, <code>project_id</code>, <code>city_id</code>, <code>area_id</code>, <code>unit_type_id</code>, <code>min_price</code>, <code>max_price</code>, <code>min_bedrooms</code>, <code>max_bedrooms</code>, <code>result_count</code>, <code>channel</code>, opaque <code>lead_id</code>, <code>viewing_id</code>, <code>proposal_id</code>, <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code> and <code>locale</code>. Use only string, number or boolean values. Strings are bounded to 150 characters.</p><p>Integration ID, workspace ID, website ID, environment and event schema version are assigned by the wrapper. Do not override them. Use structured criteria instead of free-text search queries. Never send email addresses, phone numbers, names, inquiry messages, full URLs or other personal contact details.</p><p><code>tracker.identify()</code> accepts a stable opaque reference beginning with a letter and containing letters, digits, underscores or hyphens (up to 100 characters). Never identify by email or phone. Use <code>tracker.reset()</code> when changing visitor identity.</p><div class=\"note\"><p><strong>Capture is not proof of a sale.</strong> Consent choices, ad blockers and forged browser submissions affect analytics. Public capture tokens can be copied. The wrapper’s 120 events/minute cap is a client behavior limit, not authenticated abuse prevention or a guaranteed PostHog quota.</p></div>"
+      }
+    ]
+  },
+  {
+    "id": "reports",
+    "title": "Partner analytics reports",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Fetch reports from your backend using the integration credentials. All five report routes require <code>website_id</code>, <code>from</code> and <code>to</code> (YYYY-MM-DD, UTC dates, within the last 30 calendar days). A report is a persisted hourly aggregate, not a live PostHog query.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Report request · GET",
+        "text": "/analytics/overview?website_id=WEBSITE_UUID&from=YYYY-MM-DD&to=YYYY-MM-DD"
+      },
+      {
+        "type": "table",
+        "label": "Report routes",
+        "head": [
+          "Route",
+          "What it covers"
+        ],
+        "rows": [
+          [
+            "/analytics/overview",
+            "Demand and activity overview plus available business counts."
+          ],
+          [
+            "/analytics/properties",
+            "Property and project interest."
+          ],
+          [
+            "/analytics/search-demand",
+            "Location, total-price demand and zero-result searches."
+          ],
+          [
+            "/analytics/campaigns",
+            "UTM source, medium and campaign attribution."
+          ],
+          [
+            "/analytics/funnel",
+            "Ordered same-session behavioral funnel and separately sourced business outcomes."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Inspect <code>generated_at</code>, <code>days_available</code> and truncation before displaying a report as current. New websites may need an hourly refresh before events appear.</p><p>The browser view-to-inquiry funnel follows ordered first view/contact/inquiry events within one visitor session and UTC day. Lead-to-viewing conversion uses leads created in the period and their current viewing status. These use different denominators. Empty or stale analytics never replace persisted leads, viewing outcomes or won-lead counts, and must not be used for billing.</p>"
+      }
+    ]
+  },
+  {
+    "id": "media",
+    "title": "AI media services",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Enhance property photos, furnish interiors, create 360 tours or produce photo walkthrough videos. Each service must be enabled for the integration. <code>GET /services</code> returns enabled services plus <code>credits_remaining</code> and <code>credits_used</code>. Treat the returned quote as the authoritative cost before submission.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Service credits per input image",
+        "head": [
+          "Service",
+          "Credits",
+          "Output / distinction"
+        ],
+        "rows": [
+          [
+            "photo_enhancement",
+            "10",
+            "Enhanced JPEG."
+          ],
+          [
+            "furnishing",
+            "30",
+            "Furnished JPEG in the selected style."
+          ],
+          [
+            "tours · mode ai",
+            "50",
+            "Generated navigable 360 tour; surroundings are imagined."
+          ],
+          [
+            "tours · mode panorama",
+            "5",
+            "Navigable tour from supplied 2:1 equirectangular panoramas."
+          ],
+          [
+            "walkthroughs",
+            "50",
+            "MP4 of AI-enhanced photos, four seconds per photo; not reconstructed spatial movement."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<h3>Upload, quote, submit, poll</h3><ol><li><code>POST /uploads</code> with MIME, byte size and optional workspace_id. Save <code>data.asset_id</code> and the signed <code>data.upload</code> URL/headers. It expires after 15 minutes.</li><li>PUT the raw image bytes directly to that storage URL using the returned headers. Do not send Estavo API credentials to storage.</li><li><code>POST /uploads/{asset_id}/complete</code> with <code>{}</code>. Estavo verifies bytes, dimensions and type, then freezes the input. Repeat for each image.</li><li><code>POST /service-quotes</code> with service, verified asset IDs and optional style/workspace_id. Only tours accept mode. Save the quote resource ID and its <code>data.credits</code>; quotes expire after 15 minutes.</li><li><code>POST /service-jobs</code> with quote_id and max_credits. Use one idempotency key for this logical submission and retain it through retries. Credits are reserved once.</li><li>Poll <code>GET /service-jobs/{job_id}</code> until completed, failed or cancelled. Completed image/video jobs expose outputs; download them through the authenticated output route. Tours use the viewer route.</li></ol>"
+      },
+      {
+        "type": "code",
+        "label": "Request direct upload · POST /uploads",
+        "text": "{\"mime\":\"image/jpeg\",\"size\":100000}"
+      },
+      {
+        "type": "code",
+        "label": "Quote furnishing · POST /service-quotes",
+        "text": "{\n  \"service\": \"furnishing\",\n  \"asset_ids\": [\"READY_ASSET_UUID\"],\n  \"style\": \"egyptian-modern\"\n}"
+      },
+      {
+        "type": "code",
+        "label": "Submit quoted job · POST /service-jobs",
+        "text": "{\"quote_id\":\"QUOTE_UUID\",\"max_credits\":30}"
+      },
+      {
+        "type": "html",
+        "html": "<p>All the JSON writes above require an idempotency key; use a different key for each logical step. Upload size must match the actual file. Accepted source types are JPEG, PNG and WebP, up to 15 MiB and 60 million pixels. Jobs accept 1–10 distinct ready assets from the same workspace.</p><p>Styles: <code>egyptian-modern</code>, <code>egyptian-classic</code>, <code>city-inspired</code>. For tours, mode <code>ai</code> is the default; mode <code>panorama</code> requires approximately 2:1 equirectangular input images.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Media job routes",
+        "head": [
+          "Method",
+          "Path",
+          "Purpose"
+        ],
+        "rows": [
+          [
+            "GET",
+            "/service-jobs",
+            "List account jobs; shared resource pagination."
+          ],
+          [
+            "GET",
+            "/service-jobs/{id}",
+            "Read state, reserved credits and outputs."
+          ],
+          [
+            "GET",
+            "/service-jobs/{id}/outputs/{index}",
+            "Download completed image/video; index starts at 0. Not used for tours."
+          ],
+          [
+            "GET",
+            "/service-jobs/{id}/viewer",
+            "Get a tour URL; refresh photographed-tour signed links when needed."
+          ],
+          [
+            "POST",
+            "/service-jobs/{id}/cancel",
+            "Cancel only a queued job that has not started; JSON {} and idempotency key."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Successful jobs consume reserved credits once. Failed jobs, deadline-expired jobs and cancellation before processing return the reservation once. Jobs have a 24-hour overall deadline. An accepted quote is single use. An ambiguous submission timeout must be retried with the original key, not a new job.</p><p>Source uploads and image/video results are private. Photographed tours use expiring signed viewer links; AI tours use unguessable published CDN viewer URLs. Share outputs only with intended recipients. Label AI-generated scenes accurately. Results do not automatically replace media on a live listing.</p>"
+      }
+    ]
+  },
+  {
+    "id": "change-feed",
+    "title": "Poll business changes",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p><code>GET /events?after=0&amp;per_page=100</code> returns durable business changes for your integration. It is separate from browser analytics. Save <code>meta.next_cursor</code> only after successfully processing the page and send it as <code>after</code> on the next poll. Optionally filter by workspace_id.</p><p>Events include resource identity, kind, revision and payload information. Use the corresponding GET route to read the current resource. Process changes idempotently in your own system and continue until caught up; an empty page retains your cursor. Do not infer a buyer notification from an event.</p><p>There are currently <strong>no outbound buyer notifications, matching alerts or new outbound webhooks</strong>. You own polling and any separately agreed downstream messaging. The event feed has its own 60 requests/minute account limit in addition to the overall ceiling.</p>"
+      }
+    ]
+  },
+  {
+    "id": "limits",
+    "title": "Rate limits & quotas",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>The integration’s configured overall requests/minute allowance remains a ceiling. The workload limits below also apply across the account’s credentials, websites and IP addresses; the lower applicable limit wins. HTTP 429 returns <code>Retry-After</code> in seconds. Wait that long plus jitter and retry safely; changing keys or IPs does not reset account limits.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Default partner limits",
+        "head": [
+          "Workload",
+          "Limit"
+        ],
+        "rows": [
+          [
+            "Reads",
+            "120/minute"
+          ],
+          [
+            "Platform writes",
+            "30/minute"
+          ],
+          [
+            "Chatbot routes",
+            "20/minute; separate concurrent-turn limits also apply"
+          ],
+          [
+            "Media job submissions",
+            "5/minute and 10 accepted new jobs/hour"
+          ],
+          [
+            "Media queued or processing",
+            "2/account; 8 actively processing across partner accounts"
+          ],
+          [
+            "Analytics report reads",
+            "20/minute"
+          ],
+          [
+            "Business event feed",
+            "60/minute"
+          ],
+          [
+            "New full catalogue sync",
+            "Once/account per 3,600 seconds; resumable for 2 hours"
+          ],
+          [
+            "JSON request body",
+            "512 KiB"
+          ],
+          [
+            "Source images",
+            "15 MiB/image, 60 million pixels, 10 images/job"
+          ],
+          [
+            "New uploads",
+            "100/account/day"
+          ],
+          [
+            "Proposal publishes",
+            "10/account/hour"
+          ],
+          [
+            "Registered websites",
+            "100/account"
+          ],
+          [
+            "Active saved searches",
+            "500/account"
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>PostHog browser events bypass Estavo servers, so Estavo’s API limits do not enforce PostHog ingestion quotas. Space polling requests sensibly and back off on temporary capacity errors; do not poll every resource every second.</p>"
+      }
+    ]
+  },
+  {
+    "id": "errors",
+    "title": "Errors & troubleshooting",
+    "blocks": [
+      {
+        "type": "table",
+        "label": "HTTP status guide",
+        "head": [
+          "Status",
+          "Meaning",
+          "Action"
+        ],
+        "rows": [
+          [
+            "401",
+            "Missing, invalid or replaced credentials.",
+            "Verify both authentication headers; confirm you are using the current key."
+          ],
+          [
+            "402",
+            "Media service credits exhausted.",
+            "Check /services and contact Estavo for credits."
+          ],
+          [
+            "403",
+            "Capability disabled or access not permitted.",
+            "Check account permissions and related inventory access."
+          ],
+          [
+            "404",
+            "Resource absent, not public or outside account/workspace.",
+            "Verify IDs and ownership; do not retry guessed IDs."
+          ],
+          [
+            "409",
+            "Revision/idempotency conflict, invalid state or catalogue sync required.",
+            "Inspect the code, read current state and reconcile before a new operation."
+          ],
+          [
+            "413",
+            "Body/page too large.",
+            "Reduce JSON size or catalogue per_page."
+          ],
+          [
+            "422",
+            "Validation failed, invalid asset/quote or unsupported input.",
+            "Read field errors and correct the payload."
+          ],
+          [
+            "429",
+            "Rate/capacity limit or chatbot credit exhaustion.",
+            "Inspect code and Retry-After; credit exhaustion requires top-up."
+          ],
+          [
+            "503",
+            "Temporary read contention or service unavailable.",
+            "Honor Retry-After and retry with backoff."
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<h3>Common fixes</h3><ul><li><strong>Analytics token is missing:</strong> check <code>GET /analytics/configuration</code>. Pending setup needs time; failed/unavailable setup needs Estavo’s attention. Do not request a replacement integration key just for pending analytics.</li><li><strong>Events are absent:</strong> verify configured is true, exact registered origin, actual consent, correct website configuration, approved event names and allowed properties. Check browser blocking/CSP and the direct PostHog host.</li><li><strong>Report is empty:</strong> use the correct website/environment and UTC date range, inspect freshness, then allow an hourly aggregation cycle.</li><li><strong>Catalogue start is limited:</strong> use <code>resume_sync_id</code> from the 429 response and resume the current run.</li><li><strong>Upload completion fails:</strong> use the actual file size, signed headers and supported image bytes. A renamed non-image file is not valid.</li><li><strong>Media charge is uncertain after timeout:</strong> retry the same submission key and body. Do not submit another quote/job to check.</li><li><strong>Resale is rejected:</strong> send finishing_options, correct numeric references and full snapshots; remove top-level price_egp and finishing_type.</li></ul>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Correlate an error with support</h3><p>Every v1 response includes <code>X-Request-ID</code>. Error bodies consistently include <code>code</code>, <code>message</code>, <code>request_id</code>, field <code>errors</code>, and <code>retry_after</code> (null when absent). Existing endpoint-specific fields remain. Retry-After is measured in seconds; wait it plus jitter. Never blindly retry credit exhaustion or permission errors. Reuse the same idempotency/message key after an uncertain write result.</p><p>When contacting Estavo, include the <code>request_id</code>, HTTP method, endpoint template, HTTP status and error code. Describe the expected result and when the error occurred. Do not include API keys, signed URLs, customer messages or other personal data in support messages.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Example error envelope",
+        "text": "{\"code\":\"validation_failed\",\"message\":\"The given data was invalid.\",\"request_id\":\"00000000-0000-4000-8000-000000000001\",\"errors\":{\"visitor_id\":[\"The visitor id field is required.\"]},\"retry_after\":null}"
+      }
+    ]
+  },
+  {
+    "id": "downloads",
+    "title": "Downloads & launch checklist",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Use the human-readable guide for the complete integration flow. The machine-readable files below have explicitly scoped coverage; neither is a combined specification of every legacy and platform endpoint.</p><ul><li><a href=\"/documentation/downloads/platform.openapi.json\" download>Platform OpenAPI JSON</a> — workspaces, customer workflows, analytics, catalogue sync admission and media services.</li><li><a href=\"/documentation/downloads/resale.schema.json\" download>Resale request JSON Schema</a> — complete listing field constraints and finishing types for the v1 resale body.</li><li><a href=\"https://api-brokers.estavo.space/integrations/estavo-tracking.mjs\" download>Estavo tracking wrapper</a> — vendor this module in your frontend alongside posthog-js.</li></ul><p>Ask Estavo for your integration’s Postman collection if you prefer ready-made requests. Its API key is intentionally blank; set it in a private local/server environment.</p><h3>Before you launch</h3><ul><li>Confirm enabled capabilities and the current credentials with GET /account.</li><li>Keep private credentials out of bundles, browser requests, logs and public repositories.</li><li>Test timeout retries with retained idempotency keys, event IDs and message IDs.</li><li>Complete a full catalogue pull before replacing local stock; revalidate a live offer.</li><li>Verify workspace isolation, revision conflicts and inactive resale handling.</li><li>Register every website and verify consent, attribution and direct PostHog capture.</li><li>Check report freshness and keep business outcomes separate from browser counts.</li><li>Approve quoted media credits, test job failures/cancellation and label generated content.</li><li>Handle 429/Retry-After and monitor errors without logging customer data or secrets.</li></ul>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Complete versioned v1 contract</h3><p><a href=\"/documentation/downloads/complete.openapi.json\" download>Download the complete OpenAPI contract</a> for all v1 routes: inventory, resale, chatbot, CRM, analytics, AI media, onboarding and sandbox. It includes shared error schemas, authentication and deprecated extension aliases. The earlier platform-only contract remains for compatibility. CI compares the complete specification against registered v1 routes and checks response/error behavior in integration tests. The wizard receives the complete contract filtered by its enabled features.</p>"
+      }
+    ]
+  }
+]
