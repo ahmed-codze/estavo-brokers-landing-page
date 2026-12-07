@@ -693,3 +693,7 @@ html body.es-landing .es-home-main .es-home-story--lead .es-home-story__title { 
 .sc--game .sc-pill--corner { inset-block: .9em auto; }
 /* Phones: product compositions without the floating 3D objects, so the screen itself is readable. */
 @media (max-width: 40rem) { .pd .pd-obj { display: none !important; } }
+
+/* demo logos and avatars replace single-letter placeholders */
+.dm { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: inherit; }
+:is(i, span, b):has(> .dm) { padding: 0 !important; overflow: hidden; background: none !important; }

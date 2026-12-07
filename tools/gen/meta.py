@@ -3,9 +3,9 @@ import stage
 def ev(ar): return [tt(ar,'مشاهدة مشروع','Project viewed'),tt(ar,'اختيار منطقة','Area selected'),tt(ar,'طلب تواصل','Contact request')]
 def a_hero(ar):
     e=ev(ar)
-    return col(card(row('<i class="k-logo">'+tt(ar,'ن','N')+'</i>',ts(tt(ar,'موقعك','Your website'),L('yourname.estavo.site')))),
+    return col(card(row(klogo(tt(ar,'ن','N')),ts(tt(ar,'موقعك','Your website'),L('yourname.estavo.site')))),
         wrap(chip(e[0]),chip(e[1]),chip(e[2],'green')),'<b class="k-arrow">↓</b>',
-        card(row(av('M','navy'),ts(tt(ar,'حسابك على','Your account on')+' '+L('Meta'),tt(ar,'باسمك وتحت تحكمك','In your name and under your control')),end(chip(tt(ar,'ملكك','Yours'),'gold')))),cls='k-w20')
+        card(row(av('ADS','navy'),ts(tt(ar,'حسابك على','Your account on')+' '+L('Meta'),tt(ar,'باسمك وتحت تحكمك','In your name and under your control')),end(chip(tt(ar,'ملكك','Yours'),'gold')))),cls='k-w20')
 def a_own(ar):
     return card(T(tt(ar,'باسمك','In your name')),chk(L('Meta Business')),chk(L('Dataset / Pixel')),chk(L('Ad Account')),cls='k-col k-w17')
 def a_named(ar):

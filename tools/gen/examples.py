@@ -2,7 +2,7 @@ from common import *
 import stage
 MK='https://brokers.estavo.space/go/?ref=default-landing-page-market'
 def a_hero(ar):
-    return col(card(row('<i class="k-logo">'+tt(ar,'ن','N')+'</i>',ts(tt(ar,'نور العقارية','Nour Realty'),L('yourname.estavo.site'))),
+    return col(card(row(klogo(tt(ar,'ن','N')),ts(tt(ar,'نور العقارية','Nour Realty'),L('yourname.estavo.site'))),
         g3(tile(A,L('8.4M'),'dark'),tile(B,L('10.37M'),'dark'),tile(C,L('15.2M'),'dark')),cls='k-col k-w24'),
         row(chip(tt(ar,'السوق','Market'),'dark'),chip(tt(ar,'موقعك','Your website')),chip(tt(ar,'تحسين الوحدات','Unit enhancement'),'green')),cls='k-w24')
 def a_market(ar):
@@ -17,10 +17,10 @@ def a_news(ar):
     return col(card(row(chip(tt(ar,'إطلاق جديد','New launch'),'green'),ts(tt(ar,'مشروع جديد في التجمع','New project in New Cairo'),tt(ar,'النهارده','Today')))),
         card(row(chip(tt(ar,'خطة دفع','Payment plan')),ts(tt(ar,'تقسيط على ٨ سنين','Instalments over 8 years'),tt(ar,'امبارح','Yesterday')))),cls='k-w24')
 def a_site(ar):
-    return card(row('<i class="k-logo">'+tt(ar,'ن','N')+'</i>',ts(tt(ar,'نور العقارية','Nour Realty'),L('yourname.estavo.site'))),
+    return card(row(klogo(tt(ar,'ن','N')),ts(tt(ar,'نور العقارية','Nour Realty'),L('yourname.estavo.site'))),
         g3(tile(A,L('8.4M'),'dark'),tile(B,L('10.37M'),'dark'),tile(C,L('15.2M'),'dark')),cls='k-col k-w24')
 def a_co(ar):
-    return col(card(row('<i class="k-logo">'+tt(ar,'ش','B')+'</i>',ts(tt(ar,'شركتك العقارية','Your Brokerage'),L('yourcompany.com')))),
+    return col(card(row(klogo(tt(ar,'ش','B')),ts(tt(ar,'شركتك العقارية','Your Brokerage'),L('yourcompany.com')))),
         row(av(tt(ar,'م','M'),'navy'),av(tt(ar,'س','S')),av(tt(ar,'ن','N')),chip(tt(ar,'الفريق كله من موقع واحد','The whole team on one website'),'dark')),cls='k-w24')
 def a_act(ar):
     return col(card(row(av(EYE,'green'),ts(tt(ar,'فتح الوحدة ٣ مرات','Opened the unit three times'),tt(ar,'وبص على خطة الدفع','and viewed the payment plan')))),

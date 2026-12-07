@@ -228,7 +228,7 @@ for (const [file, L] of [
             assert.ok(f.querySelector('.pd .pd__scene, .ws .ws-win'), 'product composition');
             const img = f.querySelector('img:not(.daily-brand)');
             assert.ok(img.getAttribute('width') && img.getAttribute('height'));
-            assert.match(img.getAttribute('src'), /assets\/(daily\/|img\/(market|3d|estavo-|home))/);
+            assert.match(img.getAttribute('src'), /assets\/(daily\/|img\/(market|3d|estavo-|home|demo))/);
         });
         assert.equal(doc.querySelector('main .es-home-browser, main .es-home-flow, main [data-home-tasks]'), null);
     });

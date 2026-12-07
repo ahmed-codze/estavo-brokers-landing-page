@@ -13,7 +13,26 @@ def card(*parts,cls=''): return '<span class="k-card'+(' '+cls if cls else '')+'
 def row(*parts,cls=''): return '<span class="k-row'+(' '+cls if cls else '')+'">'+''.join(parts)+'</span>'
 def col(*parts,cls=''): return '<span class="k-col'+(' '+cls if cls else '')+'">'+''.join(parts)+'</span>'
 def chip(t,kind=''): return '<span class="k-chip'+(' k-chip--'+kind if kind else '')+'">'+t+'</span>'
-def av(letter,kind=''): return '<i class="k-av'+(' k-av--'+kind if kind else '')+'">'+letter+'</i>'
+def _ic(d): return '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'
+ICONS={'AI':_ic('<path d="M12 3l1.900 5.100L19 10l-5.100 1.900L12 17l-1.900-5.100L5 10l5.100-1.900z"/><path d="M19 16v4M17 18h4"/>'),
+ 'Q':_ic('<path d="M4 5h16v11H9l-5 4z"/><path d="M9.500 9.500a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .800-1 1.400"/>'),
+ 'PLAN':_ic('<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/>'),
+ 'SEEN':_ic('<path d="M2 13l4 4 8-9M10 16l1.500 1.500L21 8"/>'),
+ 'CLOCK':_ic('<circle cx="12" cy="12" r="8.500"/><path d="M12 7.500V12l3 2"/>'),
+ 'OK':_ic('<path d="M5 12.500l4.500 4.500L19 7.500"/>'),
+ 'DOC':_ic('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 13h5M10 17h5"/>'),
+ 'ADS':_ic('<path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18 9.500a4 4 0 0 1 0 5"/>')}
+ALIAS={'\u061f':'Q','?':'Q','\u066a':'PLAN','%':'PLAN','\u2713\u2713':'SEEN','24':'CLOCK','\u2713':'OK'}
+PERSON={'\u0623':1,'A':1,'\u0645':2,'M':2,'\u0625':2,'Y':2,'\u0633':3,'S':3,'\u0646':4,'N':4,'\u0643':5,'K':5,'\u0648':5,'F':6}
+def av(letter,kind=''):
+    k=ALIAS.get(letter,letter)
+    if 'PDF' in k: k='DOC'
+    if k in ICONS: letter=ICONS[k]
+    elif k in PERSON: return '<i class="k-av k-av--img"><img class="dm" src="/assets/img/demo/person-%d.svg" width="48" height="48" alt=""></i>'%PERSON[k]
+    return '<i class="k-av'+(' k-av--'+kind if kind else '')+'">'+letter+'</i>'
+def klogo(letter,sm=False):
+    n='company' if letter in ('\u0634','B') else 'nour'
+    return '<i class="k-logo'+(' k-logo--sm' if sm else '')+'"><img class="dm" src="/assets/img/demo/logo-%s.svg" width="48" height="48" alt=""></i>'%n
 def face(): return img('pillars/branding.webp',800,450,'k-face')
 def T(t): return '<b class="k-t">'+t+'</b>'
 def S(t): return '<small class="k-s">'+t+'</small>'

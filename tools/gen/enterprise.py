@@ -6,7 +6,7 @@ def tt(ar,a,e): return a if ar else e
 def tile(src,label,kind=''): return '<span class="k-tile">'+img(src)+chip(label,kind)+'</span>'
 def a_hero(ar):
     name=tt(ar,'شركتك العقارية','Your Brokerage')
-    return col(card(row('<i class="k-logo">'+tt(ar,'ش','B')+'</i>',ts(name,L('yourcompany.com')),chip(tt(ar,'عربي / EN','AR / EN')+'','').replace('k-chip','k-chip k-end')),
+    return col(card(row(klogo(tt(ar,'ش','B')),ts(name,L('yourcompany.com')),chip(tt(ar,'عربي / EN','AR / EN')+'','').replace('k-chip','k-chip k-end')),
         '<span class="k-grid3">'+tile('home/project-a.webp',L('8.4M'),'dark')+tile('pillars/project-kin.webp',L('10.37M'),'dark')+tile('home/project-c.webp',L('15.2M'),'dark')+'</span>',cls='k-col k-w24'),
         row(av(tt(ar,'م','M'),'navy'),av(tt(ar,'س','S')),av(tt(ar,'ن','N')),chip(tt(ar,'الفريق كله بيبعت من نفس الموقع','The whole team sends from one website'),'dark')),cls='k-w24')
 def a_shots(ar):
@@ -19,7 +19,7 @@ def a_activity(ar):
     return col(card(row(av(EYE,'green'),ts(tt(ar,'عميل فتح الوحدة','A client opened the unit')+' '+L(3)+' '+tt(ar,'مرات','times'),tt(ar,'وبص على خطة الدفع','and viewed the payment plan')))),
                card(row(av(tt(ar,'س','S')),ts(tt(ar,'السيلز المسؤول: سارة','Assigned to: Sara'),tt(ar,'آخر متابعة النهارده','Last follow-up today')))),cls='k-w20')
 def a_brand(ar):
-    return card(row('<i class="k-logo">'+tt(ar,'ش','B')+'</i>',ts(tt(ar,'شركتك العقارية','Your Brokerage'),L('yourcompany.com'))),
+    return card(row(klogo(tt(ar,'ش','B')),ts(tt(ar,'شركتك العقارية','Your Brokerage'),L('yourcompany.com'))),
         row('<span class="k-swatches"><i style="background:#163e69"></i><i style="background:#2b6cb0"></i><i style="background:#f2b233"></i></span>',chip(tt(ar,'عربي / EN','AR / EN'))),
         '<span class="k-wrap">'+chip(tt(ar,'المشاريع','Projects'))+chip(tt(ar,'الوحدات','Units'))+chip(tt(ar,'تواصل','Contact'),'green')+'</span>',cls='k-col k-w17')
 def a_units(ar):

@@ -4,13 +4,13 @@ def win(url,body): return '<span class="k-win"><span class="k-win__bar"><i></i><
 def unit(src,t,m,p): return '<span class="k-unit">'+img(src)+'<span class="k-unit__b">'+T(t)+S(m)+'<b class="k-price">'+p+'</b></span></span>'
 def site_body(ar,letter,name,title,sub):
     egp=tt(ar,'ج.م','EGP')
-    return (row('<i class="k-logo k-logo--sm">'+letter+'</i>',T(name),'<span class="k-nav">'+S(tt(ar,'المشاريع','Projects'))+S(tt(ar,'الوحدات','Units'))+chip(tt(ar,'تواصل','Contact'),'dark')+'</span>')
+    return (row(klogo(letter,True),T(name),'<span class="k-nav">'+S(tt(ar,'المشاريع','Projects'))+S(tt(ar,'الوحدات','Units'))+chip(tt(ar,'تواصل','Contact'),'dark')+'</span>')
         +'<span class="k-banner">'+img(C,1200,675)+'<span class="k-banner__t"><b>'+title+'</b><small>'+sub+'</small></span></span>'
         +'<span class="k-units">'+unit(A,tt(ar,'شقة ٣ غرف','3-bed apartment'),tt(ar,'التجمع · تقسيط ٨ سنين','New Cairo · 8-yr plan'),L('8.4M')+' '+egp)
         +unit(B,tt(ar,'تاون هاوس','Townhouse'),tt(ar,'الشيخ زايد · استلام 2029','Sheikh Zayed · 2029'),L('10.37M')+' '+egp)
         +unit(D,tt(ar,'فيلا مستقلة','Standalone villa'),tt(ar,'الساحل · جاهزة','North Coast · ready'),L('15.2M')+' '+egp)+'</span>')
 def phone(title,sub,*msgs,kind='wa'):
-    return '<span class="k-phone k-phone--'+kind+'"><span class="k-phone__scr"><span class="k-phone__top">'+av(title[0],'navy' if kind!='wa' else '')+ts(title,sub)+'</span><span class="k-phone__msgs">'+''.join(msgs)+'</span></span></span>'
+    return '<span class="k-phone k-phone--'+kind+'"><span class="k-phone__scr"><span class="k-phone__top">'+av('AI' if kind=='ai' else title[0],'navy' if kind!='wa' else '')+ts(title,sub)+'</span><span class="k-phone__msgs">'+''.join(msgs)+'</span></span></span>'
 def out(t,pre=''): return '<span class="k-msg k-msg--out">'+pre+'<span>'+t+'</span></span>'
 def inc(t,pre=''): return '<span class="k-msg">'+pre+'<span>'+t+'</span></span>'
 def link(src,t,host): return '<span class="k-link">'+img(src)+'<b>'+t+'</b><small>'+L(host)+'</small></span>'
@@ -32,7 +32,7 @@ def crow(letter,name,what,visits,on=False,kind='green'):
 def marketing(ar):
     body=(row(T(tt(ar,'نشاط عملاءك','Client activity')),end(chip(tt(ar,'النهارده','Today'),'green')))
         +crow(tt(ar,'أ','A'),tt(ar,'أحمد','Ahmed'),tt(ar,'فتح شقة ٣ غرف · التجمع','Opened 3-bed · New Cairo'),tt(ar,'٣ زيارات','3 visits'),True)
-        +crow(tt(ar,'م','M'),tt(ar,'منى','Mona'),tt(ar,'فتحت تاون هاوس · زايد','Opened townhouse · Zayed'),tt(ar,'زيارتين','2 visits'))
+        +crow('F',tt(ar,'منى','Mona'),tt(ar,'فتحت تاون هاوس · زايد','Opened townhouse · Zayed'),tt(ar,'زيارتين','2 visits'))
         +crow(tt(ar,'ك','K'),tt(ar,'كريم','Karim'),tt(ar,'ما فتحش اللينك','Has not opened it'),tt(ar,'لسه','Not yet'),False,'warn')
         +'<span class="k-detail">'+g3(*['<span class="k-ts"><b class="k-big">'+b+'</b>'+S(s)+'</span>' for b,s in ((tt(ar,'٣','3'),tt(ar,'زيارات','Visits')),(tt(ar,'٢','2'),tt(ar,'خطة الدفع','Payment plan')),(tt(ar,'١','1'),tt(ar,'سؤال','Question')))])
         +'<span class="k-bars"><i style="block-size:35%"></i><i style="block-size:12%"></i><i class="on" style="block-size:60%"></i><i style="block-size:12%"></i><i style="block-size:12%"></i><i class="on" style="block-size:100%"></i><i style="block-size:12%"></i></span></span>')
@@ -54,7 +54,7 @@ def ai(ar):
         fl('b',card(row(av('✓','navy'),ts(tt(ar,'العميل يكمل معاك','The client continues with you'),tt(ar,'وإنت عارف طلبه','and you know the request'))),cls='k-card--dark')))
 
 def meta(ar):
-    ev=card(row(av('M','navy'),ts(tt(ar,'حسابك على','Your account on')+' '+L('Meta'),tt(ar,'أحداث من موقعك','Events from your website')),end(chip(tt(ar,'ملكك','Yours'),'gold'))),
+    ev=card(row(av('ADS','navy'),ts(tt(ar,'حسابك على','Your account on')+' '+L('Meta'),tt(ar,'أحداث من موقعك','Events from your website')),end(chip(tt(ar,'ملكك','Yours'),'gold'))),
         chk(tt(ar,'مشاهدة مشروع · التجمع','Project viewed · New Cairo')),chk(tt(ar,'اختيار منطقة · الشيخ زايد','Area selected · Sheikh Zayed')),chk(tt(ar,'طلب تواصل','Contact request')),cls='k-col')
     return stage(win('yourname.estavo.site',site_body(ar,tt(ar,'ن','N'),tt(ar,'نور العقارية','Nour Realty'),tt(ar,'وحدات ومشاريع نور العقارية','Nour Realty units and projects'),tt(ar,'القاهرة الجديدة · الشيخ زايد · الساحل','New Cairo · Sheikh Zayed · North Coast'))),
         fl('c',ev),
