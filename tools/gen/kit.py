@@ -31,8 +31,8 @@ def av(letter,kind=''):
     elif k in PERSON: return '<i class="k-av k-av--img"><img class="dm" src="/assets/img/demo/person-%d.svg" width="48" height="48" alt=""></i>'%PERSON[k]
     return '<i class="k-av'+(' k-av--'+kind if kind else '')+'">'+letter+'</i>'
 def klogo(letter,sm=False):
-    n='company' if letter in ('\u0634','B') else 'nour'
-    return '<i class="k-logo'+(' k-logo--sm' if sm else '')+'"><img class="dm" src="/assets/img/demo/logo-%s.svg" width="48" height="48" alt=""></i>'%n
+    n={'\u0634':'logo-company','B':'logo-company','\u062e':'co-3','K':'co-3','\u0633':'co-2','S':'co-2','\u064a':'co-5','Y':'co-5','\u0644':'co-4','L':'co-4'}.get(letter,'logo-nour')
+    return '<i class="k-logo'+(' k-logo--sm' if sm else '')+'"><img class="dm" src="/assets/img/demo/%s.svg" width="48" height="48" alt=""></i>'%n
 def face(): return img('pillars/branding.webp',800,450,'k-face')
 def T(t): return '<b class="k-t">'+t+'</b>'
 def S(t): return '<small class="k-s">'+t+'</small>'

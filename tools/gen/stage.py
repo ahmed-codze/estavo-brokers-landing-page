@@ -44,8 +44,8 @@ def marketing(ar):
         fl('b',card(row(av(EYE,'green'),ts(tt(ar,'موقعك: فتحها ٣ مرات','Your website: opened 3 times'),tt(ar,'وسأل عن مدة التقسيط','and asked about instalments'))),cls='k-card--dark')))
 
 def ai(ar):
-    return stage(win('yourname.estavo.site',site_body(ar,tt(ar,'ن','N'),tt(ar,'نور العقارية','Nour Realty'),tt(ar,'دور على وحدتك مع نور العقارية','Find your unit with Nour Realty'),tt(ar,'اسأل المساعد عن أي وحدة','Ask the assistant about any unit'))),
-        phone(tt(ar,'مساعد نور','Nour assistant'),tt(ar,'بيرد دلوقتي','Replying now'),
+    return stage(win('yourname.estavo.site',site_body(ar,tt(ar,'س','S'),tt(ar,'سلمى هومز','Salma Homes'),tt(ar,'دور على وحدتك مع سلمى هومز','Find your unit with Salma Homes'),tt(ar,'اسأل المساعد عن أي وحدة','Ask the assistant about any unit'))),
+        phone(tt(ar,'مساعد سلمى','Salma assistant'),tt(ar,'بيرد دلوقتي','Replying now'),
             out(tt(ar,'عايز ٣ غرف في التجمع تقسيط','3-bed in New Cairo, instalments')),
             inc(tt(ar,'الميزانية تقريبا كام؟','Roughly what budget?')),
             out(tt(ar,'لحد ١٠ مليون','Up to 10 million')),
@@ -56,12 +56,12 @@ def ai(ar):
 def meta(ar):
     ev=card(row(av('ADS','navy'),ts(tt(ar,'حسابك على','Your account on')+' '+L('Meta'),tt(ar,'أحداث من موقعك','Events from your website')),end(chip(tt(ar,'ملكك','Yours'),'gold'))),
         chk(tt(ar,'مشاهدة مشروع · التجمع','Project viewed · New Cairo')),chk(tt(ar,'اختيار منطقة · الشيخ زايد','Area selected · Sheikh Zayed')),chk(tt(ar,'طلب تواصل','Contact request')),cls='k-col')
-    return stage(win('yourname.estavo.site',site_body(ar,tt(ar,'ن','N'),tt(ar,'نور العقارية','Nour Realty'),tt(ar,'وحدات ومشاريع نور العقارية','Nour Realty units and projects'),tt(ar,'القاهرة الجديدة · الشيخ زايد · الساحل','New Cairo · Sheikh Zayed · North Coast'))),
+    return stage(win('yourname.estavo.site',site_body(ar,tt(ar,'ي','Y'),tt(ar,'يوسف العقارية','Youssef Realty'),tt(ar,'وحدات ومشاريع يوسف العقارية','Youssef Realty units and projects'),tt(ar,'القاهرة الجديدة · الشيخ زايد · الساحل','New Cairo · Sheikh Zayed · North Coast'))),
         fl('c',ev),
         fl('a',card(row(av(EYE,'green'),ts(tt(ar,'زائر فتح شقة التجمع','A visitor opened the New Cairo unit'),tt(ar,'الحدث اتبعت باسمه','The event was sent by name'))))))
 
 def examples(ar):
-    return stage(win('yourname.estavo.site',site_body(ar,tt(ar,'ن','N'),tt(ar,'نور العقارية','Nour Realty'),tt(ar,'وحدات ومشاريع نور العقارية','Nour Realty units and projects'),tt(ar,'القاهرة الجديدة · الشيخ زايد · الساحل','New Cairo · Sheikh Zayed · North Coast'))),
+    return stage(win('yourname.estavo.site',site_body(ar,tt(ar,'ل','L'),tt(ar,'ليلى للعقارات','Layla Properties'),tt(ar,'وحدات ومشاريع ليلى للعقارات','Layla Properties units and projects'),tt(ar,'القاهرة الجديدة · الشيخ زايد · الساحل','New Cairo · Sheikh Zayed · North Coast'))),
         phone(tt(ar,'أحمد','Ahmed'),tt(ar,'عميل','Client'),
             out(tt(ar,'ده عرض المشروع باسمي','Here is the project offer under my name'),link(B,tt(ar,'عرض مشروع ب','Project B offer'),'PDF')),
             inc(tt(ar,'ممتاز، ابعتلي خطة الدفع','Great, send me the payment plan'))),

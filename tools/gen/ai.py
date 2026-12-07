@@ -13,7 +13,7 @@ def a_ask(ar):
 def a_na(ar):
     return col(bot(tt(ar,'المعلومة دي مش متاحة عندي','I do not have that information'),tt(ar,'تحب تكمل مع البروكر؟','Would you like to continue with the broker?')),chip(tt(ar,'كمل على واتساب','Continue on WhatsApp'),'green'),cls='k-w20')
 def a_brand(ar):
-    return card(row(av(tt(ar,'ن','N'),'gold'),ts(tt(ar,'مساعد نور العقارية','Nour Realty assistant'),tt(ar,'أهلا بيك، بتدور على إيه؟','Welcome, what are you looking for?'))),
+    return card(row(klogo(tt(ar,'س','S'),True),ts(tt(ar,'مساعد سلمى هومز','Salma Homes assistant'),tt(ar,'أهلا بيك، بتدور على إيه؟','Welcome, what are you looking for?'))),
         wrap(chip(tt(ar,'الاسم','Name')),chip(tt(ar,'رسالة الترحيب','Welcome message')),chip(tt(ar,'عربي / EN','AR / EN'))),cls='k-col k-w20')
 def a_hand(ar):
     return card(row(T(tt(ar,'اللي بيوصلك','What reaches you')),end(chip(tt(ar,'من كلام العميل','From the client’s words'),'green'))),

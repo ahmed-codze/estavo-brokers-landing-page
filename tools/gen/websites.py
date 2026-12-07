@@ -3,7 +3,7 @@ import stage
 from stage import win, site_body, phone, out, inc, link, fl
 def dmi(n): return '<i class="k-logo k-logo--sm"><img class="dm" src="/assets/img/demo/'+n+'.svg" width="48" height="48" alt=""></i>'
 def hero(ar):
-    return stage.stage(win('yourname.estavo.site',site_body(ar,tt(ar,'ن','N'),tt(ar,'نور العقارية','Nour Realty'),tt(ar,'وحدات نور العقارية','Nour Realty units'),tt(ar,'القاهرة الجديدة · الشيخ زايد · الساحل','New Cairo · Sheikh Zayed · North Coast'))),
+    return stage.stage(win('yourname.estavo.site',site_body(ar,tt(ar,'خ','K'),tt(ar,'خالد للعقارات','Khaled Properties'),tt(ar,'وحدات خالد للعقارات','Khaled Properties units'),tt(ar,'القاهرة الجديدة · الشيخ زايد · الساحل','New Cairo · Sheikh Zayed · North Coast'))),
         phone(tt(ar,'أحمد','Ahmed'),tt(ar,'عميل','Client'),
             out(tt(ar,'دي الوحدة من موقعي','Here is the unit, from my website'),link(A,tt(ar,'شقة ٣ غرف · التجمع','3-bed · New Cairo'),'yourname.estavo.site')),
             inc(tt(ar,'شكلها حلو، إيه خطة الدفع؟','Looks good. What is the payment plan?'))),
@@ -25,13 +25,13 @@ def a_me(ar):
     return card(row(av('A'),ts(tt(ar,'أحمد خالد','Ahmed Khaled'),tt(ar,'مستشار عقاري · التجمع والشيخ زايد','Property consultant · New Cairo and Sheikh Zayed'))),
         row(chip(tt(ar,'كلمني واتساب','Message me on WhatsApp'),'green'),chip(L('010 •••• 4821'))),cls='k-col k-w24')
 def a_devs(ar):
-    return card(row(dmi('co-1'),dmi('co-2'),dmi('co-3'),dmi('co-5'),dmi('logo-dev')),
+    return card(row(dmi('co-1'),dmi('co-2'),dmi('co-6'),dmi('co-5'),dmi('logo-dev')),
         row(chip(tt(ar,'أسعار وخطط دفع محدثة','Updated prices and payment plans'),'dark')),cls='k-col k-w20')
 def a_self(ar):
-    return col(card(row(klogo(tt(ar,'ن','N'),True),ts(tt(ar,'نور العقارية','Nour Realty'),L('yourname.estavo.site')))),
+    return col(card(row(klogo(tt(ar,'خ','K'),True),ts(tt(ar,'خالد للعقارات','Khaled Properties'),L('yourname.estavo.site')))),
         card(T(tt(ar,'العميل بيدور بنفسه','The client browses on their own')),chk(tt(ar,'يشوف السعر وخطة الدفع','Sees the price and payment plan')),chk(tt(ar,'يرجع يكلمك إنت','Comes back to you')),cls='k-col'),cls='k-w20')
 def a_brand(ar):
-    return card(row(klogo(tt(ar,'ن','N')),ts(tt(ar,'نور العقارية','Nour Realty'),L('yourname.estavo.site'))),
+    return card(row(klogo(tt(ar,'خ','K')),ts(tt(ar,'خالد للعقارات','Khaled Properties'),L('yourname.estavo.site'))),
         row('<span class="k-swatches"><i style="background:#163e69"></i><i style="background:#2b6cb0"></i><i style="background:#f2b233"></i></span>',chip(L('WhatsApp'),'green')),cls='k-col k-w17')
 P=dict(key='websites',name='Broker website',
  hero=dict(eyebrow=('موقعك ووحداتك · ببلاش','Your website and units · free'),
