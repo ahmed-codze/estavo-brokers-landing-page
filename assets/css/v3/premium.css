@@ -1597,3 +1597,9 @@
   .cta-subtitle,
   .commercial-proof__detail { display: none !important; }
 }
+
+/* Closing bands: the main action is the filled button, WhatsApp is the outline one. */
+.es-dark .es-close .es-button--light { border: 1px solid #fff; background: #fff; color: #0f2a47; font-weight: 700; }
+.es-dark .es-close .es-button--light:hover { background: #e7effb; border-color: #e7effb; }
+.es-dark .es-close .es-button--secondary { border: 1px solid rgb(255 255 255 / 55%); background: transparent; color: #fff; }
+.es-dark .es-close .es-button--secondary:hover { background: rgb(255 255 255 / 10%); border-color: #fff; color: #fff; }
