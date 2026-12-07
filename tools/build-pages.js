@@ -47,8 +47,8 @@ const ROUTE_ASSETS = {
     scripts: [],
   },
   websites: {
-    styles: ['/assets/css/commercial.css', '/assets/css/pages/websites.css'],
-    scripts: ['/assets/js/commercial-page.js'],
+    styles: ['/assets/css/pages/kit.css'],
+    scripts: [],
   },
   ai: {
     styles: ['/assets/css/pages/kit.css'],

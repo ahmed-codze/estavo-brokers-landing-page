@@ -47,7 +47,7 @@ def page(P,lang):
     btn2=''
     if h.get('second'):
         lab,href,track,pos=h['second']
-        btn2='<a href="'+href+'" class="es-button es-button--secondary"'+(' data-track="'+track+'" data-position="'+pos+'"' if track else '')+'>'+t(lab)+'</a>'
+        btn2='<a href="'+(t(href) if isinstance(href,tuple) else href)+'" class="es-button es-button--secondary"'+(' data-track="'+track+'" data-position="'+pos+'"' if track else '')+'>'+t(lab)+'</a>'
     out.append('        <!-- '+P['name']+' — '+('Arabic' if ar else 'English')+' source template (Dec 2026 pictured rewrite). -->\n'
       '        <section class="es-hero es-service-hero pk-hero" aria-labelledby="hero-h"><div class="es-container"><div class="es-hero__copy" data-reveal><span class="es-eyebrow">'+t(h['eyebrow'])+'</span><h1 id="hero-h">'+t(h['h1'])+'</h1><p class="es-lead">'+t(h['lead'])+'</p><div class="es-cluster es-cluster--actions"><a href="'+GO+'" class="es-button es-button--primary" data-track="website_preview_started" data-position="hero">'+t(h['cta'])+'</a>'+btn2+'</div><p class="pk-note">'+t(h['note'])+'</p></div>\n'+hero_art(h['art'](ar),ex)+'</div></section>')
     n=0

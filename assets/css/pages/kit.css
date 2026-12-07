@@ -161,3 +161,5 @@
 [dir="rtl"] .pk-close::before { background: linear-gradient(270deg, rgb(10 26 44 / 92%), rgb(10 26 44 / 55%)); }
 .pk-close > .es-container { position: relative; z-index: 2; }
 .pk-close .es-close::after { display: none; }
+.sc__in .k-grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: .4em; }
+.sc__in .k-grid4 .k-tile img { block-size: 3.8em; }
