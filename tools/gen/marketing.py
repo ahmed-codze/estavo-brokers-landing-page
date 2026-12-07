@@ -1,4 +1,5 @@
 from common import *
+import stage
 def a_hero(ar):
     return col(card(row(av(tt(ar,'أ','A'),'navy'),ts(tt(ar,'عميل: أحمد','Client: Ahmed'),tt(ar,'آخر زيارة النهارده','Last visit today')),end(chip(tt(ar,'٣ زيارات','3 visits'),'green'))),
         row(av(EYE,'green'),ts(tt(ar,'فتح شقة ٣ غرف في التجمع','Opened a 3-bed in New Cairo'),tt(ar,'٣ مرات','3 times'))),
@@ -21,14 +22,14 @@ P=dict(key='marketing',name='Client activity',
   lead=('ابعت الوحدة من موقعك، واعرف العميل فتح إيه ورجع كام مرة وسأل عن إيه، وكلمه وإنت عارف هو مهتم بإيه','Send the unit from your website, see what the client opened, how often they came back and what they asked, and call knowing what they care about'),
   cta=('اعمل موقعك ببلاش','Create your free website'),
   note=('الموقع ونشاط عملاءك ببلاش، وتعاين موقعك في حوالي ٥ دقايق','The website and client activity are free, and you preview your website in around five minutes'),
-  art=a_hero),
+  art=stage.marketing),
  sections=[
   dict(type='cards',eyebrow=('اللي بتشوفه','What you see'),h2=('٣ حاجات بتعرفها عن كل عميل قبل ما تكلمه','Three things you know about each client before you call'),cards=[
    (a_open,('فتح إيه','What they opened'),('الوحدات والمشاريع اللي العميل فتحها على موقعك، واللي ما فتحهاش','The units and projects the client opened on your website, and the ones they did not')),
    (a_back,('رجع كام مرة','How often they came back'),('عدد الزيارات وآخر مرة دخل فيها، عشان تعرف مين لسه مهتم','Number of visits and the last one, so you know who is still interested')),
    (a_said,('سأل عن إيه','What they asked'),('الأسئلة والطلب اللي كتبه بنفسه، متسجلين جنب الوحدة','The questions and request they wrote themselves, saved beside the unit')),
   ]),
-  dict(type='split',eyebrow=('المتابعة','Follow-up'),h2=('ابدأ المكالمة من طلب العميل، مش من «حضرتك كنت عايز إيه؟»','Start the call from the client’s request, not from “what were you looking for?”'),
+  dict(type='split',photo=('proj-a.jpg','50% 50%'),eyebrow=('المتابعة','Follow-up'),h2=('ابدأ المكالمة من طلب العميل، مش من «حضرتك كنت عايز إيه؟»','Start the call from the client’s request, not from “what were you looking for?”'),
    ps=[('بدل ما تعيد نفس الأسئلة، افتح نشاط العميل قبل المكالمة: طلبه، الوحدات اللي فتحها، والسؤال اللي سأله','Instead of repeating the same questions, open the client’s activity before the call: the request, the units opened and the question asked')],
    items=[('تعرف تبدأ بأنهي وحدة','You know which unit to start with'),('تجهز الرد على سؤاله قبل ما تتصل','You prepare the answer to their question before calling'),('تكلم الأول اللي رجع أكتر من مرة','You call first the ones who came back more than once')],
    art=a_call),

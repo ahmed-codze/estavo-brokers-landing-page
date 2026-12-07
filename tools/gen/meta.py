@@ -1,4 +1,5 @@
 from common import *
+import stage
 def ev(ar): return [tt(ar,'مشاهدة مشروع','Project viewed'),tt(ar,'اختيار منطقة','Area selected'),tt(ar,'طلب تواصل','Contact request')]
 def a_hero(ar):
     e=ev(ar)
@@ -21,14 +22,14 @@ P=dict(key='meta',name='Meta connection',
   lead=('موقعك يبعت لحسابك أحداث واضحة، زي مشاهدة مشروع أو طلب تواصل، عشان إعلاناتك تتبني على اللي الناس فتحته فعلا','Your website sends clear events to your account, such as a project view or a contact request, so your ads build on what people actually opened'),
   cta=('اعمل موقعك ببلاش','Create your free website'),
   note=('ابدأ موقعك في حوالي ٥ دقايق. ربط <bdi>Meta</bdi> خطوة إعداد منفصلة، وحسابك وميزانيتك يفضلوا تحت تحكمك','Start your website in around five minutes. Meta connection is a separate setup step, and your account and budget stay under your control'),
-  art=a_hero),
+  art=stage.meta),
  sections=[
   dict(type='cards',eyebrow=('الربط','The connection'),h2=('الحساب ملكك، والأحداث واضحة، والميزانية قرارك','The account is yours, the events are clear, and the budget is your decision'),cards=[
    (a_own,('الحساب ملكك','The account is yours'),('الـ <bdi>Business</bdi> والـ <bdi>Dataset</bdi> والـ <bdi>Ad Account</bdi> يفضلوا باسمك، وإنت اللي بتدي الصلاحيات وتسحبها','The Business, Dataset and Ad Account stay in your name, and you grant and revoke access')),
    (a_named,('أحداث باسمها','Named events'),('فئات محددة ومسموح بيها بتوصف اللي حصل على الموقع، مش نص حر ولا بيانات شخصية','Defined, permitted categories that describe what happened on the website, not free text or personal data')),
    (a_budget,('الميزانية قرارك','The budget is your decision'),('إستاڤو مابتصرفش ولا بتعدل حملات. إنت أو وكالتك بتديروا الإعلانات زي ما إنتم','Estavo does not spend or change campaigns. You or your agency run the ads as you do now')),
   ]),
-  dict(type='split',eyebrow=('الفرق','The difference'),h2=('«زيارة صفحة» مابتقولش حاجة. «شاف مشروع في التجمع» بتقول','“Page view” tells you nothing. “Viewed a project in New Cairo” does'),
+  dict(type='split',photo=('hero-banner.jpg','80% 50%'),eyebrow=('الفرق','The difference'),h2=('«زيارة صفحة» مابتقولش حاجة. «شاف مشروع في التجمع» بتقول','“Page view” tells you nothing. “Viewed a project in New Cairo” does'),
    ps=[('مع موقع إستاڤو، كل حدث مرتبط بحاجة مفهومة: مشروع، منطقة أو نوع وحدة','With an Estavo website, each event is tied to something clear: a project, an area or a unit type')],
    items=[('اعمل جمهور من اللي فتحوا مشروع معين','Build an audience from people who opened a specific project'),('أو اللي اختاروا منطقة أو نوع وحدة','Or who chose an area or a unit type'),('أسماء الجمهور بتوصف الفعل، مش الشخص','Audience names describe the action, not the person')],
    art=a_vs),

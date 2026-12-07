@@ -7,7 +7,8 @@ def img(src,w=640,h=400,cls=''):
     return '<img'+c+' src="/assets/img/'+src+'" width="'+str(w)+'" height="'+str(h)+'" alt="" loading="lazy" decoding="async">'
 def L(x): return '<bdi dir="ltr">'+str(x)+'</bdi>'
 def pic(inner,extra=''): return '<div class="pk-pic sc'+extra+'" aria-hidden="true"><span class="sc__in">'+inner+'</span></div>'
-def hero_art(inner,ex): return '<figure class="pk-art es-service-hero-art" aria-hidden="true"><div class="pk-art__card sc"><span class="sc__in">'+inner+'</span></div><figcaption class="pd-ex">'+ex+'</figcaption></figure>'
+def photo_pic(src,pos,inner): return '<div class="pk-pic pk-pic--big pk-pic--photo sc" aria-hidden="true"><img class="pk-photo" src="/assets/img/'+src+'" width="800" height="533" alt="" loading="lazy" decoding="async" style="object-position:'+pos+'"><span class="sc__in">'+inner+'</span></div>'
+def hero_art(inner,ex): return '<figure class="pk-art es-service-hero-art" aria-hidden="true"><div class="pk-art__card'+(' pk-stage' if inner.startswith('<span class="k-stage') else '')+' sc"><span class="sc__in">'+inner+'</span></div><figcaption class="pd-ex">'+ex+'</figcaption></figure>'
 def card(*parts,cls=''): return '<span class="k-card'+(' '+cls if cls else '')+'">'+''.join(parts)+'</span>'
 def row(*parts,cls=''): return '<span class="k-row'+(' '+cls if cls else '')+'">'+''.join(parts)+'</span>'
 def col(*parts,cls=''): return '<span class="k-col'+(' '+cls if cls else '')+'">'+''.join(parts)+'</span>'
@@ -40,13 +41,14 @@ def page(P,lang):
             body='<div class="'+g+' es-mt-8" data-reveal-stagger>'+''.join('<article class="es-panel pk-panel">'+pic(c[0](ar))+'<h3>'+t(c[1])+'</h3><p>'+t(c[2])+'</p>'+(('<a class="es-text-link pk-link" href="'+(c[3][0] if ar else c[3][1])+'">'+t(c[3][2])+'</a>') if len(c)>3 else '')+'</article>' for c in s['cards'])+'</div>'
             if s.get('after'): body+='<p class="pk-after" data-reveal>'+t(s['after'])+'</p>'
         elif k=='steps':
-            body='<div class="es-grid-3 es-mt-8" data-reveal-stagger>'+''.join('<article class="es-panel pk-step"><span class="pk-step__n">'+str(i+1)+'</span><h3>'+t(c[0])+'</h3><p>'+t(c[1])+'</p></article>' for i,c in enumerate(s['steps']))+'</div>'
+            body='<div class="'+('pk-steps-col' if s.get('photo') else 'es-grid-3 es-mt-8')+'" data-reveal-stagger>'+''.join('<article class="es-panel pk-step"><span class="pk-step__n">'+str(i+1)+'</span><h3>'+t(c[0])+'</h3><p>'+t(c[1])+'</p></article>' for i,c in enumerate(s['steps']))+'</div>'
+            if s.get('photo'): body='<div class="pk-steps-photo es-mt-8">'+body+photo_pic(s['photo'][0],s['photo'][1],s['photo'][2](ar))+'</div>'
             body+='<div class="pk-center es-mt-8" data-reveal><a href="'+GO+'" class="es-button es-button--primary" data-track="website_preview_started" data-position="workflow">'+t(s['cta'])+'</a></div>'
         elif k=='lists':
             body='<div class="es-grid-'+str(len(s['lists']))+' es-mt-8" data-reveal-stagger>'+''.join('<article class="es-panel pk-list'+(' pk-list--no' if l.get('no') else '')+'"><h3>'+t(l['title'])+'</h3>'+('<p class="pk-list__sub">'+t(l['sub'])+'</p>' if l.get('sub') else '')+'<ul class="es-check-list">'+''.join('<li>'+t(i)+'</li>' for i in l['items'])+'</ul></article>' for l in s['lists'])+'</div>'
             if s.get('after'): body+='<p class="pk-after" data-reveal>'+t(s['after'])+'</p>'
         elif k=='split':
-            body='<div class="pk-split es-mt-8"><div class="pk-split__copy" data-reveal>'+''.join('<p>'+t(p)+'</p>' for p in s.get('ps',[]))+('<ul class="es-check-list">'+''.join('<li>'+t(i)+'</li>' for i in s['items'])+'</ul>' if s.get('items') else '')+('<p class="pk-note">'+t(s['note'])+'</p>' if s.get('note') else '')+'</div>'+pic(s['art'](ar),' pk-pic--big')+'</div>'
+            body='<div class="pk-split es-mt-8"><div class="pk-split__copy" data-reveal>'+''.join('<p>'+t(p)+'</p>' for p in s.get('ps',[]))+('<ul class="es-check-list">'+''.join('<li>'+t(i)+'</li>' for i in s['items'])+'</ul>' if s.get('items') else '')+('<p class="pk-note">'+t(s['note'])+'</p>' if s.get('note') else '')+'</div>'+(photo_pic(s['photo'][0],s['photo'][1],s['art'](ar)) if s.get('photo') else pic(s['art'](ar),' pk-pic--big'))+'</div>'
         elif k=='faq':
             body='<div class="es-faq es-mt-8" data-exclusive-details data-reveal>'+''.join('<details'+(' open' if i==0 else '')+'><summary>'+t(q)+'</summary><p>'+t(a)+'</p></details>' for i,(q,a) in enumerate(s['faqs']))+'</div>'
             ld={"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":strip(t(q)),"acceptedAnswer":{"@type":"Answer","text":strip(t(a))}} for q,a in s['faqs']]}
@@ -54,7 +56,7 @@ def page(P,lang):
             continue
         out.append('        <section class="es-section'+mist+'" aria-labelledby="'+hid+'"><div class="es-container">'+head+body+'</div></section>')
     c=P['close']
-    out.append('        <section class="es-section es-dark" aria-labelledby="close-h"><div class="es-container es-close"><div data-reveal><h2 id="close-h">'+t(c['h2'])+'</h2><div class="es-button-row es-mt-6"><a href="'+GO+'" class="es-button es-button--light" data-track="website_preview_started" data-position="close">'+t(c['cta'])+'</a><a href="'+WA+'" class="es-button es-button--secondary" data-track="whatsapp_clicked" data-position="'+P['key']+'_close">'+t(('كلمنا على <bdi>WhatsApp</bdi>','Message us on WhatsApp'))+'</a></div></div></div></section>')
+    out.append('        <section class="es-section es-dark pk-close" aria-labelledby="close-h"><img class="pk-close__bg" src="/assets/img/estavo-courtyard-v1.webp" width="1536" height="1024" alt="" loading="lazy" decoding="async"><div class="es-container es-close"><div data-reveal><h2 id="close-h">'+t(c['h2'])+'</h2><div class="es-button-row es-mt-6"><a href="'+GO+'" class="es-button es-button--light" data-track="website_preview_started" data-position="close">'+t(c['cta'])+'</a><a href="'+WA+'" class="es-button es-button--secondary" data-track="whatsapp_clicked" data-position="'+P['key']+'_close">'+t(('كلمنا على <bdi>WhatsApp</bdi>','Message us on WhatsApp'))+'</a></div></div></div></section>')
     return '\n'.join(out)+'\n'
 import re
 def strip(x): return re.sub(r'\s+',' ',re.sub(r'<[^>]+>','',x)).strip()

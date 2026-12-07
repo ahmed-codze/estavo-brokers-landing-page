@@ -1,5 +1,6 @@
 import sys, os; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from kit import *
+import stage
 EYE='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="3" fill="currentColor"/></svg>'
 def tt(ar,a,e): return a if ar else e
 def tile(src,label,kind=''): return '<span class="k-tile">'+img(src)+chip(label,kind)+'</span>'
@@ -36,7 +37,7 @@ P=dict(key='enterprise',name='Company website',
   cta=('اعمل موقع شركتك ببلاش','Create your company website free'),
   second=(('كلمنا على <bdi>WhatsApp</bdi>','Message us on WhatsApp'),WA,'whatsapp_clicked','enterprise_hero'),
   note=('الموقع ووحدات الشركة ونشاط العملاء ببلاش. بتدفع بس على مشاريع السوق الأولي للمدن اللي تختارها وعلى تحسين الوحدات','The website, company units and client activity are free. You pay only for primary-market projects in the cities you choose and for unit enhancement'),
-  art=a_hero),
+  art=stage.enterprise),
  sections=[
   dict(type='cards',eyebrow=('ليه موقع للشركة؟','Why a company website?'),h2=('كل سيلز بيبعت بطريقته، والعميل مش شايف شركة','Every agent sends their own way, and the client never sees a company'),cards=[
    (a_shots,('كل واحد بيبعت من عنده','Everyone sends their own files'),('<bdi>Screenshots</bdi> وملفات مختلفة من كل سيلز. على موقع الشركة، الفريق كله يبعت نفس الوحدة بنفس الشكل وباسم الشركة','Different screenshots and files from every agent. On the company website, the whole team sends the same unit in the same form, under the company name')),
@@ -49,7 +50,7 @@ P=dict(key='enterprise',name='Company website',
    (a_team,('فريق بصلاحيات','A team with permissions'),('كل دور يشوف ويعمل اللي يخصه بس','Each role sees and does only what belongs to it')),
    (a_own,('كل حاجة ملك الشركة','Everything belongs to the company'),('البراند والحسابات والعملاء باسم الشركة، وبياناتها تقدر تنزلها في أي وقت','The brand, accounts and clients are the company’s, and its data can be exported at any time')),
   ]),
-  dict(type='steps',eyebrow=('البداية','Getting started'),h2=('٣ خطوات وموقع الشركة شغال','Three steps to a working company website'),cta=('ابدأ موقع شركتك ببلاش','Start your company website free'),steps=[
+  dict(type='steps',photo=('estavo-courtyard-v1.webp','50% 50%',a_team),eyebrow=('البداية','Getting started'),h2=('٣ خطوات وموقع الشركة شغال','Three steps to a working company website'),cta=('ابدأ موقع شركتك ببلاش','Start your company website free'),steps=[
    (('افتح موقع الشركة','Open the company website'),('الاسم واللوجو والألوان وطرق التواصل','Name, logo, colours and contact details')),
    (('ضيف الوحدات واختار المدن','Add units and choose cities'),('وحدات الشركة، ومشاريع المدن اللي شغالين عليها','The company’s units, and the projects of the cities you work in')),
    (('ادي الفريق صلاحياته','Give the team access'),('كل سيلز يبعت من الموقع ويتابع عملاءه','Each agent sends from the website and follows their own clients')),

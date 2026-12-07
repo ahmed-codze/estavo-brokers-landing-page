@@ -1,4 +1,5 @@
 from common import *
+import stage
 MK='https://brokers.estavo.space/go/?ref=default-landing-page-market'
 def a_hero(ar):
     return col(card(row('<i class="k-logo">'+tt(ar,'ن','N')+'</i>',ts(tt(ar,'نور العقارية','Nour Realty'),L('yourname.estavo.site'))),
@@ -32,7 +33,7 @@ P=dict(key='examples',name='Examples',
   cta=('اعمل موقعك ببلاش','Create your free website'),
   second=(('تصفح السوق مجانا','Browse the market free'),MK,'market_opened','hero'),
   note=('كل الأمثلة توضيحية بأسماء وأرقام للعرض بس','All examples are illustrations, with names and numbers for display only'),
-  art=a_hero),
+  art=stage.examples),
  sections=[
   dict(type='cards',eyebrow=('السوق','The market'),h2=('من طلب العميل للمقارنة والعرض','From the client’s request to the comparison and the offer'),cards=[
    (a_market,('البحث والمقارنة','Search and compare'),('طلب العميل يتحول لمشاريع مطابقة، ومقارنة بالسعر والمقدم والتقسيط','The client’s request turns into matching projects, compared by price, down payment and instalments'),lk('/market/#compare','/market/en.html#compare','شوف المقارنة','See the comparison')),

@@ -1,4 +1,5 @@
 from common import *
+import stage
 def bot(t,s=None): return card(row(av('AI','navy'),ts(t,s) if s else T(t)))
 def a_hero(ar):
     return col(wa(tt(ar,'عايز ٣ غرف في التجمع تقسيط','I want a 3-bed in New Cairo on instalments')),
@@ -23,7 +24,7 @@ P=dict(key='ai',name='Website assistant',
   lead=('بيفهم طلب العميل، يسأله عن الناقص، ويقارن له الأسعار وخطط الدفع من وحدات موقعك. والتواصل يكمل معاك إنت','It understands the request, asks for what is missing, and compares prices and payment plans from your website’s units. Then the client continues with you'),
   cta=('اعمل موقعك ببلاش','Create your free website'),
   note=('تعاين موقعك في حوالي ٥ دقايق، والمساعد بيرد من الوحدات والمشاريع المسموح بعرضها على موقعك بس','You preview your website in around five minutes, and the assistant answers only from the units and projects allowed on your website'),
-  art=a_hero),
+  art=stage.ai),
  sections=[
   dict(type='cards',eyebrow=('بيرد إزاي','How it answers'),h2=('مش شات عادي بيستنى رد منك','Not a regular chat that waits for you to reply'),cards=[
    (a_scope,('من وحدات موقعك بس','Only from your website’s units'),('بيرد من المشاريع والوحدات المعروضة على موقعك، مش من كل السوق ولا من داتا شركة تانية','It answers from the projects and units shown on your website, not the whole market or another company’s data')),
@@ -31,12 +32,12 @@ P=dict(key='ai',name='Website assistant',
    (a_na,('يقول «مش متاح عندي»','It says “I do not have that”'),('لو المعلومة مش موجودة، بيقول كده ويسهل للعميل يكمل معاك، من غير إجابة مخترعة','If the information is missing, it says so and helps the client continue with you, with no made-up answer')),
    (a_brand,('باسم وأسلوب موقعك','In your website’s name and tone'),('تختار اسم المساعد ورسالة الترحيب ولغة الرد وطريقة الكلام','You choose the assistant’s name, welcome message, reply language and tone')),
   ]),
-  dict(type='steps',eyebrow=('المحادثة','The conversation'),h2=('من طلب عام لاختيارات من وحداتك في ٣ خطوات','From a general request to options from your units in three steps'),cta=('اعمل موقعك وفعل المساعد','Create your website and turn on the assistant'),steps=[
+  dict(type='steps',photo=('proj-b.jpg','50% 50%',a_ask),eyebrow=('المحادثة','The conversation'),h2=('من طلب عام لاختيارات من وحداتك في ٣ خطوات','From a general request to options from your units in three steps'),cta=('اعمل موقعك وفعل المساعد','Create your website and turn on the assistant'),steps=[
    (('يفهم الطلب','It understands the request'),('عربي أو إنجليزي أو الاتنين مع بعض، زي ما العميل بيكتب','Arabic, English or both together, the way the client writes')),
    (('يسأل عن الناقص','It asks for what is missing'),('الميزانية أو المنطقة أو طريقة السداد','Budget, area or payment method')),
    (('يقارن ويشرح','It compares and explains'),('الفرق بين الوحدات وخطط الدفع، ولو العميل غير طلبه يكمل على آخر كلامه','The difference between units and payment plans, and if the client changes the request it follows their latest words')),
   ]),
-  dict(type='split',eyebrow=('التواصل يرجعلك','The handoff'),h2=('العميل يوصلك وإنت عارف هو بيدور على إيه','The client reaches you and you already know what they want'),
+  dict(type='split',photo=('proj-c.jpg','50% 50%'),eyebrow=('التواصل يرجعلك','The handoff'),h2=('العميل يوصلك وإنت عارف هو بيدور على إيه','The client reaches you and you already know what they want'),
    ps=[('العميل مش لازم يسيب رقمه من أول خطوة. يسأل ويقارن الأول، ولما يجهز يكمل معاك على <bdi>WhatsApp</bdi>','The client does not have to leave a number at the first step. They ask and compare first, and when ready they continue with you on WhatsApp')],
    items=[('طلب العميل بكلامه هو','The client’s request in their own words'),('الوحدات اللي شافها على موقعك','The units they viewed on your website'),('طريقة التواصل اللي اختارها','The contact method they chose')],
    art=a_hand),
