@@ -1,0 +1,365 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Estavo partner catalog push v5 — ID-only lookup references",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "developers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "developer_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Existing Estavo database primary key."
+          },
+          "developer_name_en": {
+            "type": "string"
+          },
+          "developer_description_en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "logo_url": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "False deactivates this record; true reactivates it. Referenced records and history are retained."
+          }
+        },
+        "required": [
+          "developer_id",
+          "developer_name_en",
+          "developer_description_en",
+          "logo_url",
+          "image_urls",
+          "is_active"
+        ]
+      }
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "project_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Existing Estavo database primary key."
+          },
+          "project_name_en": {
+            "type": "string"
+          },
+          "developer_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Existing Estavo database primary key."
+          },
+          "latitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "longitude": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "delivery_min_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "delivery_max_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "payment_plans": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "down_payment_percentage": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "tenure_years": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "payment_plan_id": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "unit_type_ids": {
+                  "type": "array",
+                  "uniqueItems": true,
+                  "items": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "minItems": 1
+                }
+              },
+              "required": [
+                "down_payment_percentage",
+                "tenure_years",
+                "payment_plan_id",
+                "unit_type_ids"
+              ]
+            }
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "master_plan_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "nearby_locations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "distance_m": {
+                  "type": [
+                    "number",
+                    "null"
+                  ],
+                  "minimum": 0
+                },
+                "landmark_id": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "required": [
+                "distance_m",
+                "landmark_id"
+              ]
+            }
+          },
+          "city_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "area_id": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1
+          },
+          "amenity_ids": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "is_active": {
+            "type": "boolean",
+            "description": "False deactivates this record; true reactivates it. Referenced records and history are retained."
+          }
+        },
+        "required": [
+          "project_id",
+          "project_name_en",
+          "developer_id",
+          "latitude",
+          "longitude",
+          "delivery_min_year",
+          "delivery_max_year",
+          "payment_plans",
+          "image_urls",
+          "master_plan_urls",
+          "nearby_locations",
+          "city_id",
+          "area_id",
+          "amenity_ids",
+          "is_active"
+        ]
+      }
+    },
+    "units": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "unit_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Existing Estavo database primary key."
+          },
+          "unit_name_en": {
+            "type": "string"
+          },
+          "unit_description_en": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "project_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "Existing Estavo database primary key."
+          },
+          "sale_type": {
+            "const": "Developer sale"
+          },
+          "size_sqm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "bedrooms": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "finishing": {
+            "type": [
+              "string",
+              "integer",
+              "null"
+            ]
+          },
+          "prices": {
+            "type": "array",
+            "maxItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "price": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              },
+              "required": [
+                "price"
+              ]
+            }
+          },
+          "price_per_sqm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "delivery_year": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 1900,
+            "maximum": 2200
+          },
+          "roi": {
+            "type": "array",
+            "maxItems": 0,
+            "description": "Retired financial workspace; always an empty compatibility array."
+          },
+          "price_history": {
+            "type": "array",
+            "maxItems": 0,
+            "description": "Retired financial workspace; always an empty compatibility array."
+          },
+          "floor_plan_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "image_urls": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "unit_type_id": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "unit_id",
+          "unit_name_en",
+          "unit_description_en",
+          "project_id",
+          "sale_type",
+          "size_sqm",
+          "bedrooms",
+          "finishing",
+          "prices",
+          "price_per_sqm",
+          "delivery_year",
+          "roi",
+          "price_history",
+          "floor_plan_urls",
+          "image_urls",
+          "unit_type_id"
+        ]
+      }
+    }
+  },
+  "required": [
+    "developers",
+    "projects",
+    "units"
+  ]
+}

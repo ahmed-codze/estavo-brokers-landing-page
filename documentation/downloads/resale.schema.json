@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Estavo partner resale event v1",
+  "title": "KEE resale event v1",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -20,7 +20,7 @@
         "crm_listing_id": {
           "type": "string",
           "maxLength": 100,
-          "description": "Stable, case-sensitive listing ID from KEE CRM. Never reuse it for a different property.",
+          "description": "Stable, case-sensitive listing ID from your CRM. Never reuse it for a different property.",
           "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
         },
         "revision": {
@@ -289,7 +289,7 @@
               "max_price": {
                 "type": "integer",
                 "minimum": 0,
-                "description": "Must be at least this option\u2019s min_price."
+                "description": "Must be at least this option’s min_price."
               }
             }
           }

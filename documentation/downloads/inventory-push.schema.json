@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "title": "Estavo to KEE catalog push v5 — ID-only lookup references",
+  "title": "Estavo partner catalog push v6",
   "type": "object",
   "additionalProperties": false,
   "properties": {
@@ -40,6 +40,31 @@
           "is_active": {
             "type": "boolean",
             "description": "False deactivates this record; true reactivates it. Referenced records and history are retained."
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -205,6 +230,54 @@
           "is_active": {
             "type": "boolean",
             "description": "False deactivates this record; true reactivates it. Referenced records and history are retained."
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_available": {
+            "type": "boolean"
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cash_discount_min_pct": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "cash_discount_max_pct": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
           }
         },
         "required": [
@@ -334,6 +407,135 @@
           "unit_type_id": {
             "type": "integer",
             "minimum": 1
+          },
+          "name": {
+            "type": "object",
+            "additionalProperties": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "is_active": {
+            "type": "boolean"
+          },
+          "cash_discount_pct": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "maintenance_pct": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "maintenance_per_meter": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "club_fees": {
+            "type": [
+              "number",
+              "string",
+              "null"
+            ]
+          },
+          "payment_options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "price": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "down_payment": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "monthly_estimate": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "down_payment_pct": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "discount_pct": {
+                  "type": [
+                    "number",
+                    "string",
+                    "null"
+                  ]
+                },
+                "payment_plan_id": {
+                  "type": "integer"
+                },
+                "duration_months": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "bulks": {
+                  "type": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "installments_start_after": {
+                  "type": [
+                    "integer",
+                    "null"
+                  ]
+                },
+                "installments_start_after_delivery": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ]
+                }
+              }
+            }
           }
         },
         "required": [
@@ -355,11 +557,127 @@
           "unit_type_id"
         ]
       }
+    },
+    "schema_version": {
+      "const": 6
+    },
+    "references": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "cities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "areas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "unit_types": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "amenities": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "type": "integer"
+              },
+              "name": {
+                "type": "object",
+                "additionalProperties": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "cities",
+        "areas",
+        "unit_types",
+        "amenities"
+      ]
     }
   },
   "required": [
     "developers",
     "projects",
-    "units"
+    "units",
+    "schema_version"
   ]
 }

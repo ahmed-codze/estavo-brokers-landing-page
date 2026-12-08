@@ -3,7 +3,7 @@
     "info": {
         "title": "Estavo Partner Integration API",
         "version": "1.1.0",
-        "description": "Complete v1 route coverage, including inventory, resale, chatbot, workflows, analytics, AI services, onboarding and sandbox. Private credentials are backend-only. Browser events go directly to PostHog. Deprecated extension routes remain compatible."
+        "description": "Complete v1 route coverage, including inventory, resale, chatbot, workflows, analytics, AI services, onboarding and sandbox. Private credentials are backend-only. Browser events go directly to PostHog. Primary inventory is sync-only."
     },
     "servers": [
         {
@@ -1239,14 +1239,49 @@
         },
         "/catalog/amenities": {
             "get": {
-                "summary": "GET /catalog/amenities",
+                "summary": "Synchronize amenities",
                 "responses": {
                     "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "$ref": "#/components/schemas/TranslationMap"
+                                                    },
+                                                    "revision": {
+                                                        "type": "integer"
+                                                    },
+                                                    "deleted": {
+                                                        "type": "boolean"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/CatalogPageMeta"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [],
+                                    "meta": {
+                                        "schema_version": 1,
+                                        "current_revision": 42,
+                                        "until_revision": 42,
+                                        "has_more": false,
+                                        "next_cursor": null
+                                    }
                                 }
                             }
                         }
@@ -1491,19 +1526,101 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "X-Estavo-Sync-ID",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/catalog/areas": {
             "get": {
-                "summary": "GET /catalog/areas",
+                "summary": "Synchronize areas",
                 "responses": {
                     "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "$ref": "#/components/schemas/TranslationMap"
+                                                    },
+                                                    "revision": {
+                                                        "type": "integer"
+                                                    },
+                                                    "deleted": {
+                                                        "type": "boolean"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/CatalogPageMeta"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [],
+                                    "meta": {
+                                        "schema_version": 1,
+                                        "current_revision": 42,
+                                        "until_revision": 42,
+                                        "has_more": false,
+                                        "next_cursor": null
+                                    }
                                 }
                             }
                         }
@@ -1748,19 +1865,101 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "X-Estavo-Sync-ID",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/catalog/cities": {
             "get": {
-                "summary": "GET /catalog/cities",
+                "summary": "Synchronize cities",
                 "responses": {
                     "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "$ref": "#/components/schemas/TranslationMap"
+                                                    },
+                                                    "revision": {
+                                                        "type": "integer"
+                                                    },
+                                                    "deleted": {
+                                                        "type": "boolean"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/CatalogPageMeta"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [],
+                                    "meta": {
+                                        "schema_version": 1,
+                                        "current_revision": 42,
+                                        "until_revision": 42,
+                                        "has_more": false,
+                                        "next_cursor": null
+                                    }
                                 }
                             }
                         }
@@ -2005,19 +2204,101 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "X-Estavo-Sync-ID",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/catalog/developers": {
             "get": {
-                "summary": "GET /catalog/developers",
+                "summary": "Synchronize developers",
                 "responses": {
                     "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "$ref": "#/components/schemas/TranslationMap"
+                                                    },
+                                                    "revision": {
+                                                        "type": "integer"
+                                                    },
+                                                    "deleted": {
+                                                        "type": "boolean"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/CatalogPageMeta"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [],
+                                    "meta": {
+                                        "schema_version": 1,
+                                        "current_revision": 42,
+                                        "until_revision": 42,
+                                        "has_more": false,
+                                        "next_cursor": null
+                                    }
                                 }
                             }
                         }
@@ -2262,19 +2543,122 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "X-Estavo-Sync-ID",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/catalog/projects": {
             "get": {
-                "summary": "GET /catalog/projects",
+                "summary": "Synchronize projects",
                 "responses": {
                     "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "oneOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/CatalogProject"
+                                                    },
+                                                    {
+                                                        "$ref": "#/components/schemas/CatalogTombstone"
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/CatalogPageMeta"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [
+                                        {
+                                            "id": 101,
+                                            "developer_id": 5,
+                                            "name": {
+                                                "en": "Example project",
+                                                "ar": "\u0645\u0634\u0631\u0648\u0639 \u062a\u062c\u0631\u064a\u0628\u064a"
+                                            },
+                                            "description": null,
+                                            "city_id": 1,
+                                            "area_id": 2,
+                                            "amenity_ids": [
+                                                1
+                                            ],
+                                            "is_active": true,
+                                            "is_available": true,
+                                            "status": "under_construction",
+                                            "delivery_min_year": 2028,
+                                            "delivery_max_year": 2029,
+                                            "starting_price": 5000000,
+                                            "max_price": 7000000,
+                                            "min_unit_area": 120,
+                                            "max_unit_area": 180,
+                                            "gallery": [],
+                                            "unit_types": [],
+                                            "revision": 42,
+                                            "deleted": false
+                                        }
+                                    ],
+                                    "meta": {
+                                        "schema_version": 1,
+                                        "current_revision": 42,
+                                        "until_revision": 42,
+                                        "has_more": false,
+                                        "next_cursor": null
+                                    }
                                 }
                             }
                         }
@@ -2519,7 +2903,54 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "X-Estavo-Sync-ID",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/catalog/syncs": {
@@ -2792,14 +3223,104 @@
         },
         "/catalog/unit-changes": {
             "get": {
-                "summary": "GET /catalog/unit-changes",
+                "summary": "Compare two retained unit snapshots",
                 "responses": {
                     "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "oneOf": [
+                                                    {
+                                                        "$ref": "#/components/schemas/PublicUnit"
+                                                    },
+                                                    {
+                                                        "type": "object",
+                                                        "properties": {
+                                                            "unit_id": {
+                                                                "type": "integer"
+                                                            },
+                                                            "deleted": {
+                                                                "type": "boolean"
+                                                            }
+                                                        },
+                                                        "required": [
+                                                            "unit_id",
+                                                            "deleted"
+                                                        ]
+                                                    }
+                                                ]
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "sync_id": {
+                                                    "type": "string"
+                                                },
+                                                "base_sync_id": {
+                                                    "type": "string"
+                                                },
+                                                "has_more": {
+                                                    "type": "boolean"
+                                                },
+                                                "next_cursor": {
+                                                    "type": "integer",
+                                                    "nullable": true
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [
+                                        {
+                                            "unit_id": 501,
+                                            "payment_plan_id": 7,
+                                            "project_id": 101,
+                                            "unit_type_id": 1,
+                                            "project_name": {
+                                                "en": "Example project",
+                                                "ar": "\u0645\u0634\u0631\u0648\u0639 \u062a\u062c\u0631\u064a\u0628\u064a"
+                                            },
+                                            "developer_name": {
+                                                "en": "Example developer",
+                                                "ar": "\u0645\u0637\u0648\u0631 \u062a\u062c\u0631\u064a\u0628\u064a"
+                                            },
+                                            "unit_type_name": {
+                                                "en": "Apartment",
+                                                "ar": "\u0634\u0642\u0629"
+                                            },
+                                            "unit_type_kind": "apartment",
+                                            "delivery_date": "2028-12-31",
+                                            "project_status": "under_construction",
+                                            "location": null,
+                                            "lat": null,
+                                            "lng": null,
+                                            "area_sqm": 120,
+                                            "price": 5000000,
+                                            "down_payment": 500000,
+                                            "monthly_payment": 46875,
+                                            "project_gallery": [],
+                                            "unit_gallery": [],
+                                            "deleted": false
+                                        },
+                                        {
+                                            "unit_id": 502,
+                                            "deleted": true
+                                        }
+                                    ],
+                                    "meta": {
+                                        "sync_id": "00000000-0000-4000-8000-000000000002",
+                                        "base_sync_id": "00000000-0000-4000-8000-000000000001",
+                                        "has_more": false,
+                                        "next_cursor": null
+                                    }
                                 }
                             }
                         }
@@ -3044,19 +3565,93 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "sync_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "base_sync_id",
+                        "in": "query",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    }
+                ]
             }
         },
         "/catalog/unit-types": {
             "get": {
-                "summary": "GET /catalog/unit-types",
+                "summary": "Synchronize unit-types",
                 "responses": {
                     "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "type": "object"
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "id": {
+                                                        "type": "integer"
+                                                    },
+                                                    "name": {
+                                                        "$ref": "#/components/schemas/TranslationMap"
+                                                    },
+                                                    "revision": {
+                                                        "type": "integer"
+                                                    },
+                                                    "deleted": {
+                                                        "type": "boolean"
+                                                    }
+                                                }
+                                            }
+                                        },
+                                        "meta": {
+                                            "$ref": "#/components/schemas/CatalogPageMeta"
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [],
+                                    "meta": {
+                                        "schema_version": 1,
+                                        "current_revision": 42,
+                                        "until_revision": 42,
+                                        "has_more": false,
+                                        "next_cursor": null
+                                    }
                                 }
                             }
                         }
@@ -3301,20 +3896,144 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "X-Estavo-Sync-ID",
+                        "in": "header",
+                        "required": true,
+                        "schema": {
+                            "type": "string",
+                            "format": "uuid"
+                        }
+                    },
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/catalog/units": {
             "get": {
-                "summary": "Read hourly bulk unit export",
+                "summary": "Synchronize eligible primary unit-model purchase options",
                 "operationId": "get_catalog_units",
                 "responses": {
                     "200": {
-                        "description": "Successful response; business resources are wrapped in data.",
+                        "description": "Successful response. Example values are fictional.",
                         "content": {
                             "application/json": {
                                 "schema": {
-                                    "$ref": "#/components/schemas/UnitPage"
+                                    "$ref": "#/components/schemas/UnitPage",
+                                    "type": "object",
+                                    "properties": {
+                                        "data": {
+                                            "type": "array",
+                                            "items": {
+                                                "$ref": "#/components/schemas/PublicUnit"
+                                            }
+                                        },
+                                        "meta": {
+                                            "type": "object",
+                                            "properties": {
+                                                "snapshot": {
+                                                    "type": "boolean"
+                                                },
+                                                "sync_id": {
+                                                    "type": "string",
+                                                    "format": "uuid"
+                                                },
+                                                "until_revision": {
+                                                    "type": "integer"
+                                                },
+                                                "has_more": {
+                                                    "type": "boolean"
+                                                },
+                                                "next_cursor": {
+                                                    "type": "integer",
+                                                    "nullable": true
+                                                },
+                                                "next_sync_at": {
+                                                    "type": "string",
+                                                    "format": "date-time"
+                                                }
+                                            }
+                                        }
+                                    }
+                                },
+                                "example": {
+                                    "data": [
+                                        {
+                                            "unit_id": 501,
+                                            "payment_plan_id": 7,
+                                            "project_id": 101,
+                                            "unit_type_id": 1,
+                                            "project_name": {
+                                                "en": "Example project",
+                                                "ar": "\u0645\u0634\u0631\u0648\u0639 \u062a\u062c\u0631\u064a\u0628\u064a"
+                                            },
+                                            "developer_name": {
+                                                "en": "Example developer",
+                                                "ar": "\u0645\u0637\u0648\u0631 \u062a\u062c\u0631\u064a\u0628\u064a"
+                                            },
+                                            "unit_type_name": {
+                                                "en": "Apartment",
+                                                "ar": "\u0634\u0642\u0629"
+                                            },
+                                            "unit_type_kind": "apartment",
+                                            "delivery_date": "2028-12-31",
+                                            "project_status": "under_construction",
+                                            "location": null,
+                                            "lat": null,
+                                            "lng": null,
+                                            "area_sqm": 120,
+                                            "price": 5000000,
+                                            "down_payment": 500000,
+                                            "monthly_payment": 46875,
+                                            "project_gallery": [],
+                                            "unit_gallery": []
+                                        }
+                                    ],
+                                    "meta": {
+                                        "snapshot": true,
+                                        "sync_id": "00000000-0000-4000-8000-000000000001",
+                                        "until_revision": 42,
+                                        "has_more": false,
+                                        "next_cursor": null,
+                                        "next_sync_at": "2026-12-08T12:00:00Z"
+                                    }
                                 }
                             }
                         }
@@ -3554,7 +4273,7 @@
                     {
                         "name": "X-Estavo-Sync-ID",
                         "in": "header",
-                        "required": false,
+                        "required": true,
                         "schema": {
                             "type": "string",
                             "format": "uuid"
@@ -3577,6 +4296,15 @@
                             "type": "integer",
                             "minimum": 1,
                             "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
                         }
                     }
                 ],
@@ -5844,791 +6572,6 @@
                 }
             }
         },
-        "/extensions/sanad/budget-units": {
-            "get": {
-                "summary": "GET /extensions/sanad/budget-units",
-                "responses": {
-                    "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "413": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "415": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "429": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "503": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    }
-                },
-                "operationId": "get_extensions_sanad_budget_units",
-                "security": [
-                    {
-                        "bearerAuth": [],
-                        "accountKey": []
-                    }
-                ],
-                "externalDocs": {
-                    "url": "https://estavo-brokers.com/documentation#quick-start"
-                },
-                "deprecated": true
-            }
-        },
-        "/extensions/sanad/developer-price": {
-            "get": {
-                "summary": "GET /extensions/sanad/developer-price",
-                "responses": {
-                    "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "413": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "415": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "429": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "503": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    }
-                },
-                "operationId": "get_extensions_sanad_developer_price",
-                "security": [
-                    {
-                        "bearerAuth": [],
-                        "accountKey": []
-                    }
-                ],
-                "externalDocs": {
-                    "url": "https://estavo-brokers.com/documentation#quick-start"
-                },
-                "deprecated": true
-            }
-        },
-        "/extensions/sanad/units/{unit}": {
-            "get": {
-                "summary": "GET /extensions/sanad/units/{unit}",
-                "responses": {
-                    "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "413": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "415": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "429": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "503": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    }
-                },
-                "operationId": "get_extensions_sanad_units_unit",
-                "security": [
-                    {
-                        "bearerAuth": [],
-                        "accountKey": []
-                    }
-                ],
-                "externalDocs": {
-                    "url": "https://estavo-brokers.com/documentation#quick-start"
-                },
-                "parameters": [
-                    {
-                        "name": "unit",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer",
-                            "minimum": 1
-                        }
-                    }
-                ],
-                "deprecated": true
-            }
-        },
         "/leads": {
             "get": {
                 "summary": "List leads",
@@ -8651,1045 +8594,6 @@
                 ]
             }
         },
-        "/primary/budget-units": {
-            "get": {
-                "summary": "GET /primary/budget-units",
-                "responses": {
-                    "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "413": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "415": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "429": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "503": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    }
-                },
-                "operationId": "get_primary_budget_units",
-                "security": [
-                    {
-                        "bearerAuth": [],
-                        "accountKey": []
-                    }
-                ],
-                "externalDocs": {
-                    "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
-            }
-        },
-        "/primary/developer-price": {
-            "get": {
-                "summary": "GET /primary/developer-price",
-                "responses": {
-                    "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "413": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "415": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "429": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "503": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    }
-                },
-                "operationId": "get_primary_developer_price",
-                "security": [
-                    {
-                        "bearerAuth": [],
-                        "accountKey": []
-                    }
-                ],
-                "externalDocs": {
-                    "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
-            }
-        },
-        "/primary/units": {
-            "get": {
-                "summary": "GET /primary/units",
-                "responses": {
-                    "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/UnitPage"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "413": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "415": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "429": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "503": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    }
-                },
-                "operationId": "get_primary_units",
-                "security": [
-                    {
-                        "bearerAuth": [],
-                        "accountKey": []
-                    }
-                ],
-                "externalDocs": {
-                    "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
-            }
-        },
-        "/primary/units/{unit}": {
-            "get": {
-                "summary": "GET /primary/units/{unit}",
-                "responses": {
-                    "200": {
-                        "description": "Successful response; see the linked implementation guide for the workflow.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "type": "object"
-                                }
-                            }
-                        }
-                    },
-                    "400": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "401": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "403": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "404": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "409": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "413": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "415": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "422": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "429": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    },
-                    "503": {
-                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
-                        "headers": {
-                            "X-Request-ID": {
-                                "schema": {
-                                    "type": "string",
-                                    "format": "uuid"
-                                }
-                            },
-                            "Retry-After": {
-                                "schema": {
-                                    "type": "integer"
-                                }
-                            }
-                        },
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/IntegrationError"
-                                }
-                            }
-                        }
-                    }
-                },
-                "operationId": "get_primary_units_unit",
-                "security": [
-                    {
-                        "bearerAuth": [],
-                        "accountKey": []
-                    }
-                ],
-                "externalDocs": {
-                    "url": "https://estavo-brokers.com/documentation#quick-start"
-                },
-                "parameters": [
-                    {
-                        "name": "unit",
-                        "in": "path",
-                        "required": true,
-                        "schema": {
-                            "type": "integer",
-                            "minimum": 1
-                        }
-                    }
-                ]
-            }
-        },
         "/proposals": {
             "get": {
                 "summary": "List proposals",
@@ -11609,9 +10513,304 @@
                 ]
             }
         },
+        "/references/amenities": {
+            "get": {
+                "summary": "Read amenities references",
+                "responses": {
+                    "200": {
+                        "description": "Successful response; see the linked implementation guide for the workflow.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "403": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "409": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "413": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "415": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "422": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "429": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    },
+                    "503": {
+                        "description": "Integration error. Use code and request_id; honor Retry-After when present.",
+                        "headers": {
+                            "X-Request-ID": {
+                                "schema": {
+                                    "type": "string",
+                                    "format": "uuid"
+                                }
+                            },
+                            "Retry-After": {
+                                "schema": {
+                                    "type": "integer"
+                                }
+                            }
+                        },
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/IntegrationError"
+                                }
+                            }
+                        }
+                    }
+                },
+                "operationId": "get_references_amenities",
+                "security": [
+                    {
+                        "bearerAuth": [],
+                        "accountKey": []
+                    }
+                ],
+                "externalDocs": {
+                    "url": "https://estavo-brokers.com/documentation#quick-start"
+                },
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
+            }
+        },
         "/references/areas": {
             "get": {
-                "summary": "GET /references/areas",
+                "summary": "Read areas references",
                 "responses": {
                     "200": {
                         "description": "Successful response; see the linked implementation guide for the workflow.",
@@ -11863,12 +11062,50 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/references/cities": {
             "get": {
-                "summary": "GET /references/cities",
+                "summary": "Read cities references",
                 "responses": {
                     "200": {
                         "description": "Successful response; see the linked implementation guide for the workflow.",
@@ -12120,12 +11357,50 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/references/unit-types": {
             "get": {
-                "summary": "GET /references/unit-types",
+                "summary": "Read unit-types references",
                 "responses": {
                     "200": {
                         "description": "Successful response; see the linked implementation guide for the workflow.",
@@ -12377,7 +11652,45 @@
                 ],
                 "externalDocs": {
                     "url": "https://estavo-brokers.com/documentation#quick-start"
-                }
+                },
+                "parameters": [
+                    {
+                        "name": "cursor",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "per_page",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 250
+                        }
+                    },
+                    {
+                        "name": "after_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    },
+                    {
+                        "name": "until_revision",
+                        "in": "query",
+                        "required": false,
+                        "schema": {
+                            "type": "integer",
+                            "minimum": 0
+                        }
+                    }
+                ]
             }
         },
         "/resale": {
@@ -21219,7 +20532,7 @@
                             "crm_listing_id": {
                                 "type": "string",
                                 "maxLength": 100,
-                                "description": "Stable, case-sensitive listing ID from KEE CRM. Never reuse it for a different property.",
+                                "description": "Stable, case-sensitive listing ID from your CRM. Never reuse it for a different property.",
                                 "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*$"
                             },
                             "revision": {
@@ -21473,33 +20786,86 @@
             },
             "PublicUnit": {
                 "type": "object",
-                "required": [
-                    "unit_id",
-                    "project_id",
-                    "price"
-                ],
                 "properties": {
                     "unit_id": {
-                        "type": "integer"
-                    },
-                    "project_id": {
                         "type": "integer"
                     },
                     "payment_plan_id": {
                         "type": "integer"
                     },
+                    "project_id": {
+                        "type": "integer"
+                    },
+                    "unit_type_id": {
+                        "type": "integer"
+                    },
+                    "project_name": {
+                        "$ref": "#/components/schemas/TranslationMap"
+                    },
+                    "developer_name": {
+                        "$ref": "#/components/schemas/TranslationMap"
+                    },
+                    "unit_type_name": {
+                        "$ref": "#/components/schemas/TranslationMap"
+                    },
+                    "area_sqm": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "lat": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "lng": {
+                        "type": "number",
+                        "nullable": true
+                    },
                     "price": {
-                        "type": "number"
+                        "type": "number",
+                        "description": "Estimated monthly amount, not a dated instalment schedule."
                     },
                     "down_payment": {
                         "type": "number",
-                        "nullable": true
+                        "description": "Estimated monthly amount, not a dated instalment schedule."
                     },
                     "monthly_payment": {
                         "type": "number",
+                        "description": "Estimated monthly amount, not a dated instalment schedule."
+                    },
+                    "unit_type_kind": {
+                        "type": "string",
                         "nullable": true
+                    },
+                    "delivery_date": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "project_status": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "location": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "project_gallery": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CatalogMedia"
+                        }
+                    },
+                    "unit_gallery": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CatalogMedia"
+                        }
                     }
-                }
+                },
+                "required": [
+                    "unit_id",
+                    "project_id",
+                    "price"
+                ]
             },
             "UnitPage": {
                 "type": "object",
@@ -21541,6 +20907,205 @@
                 },
                 "example": {
                     "snapshot": true
+                }
+            },
+            "TranslationMap": {
+                "type": "object",
+                "additionalProperties": {
+                    "type": "string"
+                },
+                "example": {
+                    "en": "Example project",
+                    "ar": "\u0645\u0634\u0631\u0648\u0639 \u062a\u062c\u0631\u064a\u0628\u064a"
+                }
+            },
+            "CatalogMedia": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "name": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "url": {
+                        "type": "string",
+                        "format": "uri",
+                        "nullable": true
+                    },
+                    "small_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "nullable": true
+                    },
+                    "medium_url": {
+                        "type": "string",
+                        "format": "uri",
+                        "nullable": true
+                    },
+                    "updated_at": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "CatalogProject": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "developer_id": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "name": {
+                        "$ref": "#/components/schemas/TranslationMap"
+                    },
+                    "description": {
+                        "allOf": [
+                            {
+                                "$ref": "#/components/schemas/TranslationMap"
+                            }
+                        ],
+                        "nullable": true
+                    },
+                    "city_id": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "area_id": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "amenity_ids": {
+                        "type": "array",
+                        "items": {
+                            "type": "integer"
+                        }
+                    },
+                    "is_active": {
+                        "type": "boolean"
+                    },
+                    "is_available": {
+                        "type": "boolean"
+                    },
+                    "status": {
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "delivery_min_year": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "delivery_max_year": {
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "starting_price": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "max_price": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "min_unit_area": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "max_unit_area": {
+                        "type": "number",
+                        "nullable": true
+                    },
+                    "gallery": {
+                        "type": "array",
+                        "items": {
+                            "$ref": "#/components/schemas/CatalogMedia"
+                        }
+                    },
+                    "unit_types": {
+                        "type": "array",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                                "id": {
+                                    "type": "integer"
+                                },
+                                "name": {
+                                    "$ref": "#/components/schemas/TranslationMap"
+                                },
+                                "slug": {
+                                    "type": "string"
+                                },
+                                "kind": {
+                                    "type": "string",
+                                    "nullable": true
+                                },
+                                "gallery": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/CatalogMedia"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "deleted": {
+                        "type": "boolean"
+                    }
+                },
+                "required": [
+                    "id",
+                    "revision",
+                    "deleted"
+                ]
+            },
+            "CatalogTombstone": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "revision": {
+                        "type": "integer"
+                    },
+                    "deleted": {
+                        "type": "boolean",
+                        "enum": [
+                            true
+                        ]
+                    }
+                },
+                "required": [
+                    "id",
+                    "revision",
+                    "deleted"
+                ]
+            },
+            "CatalogPageMeta": {
+                "type": "object",
+                "properties": {
+                    "schema_version": {
+                        "type": "integer"
+                    },
+                    "current_revision": {
+                        "type": "integer"
+                    },
+                    "until_revision": {
+                        "type": "integer"
+                    },
+                    "has_more": {
+                        "type": "boolean"
+                    },
+                    "next_cursor": {
+                        "type": "string",
+                        "nullable": true
+                    }
                 }
             }
         }

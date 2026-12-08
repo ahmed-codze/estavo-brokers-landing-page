@@ -27,7 +27,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: imported resale unit → attached photos → EGP quote → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Walkthrough jobs and unrestricted live inventory lookups are not included. Chatbot developer searches use the same first 10 projects in the assigned cities. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
+        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: imported resale unit → attached photos → EGP quote → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Primary inventory is sync-only. Chatbot developer searches use the same first 10 projects in the assigned cities. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
       }
     ]
   },
@@ -113,6 +113,10 @@
       {
         "type": "html",
         "html": "<h3>Rotate your API key safely</h3><p>Coordinate key rotation with your Estavo contact. If an overlap period is agreed, install the replacement key in your backend secret manager before that period ends. Keep the same account key and verify that <code>GET /account</code> and your normal requests succeed with the replacement. Once the switch is verified, ask Estavo to revoke the previous key.</p><p>If you suspect a key has been exposed, contact Estavo immediately to revoke it and arrange a replacement. A missing PostHog token does not require API key rotation; check <code>GET /analytics/configuration</code> instead.</p>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Production IP restrictions and rotation</h3><p>New production integrations require an allowlist of your servers’ public outbound IPv4/IPv6 addresses before API access. Estavo administrators manage the list. Existing production accounts migrate when their addresses are configured. Sandbox does not support IP restrictions. When ready for production, supply all outbound addresses, including failover servers.</p><p>Request replacement credentials from Estavo. Administrators can rotate credentials with immediate revocation or an agreed overlap of up to 24 hours. Replace the secret in your backend, verify access, then revoke the previous credential. Never send credentials by email.</p>"
       }
     ]
   },
@@ -220,6 +224,66 @@
       {
         "type": "html",
         "html": "<h3>Primary inventory city scope</h3><p>Estavo assigns the cities your integration may access. The same city boundary applies to inventory sync, live primary-unit results and chatbot developer searches. A request filter may narrow that scope but cannot expand it. Read <code>primary_inventory_scope.city_ids</code> in the wizard profile; <code>null</code> means all permitted cities.</p><p>Test mode exposes a fixed set of at most the first 10 projects by ID within the assigned cities. When only one city is selected, all test projects are from that city. The project cap also applies to units and chatbot results; changing filters or pagination cannot reveal more projects. Refresh the profile and perform a new full sync after Estavo changes city access. Reconcile your local inventory against that authorized snapshot.</p>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Delivery choices and data questions</h3><p>Primary inventory is synchronization only: there are no public v1 primary search, budget-search or single-unit lookup endpoints. Earlier /primary/* documentation is superseded. Use catalogue IDs and your local synchronized database for searches and detail pages. Pull, push or both can be enabled; pull is recommended for initial integration because you control retries, reconciliation and the hourly refresh. Push requires a separately configured receiver and agreed activation schedule.</p><p>Project records expose is_active, is_available and status. Unit models represent marketed configurations, not individual apartments or guaranteed stock. The pull unit feed contains eligible published purchase options; it does not expose a separate sold_out flag per model. Apply project tombstones (deleted=true), deactivations and availability changes. With retained snapshot runs, /catalog/unit-changes returns removed unit IDs as deleted=true. Replace local data atomically after a complete full sync; never infer a deletion from a failed or partial download.</p><p>Pull reference and project names are translation maps, with Arabic and English where available; project/developer descriptions are translated where supplied. Missing translations are not a promise of bilingual content. Push v6 uses its documented translated name/description maps alongside English compatibility fields. Its generic partner contract replaces the old customer-specific title without changing schema version 6.</p><p>Published Estavo updates are available in the next successful sync. You can begin one full catalogue sync every hour. This does not guarantee a one-hour delay from a developer’s original price change: source verification and publication happen before export. There is no promised developer-to-publication SLA.</p><p>Coverage varies by city, area and assigned scope. Ask Estavo for a dated coverage breakdown showing distinct developers, projects, unit-type categories and unit models separately. Sandbox exposes a fixed set of at most ten projects from assigned cities, shared with chatbot developer inventory; it is not the full coverage report.</p><p>Commercial scope, pricing and usage rights are provided in the Estavo offer and finalized in the signed contract. Technical access alone does not grant redistribution or wider reuse rights.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Field availability by delivery contract",
+        "head": [
+          "Field",
+          "Catalogue pull",
+          "Push v6"
+        ],
+        "rows": [
+          [
+            "City, area, developer, project, unit type",
+            "Reference IDs and translated references/projects; unit rows join by project_id and unit_type_id",
+            "IDs and translated reference names"
+          ],
+          [
+            "Bedrooms and finishing",
+            "Not exposed in the current catalogue unit row",
+            "Nullable bedrooms and finishing"
+          ],
+          [
+            "Size and total price",
+            "area_sqm and price on unit rows",
+            "size_sqm and prices"
+          ],
+          [
+            "Price per m²",
+            "Derive price / area_sqm when both are valid",
+            "Nullable price_per_sqm"
+          ],
+          [
+            "Down payment / monthly instalment",
+            "down_payment and monthly_payment; monthly value is an estimate, not a dated instalment schedule",
+            "Per-unit payment_options: down_payment, monthly_estimate and plan terms where published"
+          ],
+          [
+            "Detailed schedules, maintenance, club fees, cash discounts",
+            "Not exported as dedicated fields in the current sync contract",
+            "Plan duration, start rules, bulks and discount_pct; unit cash_discount_pct and phase maintenance/club fields where provided. These are source terms, not a fabricated dated schedule."
+          ],
+          [
+            "Delivery",
+            "delivery_date on unit rows; project delivery_min_year / delivery_max_year",
+            "Nullable delivery_year"
+          ],
+          [
+            "Amenities",
+            "Project amenity_ids and reference feed",
+            "Project amenity IDs"
+          ],
+          [
+            "Photos, master plans and floor plans",
+            "Project gallery plus unit_gallery/project_gallery with available media; no guarantee every record has every asset",
+            "image_urls, master_plan_urls and floor_plan_urls as defined by schema"
+          ]
+        ]
       }
     ]
   },
@@ -229,117 +293,20 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p>Implement a public HTTPS POST receiver authenticated with your receiving credentials, distinct from the Estavo API key. Validate the complete v5 project snapshot against the <a href=\"/documentation/downloads/inventory-push.schema.json\" download>inventory push schema</a> before committing. Persist a receipt keyed by Idempotency-Key. Return HTTP 200 JSON with status accepted and the matching batch_id after accepting the entire batch. A replay must return the original acknowledgement. Partial acceptance must not return success.</p><p>Estavo sends developers, projects and units arrays and X-Estavo-Schema-Version: 5. Deactivated snapshots remove public visibility. Preserve source ownership, process revision order, and reject malformed credentials and payloads. Provide your HTTPS receiver URL to your Estavo contact, arrange receiving credentials through a secure channel, and confirm the delivery schedule before going live.</p>"
+        "html": "<p>Implement a public HTTPS POST receiver authenticated with your receiving credentials, distinct from the Estavo API key. Validate the complete v6 project snapshot against the <a href=\"/documentation/downloads/inventory-push.schema.json\" download>inventory push schema</a> before committing. Persist a receipt keyed by Idempotency-Key. Return HTTP 200 JSON with status accepted and the matching batch_id after accepting the entire batch. A replay must return the original acknowledgement. Partial acceptance must not return success.</p><p>Estavo sends developers, projects and units arrays and X-Estavo-Schema-Version: 6. Deactivated snapshots remove public visibility. Preserve source ownership, process revision order, and reject malformed credentials and payloads. Provide your HTTPS receiver URL to your Estavo contact, arrange receiving credentials through a secure channel, and confirm the delivery schedule before going live.</p>"
       },
       {
         "type": "code",
         "label": "Receiver acknowledgement · only after durable full-batch acceptance",
         "text": "{\"status\":\"accepted\",\"batch_id\":\"<the received batch_id>\"}"
-      }
-    ]
-  },
-  {
-    "id": "live-inventory",
-    "title": "Live inventory & calculations",
-    "blocks": [
-      {
-        "type": "table",
-        "label": "Live inventory routes",
-        "head": [
-          "Method",
-          "Path",
-          "Input / behavior"
-        ],
-        "rows": [
-          [
-            "GET",
-            "/references/cities, /references/areas, /references/unit-types",
-            "Reference IDs for either primary or resale permission; separate endpoints."
-          ],
-          [
-            "GET",
-            "/primary/units",
-            "Live filtered primary inventory; page and per_page, maximum 50/page."
-          ],
-          [
-            "GET",
-            "/primary/budget-units",
-            "Requires city_id, down_payment and monthly_budget. Optional inventory filters; page and per_page, maximum 50/page."
-          ],
-          [
-            "GET",
-            "/primary/units/{unit_id}",
-            "Requires payment_plan_id; use 0 for a cash purchase."
-          ],
-          [
-            "GET",
-            "/primary/developer-price",
-            "Requires project_id, unit_type_id and area_sqm for developer comparison."
-          ]
-        ]
       },
       {
         "type": "html",
-        "html": "<p>Primary reads require primary inventory access. Use numeric IDs returned by Estavo, not guessed IDs or translated labels. Budget calculations use target bands around down payment and monthly budget (20% tolerance); they are not strict spending ceilings. Check the returned range and payment economics before showing a match as affordable. Amounts are EGP.</p><p>Use the live routes for an individual visitor’s search or offer validation. They do not provide a second bulk export contract around the hourly catalogue limit.</p>"
-      },
-      {
-        "type": "code",
-        "label": "Budget search · GET",
-        "text": "/primary/budget-units?city_id=CITY_ID&down_payment=1000000&monthly_budget=30000&per_page=20"
-      },
-      {
-        "type": "table",
-        "label": "Primary search filters (units and budget-units)",
-        "head": [
-          "Filter",
-          "Accepted input / meaning"
-        ],
-        "rows": [
-          [
-            "q",
-            "Text search, maximum 100 characters."
-          ],
-          [
-            "developer_id, project_id, city_id, unit_type_id",
-            "Positive Estavo reference IDs. project_ids[] accepts up to 5,000 IDs."
-          ],
-          [
-            "unit_kind",
-            "residential or commercial; mixed types may match either."
-          ],
-          [
-            "bedrooms",
-            "Exact whole bedroom count, 0–30."
-          ],
-          [
-            "min_area, max_area",
-            "Area in square metres; maximum must be at least minimum."
-          ],
-          [
-            "min_price, max_price",
-            "Total EGP price bounds matched against finishing options."
-          ],
-          [
-            "finishing",
-            "unfinished, semi_finished, finished or fully_finished."
-          ],
-          [
-            "amenity",
-            "Amenity slug, maximum 140 characters."
-          ],
-          [
-            "delivery_by, delivery_year",
-            "YYYY-MM-DD delivery cutoff or a year from 2000–2100."
-          ],
-          [
-            "status",
-            "available, by_request, on_hold, sold_out, launching_soon or launching."
-          ]
-        ]
+        "html": "<h3>Verify incoming deliveries</h3><p>Require HTTPS and validate the receiver-specific Bearer secret or configured API-key header on every request. These credentials differ from your Estavo API credentials. Validate X-Estavo-Schema-Version: 6, schema constraints and Idempotency-Key, then acknowledge the matching batch_id. The current push contract does not include per-request HMAC signatures or a published fixed outbound IP list. Production API IP allowlisting protects calls from your servers to Estavo; it does not authenticate pushes to your receiver.</p>"
       },
       {
         "type": "html",
-        "html": "<p>Developer comparison returns a median starting-price estimate, its match_basis, sample_count, confidence and as_of. It can fall back from exact type/area to type or category per-square-metre pricing. A null data result means no eligible comparison; it is not a zero valuation. Present it as an estimate and confirm current commercial terms.</p>"
+        "html": "<h3>Contract version and reconciliation</h3><p>New receivers should implement v6. Existing receivers remain on v5 until Estavo switches their saved outbound contract version. Download the <a href=\"/documentation/downloads/inventory-push-v5.schema.json\" download>legacy v5 schema</a> only for compatibility. A v6 payload includes schema_version: 6 and uses X-Estavo-Schema-Version: 6. Treat each project delivery as a complete replacement of that project’s units; IDs missing from a successfully accepted replacement are removed. Never remove records after a failed delivery.</p><p>V6 exports Arabic/English translations where available, project is_available/status, unit is_active, payment_options, source bulk terms, discounts and phase maintenance/club fees. Missing values remain null. monthly_estimate is an estimate, not an instalment invoice or a dated contractual schedule. Fractional percentage fields retain source values; down_payment_percentage in project plan summaries remains a normalized percentage.</p>"
       }
     ]
   },
@@ -819,7 +786,7 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p>The integration’s configured overall requests/minute allowance remains a ceiling. The workload limits below also apply across the account’s credentials, websites and IP addresses; the lower applicable limit wins. HTTP 429 returns <code>Retry-After</code> in seconds. Wait that long plus jitter and retry safely; changing keys or IPs does not reset account limits.</p>"
+        "html": "<p>Limits are shared across the integration’s credentials, websites and IPs. Reads retain the assigned account read allowance; writes and chatbot have separate category ceilings. Analytics has no Estavo request rate limit. HTTP 429 includes Retry-After in seconds; wait before retrying. There is no additional daily or monthly catalogue request cap; the hourly full-sync interval and page limits still apply.</p>"
       },
       {
         "type": "table",
@@ -834,24 +801,24 @@
             "120/minute"
           ],
           [
-            "Platform writes",
-            "30/minute"
+            "Writes, including resale intake",
+            "200/minute (or a lower assigned account category limit)"
           ],
           [
             "Chatbot routes",
-            "20/minute; separate concurrent-turn limits also apply"
+            "100/minute; separate concurrent-turn limits also apply"
           ],
           [
-            "Media job submissions",
-            "5/minute and 10 accepted new jobs/hour"
+            "New media jobs/hour (max 10)",
+            "10/hour maximum; also 5 submissions/minute"
           ],
           [
             "Media queued or processing",
             "2/account; 8 actively processing across partner accounts"
           ],
           [
-            "Analytics report reads",
-            "20/minute"
+            "Analytics",
+            "No Estavo request rate limit; provider service limits may apply"
           ],
           [
             "Business event feed",
@@ -970,7 +937,7 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p>Use the human-readable guide for the complete integration flow. The machine-readable files below have explicitly scoped coverage; neither is a combined specification of every legacy and platform endpoint.</p><ul><li><a href=\"/documentation/downloads/platform.openapi.json\" download>Platform OpenAPI JSON</a> — workspaces, customer workflows, analytics, catalogue sync admission and media services.</li><li><a href=\"/documentation/downloads/resale.schema.json\" download>Resale request JSON Schema</a> — complete listing field constraints and finishing types for the v1 resale body.</li><li><a href=\"https://api-brokers.estavo.space/integrations/estavo-tracking.mjs\" download>Estavo tracking wrapper</a> — vendor this module in your frontend alongside posthog-js.</li></ul><p>Ask Estavo for your integration’s Postman collection if you prefer ready-made requests. Its API key is intentionally blank; set it in a private local/server environment.</p><h3>Before you launch</h3><ul><li>Confirm enabled capabilities and the current credentials with GET /account.</li><li>Keep private credentials out of bundles, browser requests, logs and public repositories.</li><li>Test timeout retries with retained idempotency keys, event IDs and message IDs.</li><li>Complete a full catalogue pull before replacing local stock; revalidate a live offer.</li><li>Verify workspace isolation, revision conflicts and inactive resale handling.</li><li>Register every website and verify consent, attribution and direct PostHog capture.</li><li>Check report freshness and keep business outcomes separate from browser counts.</li><li>Approve quoted media credits, test job failures/cancellation and label generated content.</li><li>Handle 429/Retry-After and monitor errors without logging customer data or secrets.</li></ul>"
+        "html": "<p><a href=\"/documentation/swagger/\">Open Swagger API explorer</a> or download the complete contracts for offline tooling. Examples are fictional and describe response shapes, not live inventory.</p><ul><li><a href=\"/documentation/downloads/complete.openapi.json\" download>Complete API v1 OpenAPI JSON</a> — all supported public v1 routes, security, request contracts and response examples.</li><li><a href=\"/documentation/downloads/platform.openapi.json\" download>Platform OpenAPI JSON</a></li><li><a href=\"/documentation/downloads/inventory-push.schema.json\" download>Generic partner push v6 JSON Schema</a></li><li><a href=\"/documentation/downloads/resale.schema.json\" download>Resale request JSON Schema</a></li></ul><p>Estavo provides your setup ID through the secure credential workflow. The setup ID lets the wizard/MCP retrieve enabled contracts without exposing private credentials. Ask Estavo for the account-specific Postman collection if needed.</p>"
       },
       {
         "type": "html",
