@@ -23,11 +23,7 @@
       },
       {
         "type": "html",
-        "html": "<div class=\"note\"><p><strong>Two different tokens.</strong> The Estavo API key authenticates your backend. The public PostHog project token goes in the frontend analytics configuration. <code>GET /analytics/configuration</code> returns your public PostHog token, ingestion host and project ID when analytics is ready. Register each website and fetch its tracking configuration before initializing tracking.</p></div>"
-      },
-      {
-        "type": "html",
-        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: imported resale unit → attached photos → EGP quote → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Primary inventory is sync-only. Sandbox inventory shows the same first 10 projects. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
+        "html": "<h3>Choose your integration</h3><p><strong>Primary inventory only:</strong> follow <a href=\"#authentication\">authentication</a>, <a href=\"#master-data\">master data</a>, <a href=\"#inventory\">catalogue pull</a> or <a href=\"#inventory-push\">push</a>, then <a href=\"#limits\">limits</a>, <a href=\"#errors\">errors</a> and <a href=\"#downloads\">contracts</a>. CRM, chatbot, analytics and media are optional capabilities; implement only those enabled for your account.</p><h3>Sandbox</h3><p>Sandbox shows a fixed sample of the first 10 projects. It is separate from production and uses separate credentials. Reissuing a key does not reset the sample or trial allowances. Use <code>GET /sandbox/usage</code> for the remaining allowances of enabled features.</p><h3>Terms used in this guide</h3><dl><dt>Receiver</dt><dd>Your HTTPS endpoint that accepts inventory pushes from Estavo.</dd><dt>Revision</dt><dd>A record or project-delivery version used to prevent older changes overwriting newer data.</dd><dt>Cursor</dt><dd>A returned next-page position. Send it back unchanged.</dd><dt>Tombstone</dt><dd>A compact record with <code>deleted: true</code>, telling you to remove or hide a previously imported record.</dd><dt>Workspace</dt><dd>A client grouping inside your integration account.</dd><dt>Unit model and unit type</dt><dd>A unit model is a marketed configuration identified by <code>unit_id</code>. Its <code>unit_type_id</code> identifies a category such as an apartment or villa. A <code>payment_plan_id</code> identifies a purchase plan; none of these represents guaranteed individual stock.</dd></dl>"
       }
     ]
   },
@@ -42,7 +38,7 @@
       {
         "type": "code",
         "label": "Run the Estavo wizard",
-        "text": "npx -y @estavo/wizard@latest"
+        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-2.3.1.tgz"
       },
       {
         "type": "html",
@@ -51,7 +47,7 @@
       {
         "type": "code",
         "label": "Configure an installed coding agent directly",
-        "text": "npx -y @estavo/wizard@latest --agent codex --integration EST-YOUR_SETUP_ID"
+        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-2.3.1.tgz --agent codex --integration EST-YOUR_SETUP_ID"
       },
       {
         "type": "html",
@@ -60,7 +56,7 @@
       {
         "type": "code",
         "label": "Resume implementation in the same project",
-        "text": "npx -y @estavo/wizard@latest resume"
+        "text": "npx -y https://api-brokers.estavo.space/integrations/wizard/estavo-wizard-2.3.1.tgz resume"
       },
       {
         "type": "html",
@@ -116,7 +112,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Production IP restrictions and rotation</h3><p>Production access requires your servers’ public outbound IPv4/IPv6 addresses. Sandbox does not support IP restrictions. When ready for production, supply all outbound addresses, including failover servers.</p><p>Request replacement credentials from Estavo. Administrators can rotate credentials with immediate revocation or an agreed overlap of up to 24 hours. Replace the secret in your backend, verify access, then revoke the previous credential. Never send credentials by email.</p>"
+        "html": "<h3>Production IP access</h3><p>Before production access, provide your servers’ public outbound IPv4/IPv6 addresses, including failover addresses, to Estavo. Sandbox has no IP restrictions. A production request from an unapproved address returns <code>ip_not_allowed</code>. Contact Estavo before changing your server addresses.</p>"
       }
     ]
   },
@@ -135,7 +131,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Update without overwriting another change</h3><p>Read the current resource, then PATCH with its current <code>revision</code>. The server increments the revision. On 409, read it again and reconcile the change before issuing a new write with a new key. External IDs and workspace ownership cannot change.</p><h3>Follow the right cursor</h3><p>Resource lists accept <code>workspace_id</code>, <code>updated_since</code>, <code>after</code> and <code>per_page</code> (1–100). When <code>meta.has_more</code> is true, pass <code>meta.next_cursor</code> as <code>after</code>. Catalogue feeds use <code>cursor</code> instead; live searches use page numbers. Do not mix these pagination schemes.</p>"
+        "html": "<h3>Update without overwriting another change</h3><p>Read the current resource, then PATCH with its current <code>revision</code>. The server increments the revision. On 409, read it again and reconcile the change before issuing a new write with a new key. External IDs and workspace ownership cannot change.</p><h3>Follow the right cursor</h3><p>Resource lists accept <code>workspace_id</code>, <code>updated_since</code>, <code>after</code> and <code>per_page</code> (1–100). When <code>meta.has_more</code> is true, pass <code>meta.next_cursor</code> as <code>after</code>. Catalogue feeds use <code>cursor</code> instead; resale searches use page numbers. Do not mix these pagination schemes.</p>"
       },
       {
         "type": "code",
@@ -900,28 +896,6 @@
       },
       {
         "type": "table",
-        "label": "Payment-plan types",
-        "head": [
-          "Code",
-          "Label"
-        ],
-        "rows": [
-          [
-            "equal",
-            "Equal"
-          ],
-          [
-            "front_loaded",
-            "Front loaded"
-          ],
-          [
-            "back_loaded",
-            "Back loaded"
-          ]
-        ]
-      },
-      {
-        "type": "table",
         "label": "Resale listing statuses",
         "head": [
           "Code",
@@ -949,6 +923,166 @@
       {
         "type": "html",
         "html": "<p>Project <code>status</code> uses the project-status codes above. Only <code>available</code> allows active primary unit purchase options. <code>is_active</code> and <code>is_available</code> are booleans, not status strings. <code>deleted: true</code> is a removal/tombstone. Resale listing statuses apply to resale intake; they are not primary project statuses. Sold and off_market resale listings are not publicly listed.</p><p>Finishing codes are the canonical values used by resale <code>finishing_options[].finishing_type</code> and push v6 <code>finishing_type</code>. The compatibility push <code>finishing</code> field can contain a receiver-specific mapped value. Reference IDs must remain numeric IDs; do not map records by translated labels. Full area and developer lists are included in the downloadable JSON.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Lead statuses",
+        "head": [
+          "Code",
+          "Field"
+        ],
+        "rows": [
+          [
+            "new",
+            "lead.status"
+          ],
+          [
+            "assigned",
+            "lead.status"
+          ],
+          [
+            "contacted",
+            "lead.status"
+          ],
+          [
+            "qualified",
+            "lead.status"
+          ],
+          [
+            "won",
+            "lead.status"
+          ],
+          [
+            "lost",
+            "lead.status"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Viewing statuses",
+        "head": [
+          "Code",
+          "Field"
+        ],
+        "rows": [
+          [
+            "requested",
+            "viewing.status"
+          ],
+          [
+            "confirmed",
+            "viewing.status"
+          ],
+          [
+            "completed",
+            "viewing.status"
+          ],
+          [
+            "cancelled",
+            "viewing.status"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Proposal statuses",
+        "head": [
+          "Code",
+          "Field"
+        ],
+        "rows": [
+          [
+            "draft",
+            "proposal.status"
+          ],
+          [
+            "rendering",
+            "proposal.status"
+          ],
+          [
+            "published",
+            "proposal.status"
+          ],
+          [
+            "render_failed",
+            "proposal.status"
+          ],
+          [
+            "revoked",
+            "proposal.status"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Media job statuses",
+        "head": [
+          "Code",
+          "Field"
+        ],
+        "rows": [
+          [
+            "queued",
+            "service-job.status"
+          ],
+          [
+            "processing",
+            "service-job.status"
+          ],
+          [
+            "completed",
+            "service-job.status"
+          ],
+          [
+            "failed",
+            "service-job.status"
+          ],
+          [
+            "cancelled",
+            "service-job.status"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Offering asset types",
+        "head": [
+          "Code",
+          "Field"
+        ],
+        "rows": [
+          [
+            "contract_transfer",
+            "offering.asset_type"
+          ],
+          [
+            "fraction",
+            "offering.asset_type"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Chatbot inventory modes",
+        "head": [
+          "Code",
+          "Field"
+        ],
+        "rows": [
+          [
+            "disabled",
+            "developer_inventory"
+          ],
+          [
+            "fallback",
+            "developer_inventory"
+          ],
+          [
+            "combined",
+            "developer_inventory"
+          ]
+        ]
       }
     ]
   },
@@ -959,6 +1093,10 @@
       {
         "type": "html",
         "html": "<p>Your backend pulls Estavo’s primary catalogue; you control when to refresh your own database. One new full synchronization is allowed per account every <strong>3,600 seconds</strong>. Keep the last complete local catalogue available while downloading the next one.</p><ol><li><code>POST /catalog/syncs</code> with <code>{}</code>. Save <code>data.sync_id</code> and <code>data.until_revision</code>. The response also provides expiry and the next allowed start time.</li><li>Send <code>X-Estavo-Sync-ID</code> on every catalogue request. Download developers, unit types, cities, areas, amenities and projects. Pin the same <code>until_revision</code> across all feeds.</li><li>For each feed, follow the opaque <code>meta.next_cursor</code> as <code>cursor</code> while <code>meta.has_more</code> is true. Use at most 250 records per page.</li><li>Download <code>/catalog/units?per_page=250</code>. Its cursor is numeric; follow <code>meta.next_cursor</code> in <code>cursor</code> until complete.</li><li>Publish your replacement inventory only after all pages succeed. In the full unit export, reconcile units absent from the completed feed as withdrawn.</li></ol>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>What the pull contains</h3><p>A complete synchronization means every page of the feeds listed below. It is not an export of individual apartments or every purchase plan. <code>/catalog/projects</code> contains metadata and unit-type summaries, not a payment-plan list. <code>/catalog/units</code> contains one selected linked-plan row per eligible published unit model. It does not enumerate separate cash options or models without eligible plan economics. The row’s price, down payment and monthly estimate belong to its returned <code>payment_plan_id</code>.</p><p>If you need all linked payment options, recorded fees, bedrooms or finishing fields, use the push v6 contract described below. The field-availability table lists the differences. Do not infer an absent value or construct an unavailable plan.</p><p>Pull galleries contain supported image formats. They do not include PDF plans. Project master-plan images are currently a fallback when project photos are absent; unit photos and image layouts share <code>unit_gallery</code>. These fields do not guarantee a separately labeled complete set of floor plans or master plans.</p>"
       },
       {
         "type": "code",
@@ -1007,31 +1145,31 @@
           [
             "GET",
             "/catalog/projects",
-            "Projects, permitted public media and payment-plan data."
+            "Project metadata, translated names, availability, public image galleries and unit-type summaries."
           ],
           [
             "GET",
             "/catalog/units",
-            "Full unit reconciliation export."
+            "One selected eligible payment-plan row per unit model, for full reconciliation."
           ]
         ]
       },
       {
         "type": "html",
-        "html": "<p>A run is resumable for two hours; identical page requests replay persisted results. A second start within an hour returns 429 with <code>resume_sync_id</code> and <code>Retry-After</code>. Resume the existing run rather than starting another one.</p><p>Reference/project feeds support <code>after_revision</code> for later incremental windows, with <code>revision</code> and <code>deleted</code> tombstones. Commit the watermark only after all relevant feeds finish. The unit export is a full reconciliation feed, not a unit tombstone feed.</p><div class=\"note\"><p><strong>Confirm before making an offer.</strong> A pinned revision is not a frozen snapshot of unit availability. Inventory may change during traversal; the next hourly reconciliation repairs changes. Revalidate price, payment plan and availability before presenting current terms.</p></div>"
+        "html": "<p>A run is resumable for two hours; identical page requests replay persisted results. A second start within an hour returns 429 with <code>resume_sync_id</code> and <code>Retry-After</code>. Resume the existing run rather than starting another one.</p><p>Reference/project feeds support <code>after_revision</code> for later incremental windows, with <code>revision</code> and <code>deleted</code> tombstones. Commit the watermark only after all relevant feeds finish. The unit export is a full reconciliation feed, not a unit tombstone feed.</p><div class=\"note\"><p><strong>Confirm before making an offer.</strong> A pinned revision is not a frozen snapshot of unit availability. Inventory may change during traversal; the next hourly reconciliation repairs changes. Use the latest successful sync and confirm final terms with the developer before commitment; v1 has no live price/availability lookup endpoint.</p></div>"
       },
       {
         "type": "html",
-        "html": "<h3>Stable unit snapshot and deletion feed</h3><p>For a durable unit export, start the hourly run with <code>{\"snapshot\":true}</code>. Capture reads fresh SQL inventory in one repeatable-read transaction and stores serialized unit rows before acknowledging success. Every subsequent <code>GET /catalog/units</code> page uses those stored rows. Use the returned opaque numeric cursor; do not construct it from unit IDs. Standard reference/project feeds retain their existing revision-window behavior and are not frozen by unit snapshot mode.</p><p>After the next hourly snapshot, compare retained runs with <code>GET /catalog/unit-changes?sync_id=CURRENT&amp;base_sync_id=PREVIOUS</code>. It returns changed/new unit records and <code>{\"unit_id\":123,\"deleted\":true}</code> tombstones. Paginate using the returned cursor and commit local changes only after the final page. Baselines are account-scoped, must precede the current run, and must still be retained. If a baseline is missing, perform a full snapshot. Unit pages are resumable for two hours; expired runs are removed after a further day. A snapshot is inventory at capture time; always revalidate live offer terms before commitment. Sandbox cannot request a full snapshot.</p>"
+        "html": "<h3>Stable unit snapshot and deletion feed</h3><p>For a durable unit export, start the hourly run with <code>{\"snapshot\":true}</code>. The API captures the eligible unit-model rows before acknowledging success; subsequent unit pages stay consistent with that capture. Every subsequent <code>GET /catalog/units</code> page uses those stored rows. Use the returned opaque numeric cursor; do not construct it from unit IDs. Standard reference/project feeds retain their existing revision-window behavior and are not frozen by unit snapshot mode.</p><p>After the next hourly snapshot, compare retained runs with <code>GET /catalog/unit-changes?sync_id=CURRENT&amp;base_sync_id=PREVIOUS</code>. It returns changed/new unit records and <code>{\"unit_id\":123,\"deleted\":true}</code> tombstones. Paginate using the returned cursor and commit local changes only after the final page. Baselines are account-scoped, must precede the current run, and must still be retained. If a baseline is missing, perform a full snapshot. Complete the current run within two hours. If the previous comparison baseline is no longer available, perform a full snapshot. Snapshot mode accepts at most 20,000 unit-model rows and 32 MiB of serialized unit data; exceeding these limits returns 503 and requires a smaller agreed export or standard non-snapshot synchronization. A snapshot describes inventory at capture time; use the latest sync and confirm final terms with the developer before commitment. Sandbox cannot request a full snapshot.</p>"
       },
       {
         "type": "code",
         "label": "Start a stable snapshot · backend only",
-        "text": "curl -X POST \"$ESTAVO_API_URL/catalog/syncs\" \\\n  -H \"Authorization: Bearer $ESTAVO_API_KEY\" \\\n  -H \"X-Estavo-Account-Key: $ESTAVO_ACCOUNT_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"snapshot\":true}'\n# Save data.sync_id; page GET /catalog/units using X-Estavo-Sync-ID.\n# Follow meta.next_cursor until meta.has_more is false."
+        "text": "curl -X POST \"$ESTAVO_BASE_URL/catalog/syncs\" \\\n  -H \"Authorization: Bearer $ESTAVO_API_KEY\" \\\n  -H \"X-Estavo-Account-Key: $ESTAVO_ACCOUNT_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"snapshot\":true}'\n# Save data.sync_id; page GET /catalog/units using X-Estavo-Sync-ID.\n# Follow meta.next_cursor until meta.has_more is false."
       },
       {
         "type": "html",
-        "html": "<h3>Delivery choices and data questions</h3><p>Primary inventory is synchronization only: there are no public v1 primary search, budget-search or single-unit lookup endpoints. Earlier /primary/* documentation is superseded. Use catalogue IDs and your local synchronized database for searches and detail pages. Pull, push or both can be enabled; pull is recommended for initial integration because you control retries, reconciliation and the hourly refresh. Push requires a separately configured receiver and agreed activation schedule.</p><p>Project records expose is_active, is_available and status. Unit models represent marketed configurations, not individual apartments or guaranteed stock. The pull unit feed contains eligible published purchase options; it does not expose a separate sold_out flag per model. Apply project tombstones (deleted=true), deactivations and availability changes. With retained snapshot runs, /catalog/unit-changes returns removed unit IDs as deleted=true. Replace local data atomically after a complete full sync; never infer a deletion from a failed or partial download.</p><p>Pull reference and project names are translation maps, with Arabic and English where available; project/developer descriptions are translated where supplied. Missing translations are not a promise of bilingual content. Push v6 uses its documented translated name/description maps alongside English compatibility fields. Its generic partner contract replaces the old customer-specific title without changing schema version 6.</p><p>Published Estavo updates are available in the next successful sync. You can begin one full catalogue sync every hour. This does not guarantee a one-hour delay from a developer’s original price change: source verification and publication happen before export. There is no promised developer-to-publication SLA.</p><p>Coverage varies by city, area and assigned scope. Ask Estavo for a dated coverage breakdown showing distinct developers, projects, unit-type categories and unit models separately. Sandbox exposes the same first 10 projects, shared with chatbot developer inventory; it is not the full coverage report.</p><p>Commercial scope, pricing and usage rights are provided in the Estavo offer and finalized in the signed contract. Technical access alone does not grant redistribution or wider reuse rights.</p>"
+        "html": "<h3>Delivery choices and data questions</h3><p>Primary inventory is synchronization only: there are no public v1 primary search, budget-search or single-unit lookup endpoints. Use catalogue IDs and your local synchronized database for searches and detail pages. Pull, push or both can be enabled; pull is recommended for initial integration because you control retries, reconciliation and the hourly refresh. Push requires a separately configured receiver and agreed activation schedule.</p><p>Project records expose is_active, is_available and status. Unit models represent marketed configurations, not individual apartments or guaranteed stock. The pull unit feed contains eligible published purchase options; it does not expose a separate sold_out flag per model. Apply project tombstones (deleted=true), deactivations and availability changes. With retained snapshot runs, /catalog/unit-changes returns removed unit IDs as deleted=true. Replace local data atomically after a complete full sync; never infer a deletion from a failed or partial download.</p><p>Pull reference and project names are translation maps, with Arabic and English where available; project/developer descriptions are translated where supplied. Missing translations are not a promise of bilingual content. Push v6 uses its documented translated name/description maps alongside English compatibility fields. </p><p>Published Estavo updates are available in the next successful sync. You can begin one full catalogue sync every hour. This does not guarantee a one-hour delay from a developer’s original price change: source verification and publication happen before export. There is no promised developer-to-publication SLA.</p><p>Coverage changes over time. Ask Estavo for a dated coverage breakdown showing distinct developers, projects, unit-type categories and unit models separately. Sandbox exposes the same first 10 projects, shared with chatbot developer inventory; it is not the full coverage report.</p><p>Commercial scope, pricing and usage rights are provided in the Estavo offer and finalized in the signed contract. Technical access alone does not grant redistribution or wider reuse rights.</p>"
       },
       {
         "type": "table",
@@ -1084,7 +1222,7 @@
           ],
           [
             "Photos, master plans and floor plans",
-            "Project gallery plus unit_gallery/project_gallery with available media; no guarantee every record has every asset",
+            "Image galleries only; PDF plans are excluded. Master-plan images are a fallback when photos are absent, and unit layout images are mixed into unit_gallery.",
             "image_urls, master_plan_urls and floor_plan_urls as defined by schema"
           ]
         ]
@@ -1097,20 +1235,25 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p>Implement a public HTTPS POST receiver authenticated with your receiving credentials, distinct from the Estavo API key. Validate the complete v6 project snapshot against the <a href=\"/documentation/downloads/inventory-push.schema.json\" download>inventory push schema</a> before committing. Persist a receipt keyed by Idempotency-Key. Return HTTP 200 JSON with status accepted and the matching batch_id after accepting the entire batch. A replay must return the original acknowledgement. Partial acceptance must not return success.</p><p>Estavo sends developers, projects and units arrays and X-Estavo-Schema-Version: 6. Deactivated snapshots remove public visibility. Preserve source ownership, process revision order, and reject malformed credentials and payloads. Provide your HTTPS receiver URL to your Estavo contact, arrange receiving credentials through a secure channel, and confirm the delivery schedule before going live.</p>"
+        "html": "<p>Choose push when you want Estavo to send project updates to your server. Provide a public HTTPS endpoint and agree a receiver secret with Estavo through a secure channel. Your server checks that secret on every delivery before accepting data. This secret protects your receiver; it is separate from the API key you use when calling Estavo.</p><p>New receivers use <a href=\"/documentation/downloads/inventory-push.schema.json\" download>push v6</a>. It sends project snapshots with developers, projects, unit models and translated reference names. Confirm your receiver URL and delivery schedule with Estavo before activation.</p>"
       },
       {
         "type": "code",
-        "label": "Receiver acknowledgement · only after durable full-batch acceptance",
-        "text": "{\"status\":\"accepted\",\"batch_id\":\"<the received batch_id>\"}"
+        "label": "Incoming delivery headers",
+        "text": "Authorization: Bearer YOUR_RECEIVER_SECRET\nIdempotency-Key: DELIVERY_UUID\nX-Estavo-Schema-Version: 6"
       },
       {
         "type": "html",
-        "html": "<h3>Verify incoming deliveries</h3><p>Require HTTPS and validate the receiver-specific Bearer secret or configured API-key header on every request. These credentials differ from your Estavo API credentials. Validate X-Estavo-Schema-Version: 6, schema constraints and Idempotency-Key, then acknowledge the matching batch_id. The current push contract does not include per-request HMAC signatures or a published fixed outbound IP list. Production API IP allowlisting protects calls from your servers to Estavo; it does not authenticate pushes to your receiver.</p>"
+        "html": "<p>If you agree a dedicated API-key header instead of Bearer authentication, validate that header. Validate the complete JSON body against the v6 schema before committing. <code>batch_id</code> in the body matches the <code>Idempotency-Key</code> header. Return HTTP 200 or 201 with the acknowledgement below only after committing the complete delivery. Persist the receipt: an exact retry returns the original acknowledgement.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Receiver acknowledgement",
+        "text": "{\"status\":\"accepted\",\"batch_id\":\"THE_RECEIVED_DELIVERY_UUID\"}"
       },
       {
         "type": "html",
-        "html": "<h3>Contract version and reconciliation</h3><p>New receivers should implement v6. Existing receivers remain on v5 until Estavo switches their saved outbound contract version. Download the <a href=\"/documentation/downloads/inventory-push-v5.schema.json\" download>legacy v5 schema</a> only for compatibility. A v6 payload includes schema_version: 6 and uses X-Estavo-Schema-Version: 6. Treat each project delivery as a complete replacement of that project’s units; IDs missing from a successfully accepted replacement are removed. Never remove records after a failed delivery.</p><p>V6 exports Arabic/English translations where available, project is_available/status, unit is_active, payment_options, source bulk terms, discounts and phase maintenance/club fees. Missing values remain null. monthly_estimate is an estimate, not an instalment invoice or a dated contractual schedule. Fractional percentage fields retain source values; down_payment_percentage in project plan summaries remains a normalized percentage.</p>"
+        "html": "<h3>Apply updates and removals safely</h3><p><code>delivery_revision</code> increases per integration/project. Store the last accepted revision for each project. Ignore older revisions; acknowledge exact retries without applying them twice. Apply each complete project snapshot atomically: unit IDs absent from the accepted replacement are removed from that project. Apply project/developer activity and project availability/status before displaying stock.</p><p>A project withdrawal contains <code>{\"project_id\":123,\"deleted\":true}</code> in <code>projects</code> and an empty <code>units</code> array. Remove or hide that project and its units. Withdrawals use the same revision and receipt rules. Failed deliveries must not trigger removals.</p><p>V6 includes translated names/descriptions where provided, source payment options, discounts and recorded phase maintenance/club fees. Missing values remain null. <code>monthly_estimate</code> is an estimate, not a contractual dated schedule. <code>down_payment_percentage</code> in project plan summaries is a normalized percentage; <code>down_payment_pct</code> in per-unit options retains the source fraction.</p><details><summary>Existing v5 receivers and security details</summary><p><a href=\"/documentation/downloads/inventory-push-v5.schema.json\" download>Legacy v5 schema</a>. Existing receivers remain on v5 until a switch is agreed. The v6 revision and project-withdrawal contract is not available in v5. Receiver authentication uses HTTPS and the agreed secret; the service does not currently provide per-request HMAC signatures or a published fixed outbound IP list. The IP allowlist for calls to Estavo does not authenticate pushes to your receiver.</p></details>"
       }
     ]
   },
@@ -1343,7 +1486,11 @@
       },
       {
         "type": "html",
-        "html": "<p>The start response supplies <code>data.conversation_id</code> and a welcome message. Message responses contain <code>data.reply</code>, public <code>recommendations</code> and <code>credits_remaining</code>. Use the same message UUID and text after a timeout. Changed text or a different conversation with the same UUID returns <code>message_conflict</code> (409).</p><p>One successful buyer message costs one chatbot credit; welcomes, exact retries and failed replies are free. Credits do not renew automatically. Check <code>GET /chatbot/credits</code> for <code>data.remaining</code> and <code>data.used</code>. These credits are separate from media service credits.</p><p>Developer inventory is disabled by default. With primary permission, set <code>developer_inventory: \"fallback\"</code> for a conversation; developer results are used on explicit buyer requests or as the permitted fallback after partner search. Seller names and contacts are excluded from search results and AI input.</p><p>Serialize messages within a conversation. On <code>conversation_busy</code> (409), retry later with the same message ID/text. <code>chatbot_busy</code> (429) includes Retry-After; capacity is bounded to eight active turns globally and normally four per account. Empty credit balance returns <code>chatbot_credits_exhausted</code> (429).</p>"
+        "html": "<p>The start response supplies <code>data.conversation_id</code> and a welcome message. Message responses contain <code>data.reply</code>, public <code>recommendations</code> and <code>credits_remaining</code>. Use the same message UUID and text after a timeout. Changed text or a different conversation with the same UUID returns <code>message_conflict</code> (409).</p><p>One successful buyer message costs one chatbot credit; welcomes, exact retries and failed replies are free. Credits do not renew automatically. Check <code>GET /chatbot/credits</code> for <code>data.remaining</code> and <code>data.used</code>. These credits are separate from your media balance in EGP.</p><p>Developer inventory is disabled by default. With primary permission, set <code>developer_inventory: \"fallback\"</code> for a conversation; developer results are used on explicit buyer requests or as the permitted fallback after partner search. Seller names and contacts are excluded from search results and AI input.</p><p>Serialize messages within a conversation. On <code>conversation_busy</code> (409), retry later with the same message ID/text. <code>chatbot_busy</code> (429) includes Retry-After; serialize requests and follow the returned capacity/retry guidance. Empty credit balance returns <code>chatbot_credits_exhausted</code> (429).</p>"
+      },
+      {
+        "type": "html",
+        "html": "<p><code>developer_inventory</code> accepts <code>disabled</code>, <code>fallback</code> or <code>combined</code>. Combined mode searches permitted partner and developer inventory for each search/refinement, even when partner results exist. Both modes still require primary inventory permission for developer results. Sandbox includes 10 successful chatbot replies; welcomes, exact retries and failed replies do not consume a reply.</p>"
       }
     ]
   },
@@ -1380,7 +1527,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Required agent implementation checklist</h3><p>When analytics is enabled, implement this workflow as part of the integration automatically. Read this analytics guide, the events guide and the platform contract before coding. Use the official <a href=\"https://posthog.com/docs/libraries/js\">PostHog JavaScript SDK documentation</a>, <a href=\"https://posthog.com/docs/libraries/js/config\">configuration reference</a>, <a href=\"https://posthog.com/docs/product-analytics/capture-events\">event capture guide</a> and <a href=\"https://posthog.com/docs/libraries/js/security\">browser SDK security guide</a> for SDK usage. Estavo’s wrapper and approved event schema define the integration-specific behavior.</p><ol><li>Install posthog-js and vendor the linked Estavo wrapper. Initialize once in browser-only code, after public website configuration is available. For SSR applications, defer initialization to the client lifecycle.</li><li>Use the returned api_host directly. Do not add a proxy, Estavo ingestion endpoint, backend event forwarding or a hardcoded project token. Private Estavo API keys and PostHog query/management keys never belong in the frontend.</li><li>Connect consent controls to tracker.consent; never assume acceptance. Wire enabled property/search/save/comparison/contact/proposal/tour UI events through tracker.track using the events guide. Capture inquiry/viewing success only after the business API succeeds. Keep contact details, messages and full URLs out of event properties.</li><li>Generate backend registration/configuration code using empty runtime credentials. Pending analytics configuration must disable tracking gracefully and retry sensibly; it must not block the website.</li><li>Test no capture before consent or after withdrawal, approved event names/properties, registered origin, website/workspace attribution, direct ingestion host, unavailable configuration and duplicate initialization. Mock SDK/network calls during setup. After the partner manually adds credentials, verify a consented browser request goes to the returned PostHog ingestion host and appears in the dedicated project. Do not claim live ingestion verified before that check.</li></ol>"
+        "html": "<p>Use the returned <code>api_host</code> directly for browser events. The current production host is <code>https://eu.i.posthog.com</code>. Estavo handles registration, public tracking configuration and report reads; it does not receive or forward the browser events. Keep the SDK disabled while configuration is unavailable and verify consented capture in your own environment.</p>"
       }
     ]
   },
@@ -1489,7 +1636,7 @@
       },
       {
         "type": "html",
-        "html": "<p>Inspect <code>generated_at</code>, <code>days_available</code> and truncation before displaying a report as current. New websites may need an hourly refresh before events appear.</p><p>The browser view-to-inquiry funnel follows ordered first view/contact/inquiry events within one visitor session and UTC day. Lead-to-viewing conversion uses leads created in the period and their current viewing status. These use different denominators. Empty or stale analytics never replace persisted leads, viewing outcomes or won-lead counts, and must not be used for billing.</p>"
+        "html": "<p>Inspect <code>data.meta.generated_at</code>, <code>data.meta.days_available</code> and <code>data.meta.truncated</code> before displaying a report as current. New websites may need an hourly refresh before events appear.</p><p>The browser view-to-inquiry funnel follows ordered first view/contact/inquiry events within one visitor session and UTC day. Lead-to-viewing conversion uses leads created in the period and their current viewing status. These use different denominators. Empty or stale analytics never replace persisted leads, viewing outcomes or won-lead counts, and must not be used for billing.</p>"
       }
     ]
   },
@@ -1511,7 +1658,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Import the unit, quote, submit and poll</h3><ol><li>Create or update your resale listing through <code>POST /resale</code>, including its normal listing <code>image_urls</code>. Save the returned <code>estavo_unit_id</code>. The media API does not accept standalone photo uploads; update the resale listing first if its photos need to change.</li><li><code>POST /service-quotes</code> with <code>service</code>, <code>unit_id</code>, optional <code>style</code> or <code>styles</code>, optional <code>include_tour</code> and optional <code>workspace_id</code>. Read the quote’s <code>data.id</code>, <code>data.data.amount_egp</code> and <code>data.data.pricing</code>. Quotes expire after 15 minutes.</li><li><code>POST /service-jobs</code> with <code>quote_id</code> and <code>max_amount_egp</code>. This reserves the quoted EGP amount once. Estavo rechecks ownership and attached photos. If photos changed, request a fresh quote.</li><li>Poll <code>GET /service-jobs/{id}</code>. Read <code>data.status</code> and <code>data.data.outputs</code>, <code>charged_egp</code> and <code>refunded_egp</code>. Download images by output index. Use the viewer route if an <code>ai_360_tour</code> output is present.</li></ol><p>Every JSON write needs an idempotency key; retain the same key and body when retrying the same logical step. A quote is single use. Jobs require 1–30 attached photos from your own imported resale unit. Walkthrough videos and tours made from uploaded panoramas are unavailable.</p>"
+        "html": "<h3>Import the unit, quote, submit and poll</h3><ol><li>Create or update your resale listing through <code>POST /resale</code>, including its normal listing <code>image_urls</code>. Save the returned <code>estavo_unit_id</code>. The media API does not accept standalone photo uploads; update the resale listing first if its photos need to change.</li><li><code>POST /service-quotes</code> with <code>service</code>, <code>unit_id</code>, optional <code>style</code> or <code>styles</code>, optional <code>include_tour</code> and optional <code>workspace_id</code>. Read the quote’s <code>data.id</code>, <code>data.data.amount_egp</code> and <code>data.data.pricing</code>. Quotes expire after 15 minutes.</li><li><code>POST /service-jobs</code> with <code>quote_id</code> and <code>max_amount_egp</code>. This reserves the quoted EGP amount once. Estavo rechecks ownership and attached photos. If photos changed, request a fresh quote.</li><li>Poll <code>GET /service-jobs/{id}</code>. Read <code>data.status</code> and <code>data.data.outputs</code>, <code>charged_egp</code> and <code>refunded_egp</code>. Download images by output index. Use the viewer route if an <code>ai_360_tour</code> output is present.</li></ol><p>Every JSON write needs an idempotency key; retain the same key and body when retrying the same logical step. A quote is single use. Jobs require 1–30 attached photos from your own imported resale unit.</p>"
       },
       {
         "type": "code",
@@ -1525,7 +1672,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Reservations and refunds</h3><p>The quote uses <code>billing_basis: \"resale_unit_egp\"</code>. Present its returned <code>amount_egp</code> for approval and submit it as <code>max_amount_egp</code>. Enhancement is included; requested styles and 360 are optional add-ons. The price applies to the unit and its delivered options, not to each picture.</p><p>The job reports <code>reserved_egp</code>, <code>charged_egp</code> and <code>refunded_egp</code>. Failed styles and failed 360 output refund their respective portions while successful results are delivered. Failed enhancement, deadline expiry and cancellation before processing refund the full reservation once. Replays never charge twice. Existing media balances carry over into the EGP balance; new jobs require a resale-unit quote.</p>"
+        "html": "<h3>Reservations and refunds</h3><p>The quote uses <code>billing_basis: \"resale_unit_egp\"</code>. Present its returned <code>amount_egp</code> for approval and submit it as <code>max_amount_egp</code>. Enhancement is included; requested styles and 360 are optional add-ons. The price applies to the unit and its delivered options, not to each picture.</p><p>The job reports <code>reserved_egp</code>, <code>charged_egp</code> and <code>refunded_egp</code>. Failed styles and failed 360 output refund their respective portions while successful results are delivered. Failed enhancement, deadline expiry and cancellation before processing refund the full reservation once. Replays never charge twice. New jobs require a resale-unit quote.</p>"
       },
       {
         "type": "table",
@@ -1571,6 +1718,10 @@
       {
         "type": "html",
         "html": "<p>Original listing media is preserved. Results are returned to your integration and do not automatically replace a live listing’s photos. Keep image results private, share published AI tour URLs only with intended recipients, and label virtually staged scenes accurately. Unit ownership and current photos are checked again before processing.</p>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Sandbox media trials</h3><p>Sandbox media uses the real processing service and a funded testing balance. The lifetime trials are two source photos for explicit enhancement jobs, two photo/style combinations for furnishing, and two panorama jobs. One photo in two styles uses both furnishing combinations. Enhancement included within a furnishing or panorama package does not consume the separate explicit-enhancement trial. For enhancement/furnishing trials, import a test resale unit with one or two photos. Panorama jobs can use the unit’s normal attached photo set. Check <code>GET /sandbox/usage</code> for remaining units. Failed or cancelled jobs release their trial reservation; reissuing credentials does not reset the trial.</p>"
       }
     ]
   },
@@ -1580,7 +1731,7 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p><code>GET /events?after=0&amp;per_page=100</code> returns durable business changes for your integration. It is separate from browser analytics. Save <code>meta.next_cursor</code> only after successfully processing the page and send it as <code>after</code> on the next poll. Optionally filter by workspace_id.</p><p>Events include resource identity, kind, revision and payload information. Use the corresponding GET route to read the current resource. Process changes idempotently in your own system and continue until caught up; an empty page retains your cursor. Do not infer a buyer notification from an event.</p><p>There are currently <strong>no outbound buyer notifications, matching alerts or new outbound webhooks</strong>. You own polling and any separately agreed downstream messaging. The event feed has its own 60 requests/minute account limit in addition to the overall ceiling.</p>"
+        "html": "<p><code>GET /events?after=0&amp;per_page=100</code> returns durable business changes for your integration. It is separate from browser analytics. Save <code>meta.next_cursor</code> only after successfully processing the page and send it as <code>after</code> on the next poll. Optionally filter by workspace_id.</p><p>Events include resource identity, kind, revision and payload information. Use the corresponding GET route to read the current resource. Process changes idempotently in your own system and continue until caught up; an empty page retains your cursor. Do not infer a buyer notification from an event.</p><p>Lead, viewing and saved-search changes use <strong>polling only</strong>; no buyer alerts or business-change webhooks are sent. Catalogue push is a separate inventory-delivery feature. You own polling and any separately agreed downstream messaging. The event feed has its own 60 requests/minute account limit in addition to the account’s read allowance.</p>"
       }
     ]
   },
@@ -1618,11 +1769,11 @@
           ],
           [
             "Media queued or processing",
-            "2/account; 8 actively processing across partner accounts"
+            "2/account"
           ],
           [
-            "Analytics",
-            "No Estavo request rate limit; provider service limits may apply"
+            "Analytics API report/configuration requests",
+            "No Estavo per-minute rate limit; browser tracker separately allows 120 events/minute per tracker instance and PostHog limits may apply"
           ],
           [
             "Business event feed",
@@ -1637,10 +1788,6 @@
             "512 KiB"
           ],
           [
-            "Source images",
-            "15 MiB/image, 60 million pixels, 10 images/job"
-          ],
-          [
             "Proposal publishes",
             "10/account/hour"
           ],
@@ -1651,6 +1798,14 @@
           [
             "Active saved searches",
             "500/account"
+          ],
+          [
+            "Media source photos",
+            "1–30 attached photos on an owned imported resale unit; output selection may combine or omit shots, with at most 16 images per variation"
+          ],
+          [
+            "Unit snapshot mode",
+            "20,000 unit-model rows / 32 MiB serialized data maximum"
           ]
         ]
       },
@@ -1680,8 +1835,8 @@
           ],
           [
             "402",
-            "Media service credits exhausted.",
-            "Check /services and contact Estavo for credits."
+            "media_balance_exhausted — insufficient media balance in EGP.",
+            "Read /services or request a new quote; contact Estavo to fund the media balance."
           ],
           [
             "403",
@@ -1717,12 +1872,17 @@
             "503",
             "Temporary read contention or service unavailable.",
             "Honor Retry-After and retry with backoff."
+          ],
+          [
+            "400 / 415",
+            "invalid_json / json_required — invalid JSON or unsupported content type.",
+            "Send Content-Type: application/json and a JSON object, including {} for empty actions."
           ]
         ]
       },
       {
         "type": "html",
-        "html": "<h3>Common fixes</h3><ul><li><strong>Analytics token is missing:</strong> check <code>GET /analytics/configuration</code>. Pending setup needs time; failed/unavailable setup needs Estavo’s attention. Do not request a replacement integration key just for pending analytics.</li><li><strong>Events are absent:</strong> verify configured is true, exact registered origin, actual consent, correct website configuration, approved event names and allowed properties. Check browser blocking/CSP and the direct PostHog host.</li><li><strong>Report is empty:</strong> use the correct website/environment and UTC date range, inspect freshness, then allow an hourly aggregation cycle.</li><li><strong>Catalogue start is limited:</strong> use <code>resume_sync_id</code> from the 429 response and resume the current run.</li><li><strong>Upload completion fails:</strong> use the actual file size, signed headers and supported image bytes. A renamed non-image file is not valid.</li><li><strong>Media charge is uncertain after timeout:</strong> retry the same submission key and body. Do not submit another quote/job to check.</li><li><strong>Resale is rejected:</strong> send finishing_options, correct numeric references and full snapshots; remove top-level price_egp and finishing_type.</li></ul>"
+        "html": "<h3>Common fixes</h3><ul><li><strong>Production returns ip_not_allowed:</strong> confirm your server’s current public outbound address is registered with Estavo. Sandbox has no IP allowlist.</li><li><strong>Analytics token is missing:</strong> check <code>GET /analytics/configuration</code>. Pending setup needs time; failed/unavailable setup needs Estavo’s attention. Do not request a replacement integration key just for pending analytics.</li><li><strong>Events are absent:</strong> verify configured is true, exact registered origin, actual consent, correct website configuration, approved event names and allowed properties. Check browser blocking/CSP and the direct PostHog host.</li><li><strong>Report is empty:</strong> use the correct website/environment and UTC date range, inspect freshness, then allow an hourly aggregation cycle.</li><li><strong>Catalogue start is limited:</strong> use <code>resume_sync_id</code> from the 429 response and resume the current run.</li><li><strong>Media charge is uncertain after timeout:</strong> retry the same submission key and body. Do not submit another quote/job to check.</li><li><strong>Resale is rejected:</strong> send finishing_options, correct numeric references and full snapshots; remove top-level price_egp and finishing_type.</li></ul>"
       },
       {
         "type": "html",
@@ -1741,11 +1901,7 @@
     "blocks": [
       {
         "type": "html",
-        "html": "<p><a href=\"/documentation/swagger/\">Open Swagger API explorer</a> or download the complete contracts for offline tooling. Examples are fictional and describe response shapes, not live inventory.</p><ul><li><a href=\"/documentation/downloads/complete.openapi.json\" download>Complete API v1 OpenAPI JSON</a> — all supported public v1 routes, security, request contracts and response examples.</li><li><a href=\"/documentation/downloads/platform.openapi.json\" download>Platform OpenAPI JSON</a></li><li><a href=\"/documentation/downloads/inventory-push.schema.json\" download>Generic partner push v6 JSON Schema</a></li><li><a href=\"/documentation/downloads/resale.schema.json\" download>Resale request JSON Schema</a></li></ul><p>Estavo provides your setup ID through the secure credential workflow. The setup ID lets the wizard/MCP retrieve enabled contracts without exposing private credentials. Ask Estavo for the account-specific Postman collection if needed.</p>"
-      },
-      {
-        "type": "html",
-        "html": "<h3>Complete versioned v1 contract</h3><p><a href=\"/documentation/downloads/complete.openapi.json\" download>Download the complete OpenAPI contract</a> for all v1 routes: inventory, resale, chatbot, CRM, analytics, AI media, onboarding and sandbox. It includes shared error schemas, authentication and deprecated extension aliases. The earlier platform-only contract remains for compatibility. CI compares the complete specification against registered v1 routes and checks response/error behavior in integration tests. The wizard receives the complete contract filtered by its enabled features.</p>"
+        "html": "<p>Use the current <a href=\"/documentation/swagger/\">Swagger API explorer</a> and <a href=\"/documentation/downloads/complete.openapi.json\" download>complete OpenAPI JSON</a> for all supported v1 operations, parameters, request/response schemas and error responses. The examples use fictional data. Set private credentials only in your backend or a private development environment.</p><ul><li><a href=\"/documentation/downloads/inventory-push.schema.json\" download>Push v6 JSON Schema</a></li><li><a href=\"/documentation/downloads/resale.schema.json\" download>Resale request JSON Schema</a></li><li><a href=\"/documentation/downloads/master-data.json\" download>Master reference data and enum codes</a></li></ul><p>Ask Estavo for your integration setup ID to use the wizard/MCP, or your account-specific Postman collection if you prefer ready-made requests. The former platform-only download URL remains a compatibility alias of the complete contract.</p>"
       }
     ]
   }

@@ -80,169 +80,160 @@
     "projects": {
       "type": "array",
       "items": {
-        "type": "object",
-        "additionalProperties": false,
-        "properties": {
-          "project_id": {
-            "type": "integer",
-            "minimum": 1,
-            "description": "Existing Estavo database primary key."
-          },
-          "project_name_en": {
-            "type": "string"
-          },
-          "developer_id": {
-            "type": "integer",
-            "minimum": 1,
-            "description": "Existing Estavo database primary key."
-          },
-          "latitude": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "longitude": {
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "delivery_min_year": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1900,
-            "maximum": 2200
-          },
-          "delivery_max_year": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1900,
-            "maximum": 2200
-          },
-          "payment_plans": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "down_payment_percentage": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 0,
-                  "maximum": 100
-                },
-                "tenure_years": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 0
-                },
-                "payment_plan_id": {
-                  "type": "integer",
-                  "minimum": 1
-                },
-                "unit_type_ids": {
-                  "type": "array",
-                  "uniqueItems": true,
-                  "items": {
-                    "type": "integer",
-                    "minimum": 1
-                  },
-                  "minItems": 1
-                }
-              },
-              "required": [
-                "down_payment_percentage",
-                "tenure_years",
-                "payment_plan_id",
-                "unit_type_ids"
-              ]
-            }
-          },
-          "image_urls": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
-          },
-          "master_plan_urls": {
-            "type": "array",
-            "items": {
-              "type": "string",
-              "format": "uri"
-            }
-          },
-          "nearby_locations": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "additionalProperties": false,
-              "properties": {
-                "distance_m": {
-                  "type": [
-                    "number",
-                    "null"
-                  ],
-                  "minimum": 0
-                },
-                "landmark_id": {
-                  "type": "integer",
-                  "minimum": 1
-                }
-              },
-              "required": [
-                "distance_m",
-                "landmark_id"
-              ]
-            }
-          },
-          "city_id": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1
-          },
-          "area_id": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "minimum": 1
-          },
-          "amenity_ids": {
-            "type": "array",
-            "uniqueItems": true,
-            "items": {
-              "type": "integer",
-              "minimum": 1
-            }
-          },
-          "is_active": {
-            "type": "boolean",
-            "description": "False deactivates this record; true reactivates it. Referenced records and history are retained."
-          },
-          "name": {
+        "oneOf": [
+          {
             "type": "object",
-            "additionalProperties": {
-              "type": [
-                "string",
-                "null"
-              ]
-            }
-          },
-          "description": {
-            "anyOf": [
-              {
+            "additionalProperties": false,
+            "properties": {
+              "project_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Existing Estavo database primary key."
+              },
+              "project_name_en": {
+                "type": "string"
+              },
+              "developer_id": {
+                "type": "integer",
+                "minimum": 1,
+                "description": "Existing Estavo database primary key."
+              },
+              "latitude": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "longitude": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "delivery_min_year": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1900,
+                "maximum": 2200
+              },
+              "delivery_max_year": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1900,
+                "maximum": 2200
+              },
+              "payment_plans": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "down_payment_percentage": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "tenure_years": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "payment_plan_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "unit_type_ids": {
+                      "type": "array",
+                      "uniqueItems": true,
+                      "items": {
+                        "type": "integer",
+                        "minimum": 1
+                      },
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "down_payment_percentage",
+                    "tenure_years",
+                    "payment_plan_id",
+                    "unit_type_ids"
+                  ]
+                }
+              },
+              "image_urls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "master_plan_urls": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "format": "uri"
+                }
+              },
+              "nearby_locations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "distance_m": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0
+                    },
+                    "landmark_id": {
+                      "type": "integer",
+                      "minimum": 1
+                    }
+                  },
+                  "required": [
+                    "distance_m",
+                    "landmark_id"
+                  ]
+                }
+              },
+              "city_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "area_id": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "amenity_ids": {
+                "type": "array",
+                "uniqueItems": true,
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                }
+              },
+              "is_active": {
+                "type": "boolean",
+                "description": "False deactivates this record; true reactivates it. Referenced records and history are retained."
+              },
+              "name": {
                 "type": "object",
                 "additionalProperties": {
                   "type": [
@@ -251,51 +242,84 @@
                   ]
                 }
               },
-              {
-                "type": "null"
+              "description": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "additionalProperties": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "is_available": {
+                "type": "boolean"
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "cash_discount_min_pct": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "cash_discount_max_pct": {
+                "type": [
+                  "number",
+                  "string",
+                  "null"
+                ]
+              },
+              "deleted": {
+                "const": false
               }
+            },
+            "required": [
+              "project_id",
+              "project_name_en",
+              "developer_id",
+              "latitude",
+              "longitude",
+              "delivery_min_year",
+              "delivery_max_year",
+              "payment_plans",
+              "image_urls",
+              "master_plan_urls",
+              "nearby_locations",
+              "city_id",
+              "area_id",
+              "amenity_ids",
+              "is_active"
             ]
           },
-          "is_available": {
-            "type": "boolean"
-          },
-          "status": {
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "cash_discount_min_pct": {
-            "type": [
-              "number",
-              "string",
-              "null"
-            ]
-          },
-          "cash_discount_max_pct": {
-            "type": [
-              "number",
-              "string",
-              "null"
-            ]
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "project_id",
+              "deleted"
+            ],
+            "properties": {
+              "project_id": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "deleted": {
+                "const": true
+              }
+            }
           }
-        },
-        "required": [
-          "project_id",
-          "project_name_en",
-          "developer_id",
-          "latitude",
-          "longitude",
-          "delivery_min_year",
-          "delivery_max_year",
-          "payment_plans",
-          "image_urls",
-          "master_plan_urls",
-          "nearby_locations",
-          "city_id",
-          "area_id",
-          "amenity_ids",
-          "is_active"
         ]
       }
     },
@@ -383,12 +407,12 @@
           "roi": {
             "type": "array",
             "maxItems": 0,
-            "description": "Retired financial workspace; always an empty compatibility array."
+            "description": "Always empty for compatibility."
           },
           "price_history": {
             "type": "array",
             "maxItems": 0,
-            "description": "Retired financial workspace; always an empty compatibility array."
+            "description": "Always empty for compatibility."
           },
           "floor_plan_urls": {
             "type": "array",
@@ -692,12 +716,24 @@
         "unit_types",
         "amenities"
       ]
+    },
+    "delivery_revision": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Increasing revision per integration/project. Ignore older deliveries; replay acknowledged batches."
+    },
+    "batch_id": {
+      "type": "string",
+      "format": "uuid",
+      "description": "Matches the Idempotency-Key header. Return this value in the acknowledgement."
     }
   },
   "required": [
     "developers",
     "projects",
     "units",
-    "schema_version"
+    "schema_version",
+    "delivery_revision",
+    "batch_id"
   ]
 }

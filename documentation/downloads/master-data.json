@@ -7419,11 +7419,6 @@
     "commercial",
     "mixed"
   ],
-  "payment_plan_types": [
-    "equal",
-    "front_loaded",
-    "back_loaded"
-  ],
   "resale_listing_statuses": [
     "available",
     "reserved",
@@ -10432,5 +10427,42 @@
       },
       "category": "park"
     }
+  ],
+  "lead_statuses": [
+    "new",
+    "assigned",
+    "contacted",
+    "qualified",
+    "won",
+    "lost"
+  ],
+  "viewing_statuses": [
+    "requested",
+    "confirmed",
+    "completed",
+    "cancelled"
+  ],
+  "proposal_statuses": [
+    "draft",
+    "rendering",
+    "published",
+    "render_failed",
+    "revoked"
+  ],
+  "media_job_statuses": [
+    "queued",
+    "processing",
+    "completed",
+    "failed",
+    "cancelled"
+  ],
+  "offering_asset_types": [
+    "contract_transfer",
+    "fraction"
+  ],
+  "chatbot_inventory_modes": [
+    "disabled",
+    "fallback",
+    "combined"
   ]
 }

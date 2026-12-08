@@ -310,12 +310,12 @@
           "roi": {
             "type": "array",
             "maxItems": 0,
-            "description": "Retired financial workspace; always an empty compatibility array."
+            "description": "Always empty for compatibility."
           },
           "price_history": {
             "type": "array",
             "maxItems": 0,
-            "description": "Retired financial workspace; always an empty compatibility array."
+            "description": "Always empty for compatibility."
           },
           "floor_plan_urls": {
             "type": "array",

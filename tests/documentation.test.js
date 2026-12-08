@@ -9,7 +9,7 @@ test('partner documentation never instructs readers to use Estavo staff tools',(
  const dom=page();const d=dom.window.document;
  assert.match(d.querySelector('#authentication').textContent,/Coordinate key rotation with your Estavo contact/);
  assert.match(d.querySelector('#authentication').textContent,/GET \/account/);
- assert.match(d.querySelector('#inventory-push').textContent,/confirm the delivery schedule/);
+ assert.match(d.querySelector('#inventory-push').textContent,/[Cc]onfirm .*delivery schedule/);
  assert.match(d.querySelector('#errors').textContent,/request_id/);
  dom.window.close();
 });
@@ -51,4 +51,24 @@ test('master data provides reference IDs and enum codes without sandbox city rul
  assert.match(doc.querySelector('#quick-start').textContent,/first 10 projects/);
  assert.doesNotMatch(doc.body.textContent,/assigned cities|within these cities|city boundary|Primary inventory city scope|existing production accounts migrate/i);
  dom.window.close();
+});
+
+test('current contracts define responses, writes, binary downloads and required report parameters',()=>{
+ const spec=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads/complete.openapi.json'),'utf8'));
+ for(const [path,verbs] of Object.entries(spec.paths))for(const [verb,operation] of Object.entries(verbs)){
+  if(['post','patch','put'].includes(verb))assert.ok(operation.requestBody,path);
+  const response=operation.responses['201']||operation.responses['200'];assert.ok(response,path);
+  assert.notDeepEqual(response.content?.['application/json']?.schema,{type:'object'},path);
+ }
+ for(const name of ['website_id','from','to'])assert.ok(spec.paths['/analytics/{report}'].get.parameters.find(p=>p.name===name&&p.required));
+ assert.ok(spec.paths['/chatbot/conversations'].post.responses['201']);
+ assert.equal(spec.paths['/proposals/{id}/pdf'].get.responses['200'].content['application/pdf'].schema.format,'binary');
+ assert.ok(spec.paths['/offerings'].post.requestBody);assert.equal(spec.paths['/analytics/overview'],undefined);
+ assert.deepEqual(spec,JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads/platform.openapi.json'),'utf8')));
+ const source=JSON.stringify(require('../tools/documentation/content.json'));
+ assert.doesNotMatch(source,/ESTAVO_API_URL|Upload completion fails|10 images\/job|eight active turns globally|Required agent implementation checklist|deprecated extension aliases|repeatable-read/);
+ assert.match(source,/two panorama jobs/);assert.match(source,/delivery_revision/);
+ const push=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads/inventory-push.schema.json'),'utf8'));
+ assert.ok(push.required.includes('delivery_revision'));assert.ok(push.required.includes('batch_id'));
+ assert.ok(push.properties.projects.items.oneOf.some(s=>s.properties?.deleted?.const===true));
 });
