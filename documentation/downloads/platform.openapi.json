@@ -3459,155 +3459,6 @@
         "x-estavo-capability": "any media service"
       }
     },
-    "/uploads": {
-      "post": {
-        "summary": "Sign direct storage upload",
-        "operationId": "post__uploads",
-        "responses": {
-          "200": {
-            "description": "Successful response; business resources are wrapped in data.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid or revoked credentials"
-          },
-          "403": {
-            "description": "Capability or inventory permission denied"
-          },
-          "404": {
-            "description": "Resource unavailable in this account/workspace"
-          },
-          "409": {
-            "description": "Revision/idempotency/state conflict"
-          },
-          "422": {
-            "description": "Invalid request"
-          },
-          "429": {
-            "description": "Account or workload limit reached",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until retry"
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; retry with backoff"
-          }
-        },
-        "parameters": [
-          {
-            "name": "Idempotency-Key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "description": "Reuse the same UUID and body for retries. Conflicting reuse returns 409."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Upload"
-              }
-            }
-          }
-        },
-        "x-estavo-capability": "any media service"
-      }
-    },
-    "/uploads/{id}/complete": {
-      "post": {
-        "summary": "Verify and freeze uploaded source",
-        "operationId": "post__uploads_id_complete",
-        "responses": {
-          "200": {
-            "description": "Successful response; business resources are wrapped in data.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Invalid or revoked credentials"
-          },
-          "403": {
-            "description": "Capability or inventory permission denied"
-          },
-          "404": {
-            "description": "Resource unavailable in this account/workspace"
-          },
-          "409": {
-            "description": "Revision/idempotency/state conflict"
-          },
-          "422": {
-            "description": "Invalid request"
-          },
-          "429": {
-            "description": "Account or workload limit reached",
-            "headers": {
-              "Retry-After": {
-                "schema": {
-                  "type": "integer",
-                  "minimum": 0
-                },
-                "description": "Seconds until retry"
-              }
-            }
-          },
-          "503": {
-            "description": "Dependency unavailable; retry with backoff"
-          }
-        },
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          },
-          {
-            "name": "Idempotency-Key",
-            "in": "header",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            },
-            "description": "Reuse the same UUID and body for retries. Conflicting reuse returns 409."
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {}
-            }
-          }
-        },
-        "x-estavo-capability": "any media service"
-      }
-    },
     "/service-quotes": {
       "post": {
         "summary": "Quote a media service",
@@ -4568,80 +4419,66 @@
         ],
         "additionalProperties": false
       },
-      "Upload": {
-        "type": "object",
-        "properties": {
-          "workspace_id": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "mime": {
-            "type": "string",
-            "enum": [
-              "image/jpeg",
-              "image/png",
-              "image/webp"
-            ]
-          },
-          "size": {
-            "type": "integer",
-            "minimum": 1,
-            "maximum": 15728640
-          }
-        },
-        "required": [
-          "mime",
-          "size"
-        ],
-        "additionalProperties": false
-      },
       "Quote": {
         "type": "object",
         "properties": {
-          "workspace_id": {
-            "type": "string",
-            "format": "uuid"
-          },
           "service": {
             "type": "string",
             "enum": [
               "photo_enhancement",
               "furnishing",
-              "tours",
-              "walkthroughs"
+              "tours"
             ]
           },
-          "asset_ids": {
+          "unit_id": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "estavo_unit_id of a resale listing previously imported by this integration. Only its own attached photos are used."
+          },
+          "workspace_id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "style": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500,
+            "description": "Any furnishing style or blend. Mutually exclusive with styles. Furnishing defaults to egyptian-modern if neither is supplied.",
+            "example": "Coastal mixed with Japandi"
+          },
+          "styles": {
             "type": "array",
             "minItems": 1,
             "maxItems": 10,
             "uniqueItems": true,
             "items": {
               "type": "string",
-              "format": "uuid"
-            }
-          },
-          "style": {
-            "type": "string",
-            "enum": [
-              "egyptian-modern",
-              "egyptian-classic",
-              "city-inspired"
+              "minLength": 1,
+              "maxLength": 500
+            },
+            "description": "Separate style variations for the unit, not per-picture billing. Requires furnishing capability.",
+            "example": [
+              "Industrial",
+              "Art Deco"
             ]
           },
-          "mode": {
-            "type": "string",
-            "enum": [
-              "ai",
-              "panorama"
-            ]
+          "include_tour": {
+            "type": "boolean",
+            "description": "Include AI 360 output. Tours service always includes this. Requires tours capability."
           }
         },
         "required": [
           "service",
-          "asset_ids"
+          "unit_id"
         ],
-        "additionalProperties": false
+        "additionalProperties": false,
+        "description": "Resale units only; no photo upload or source URL fields. The media balance is in EGP. Request a quote for the unit and selected options; submit its returned amount_egp as max_amount_egp. Failed add-ons are refunded. Do not hard-code prices.",
+        "not": {
+          "required": [
+            "style",
+            "styles"
+          ]
+        }
       },
       "ServiceJob": {
         "type": "object",
@@ -4650,14 +4487,15 @@
             "type": "string",
             "format": "uuid"
           },
-          "max_credits": {
+          "max_amount_egp": {
             "type": "integer",
-            "minimum": 1
+            "minimum": 1,
+            "description": "Maximum authorized EGP reservation from the quote."
           }
         },
         "required": [
           "quote_id",
-          "max_credits"
+          "max_amount_egp"
         ],
         "additionalProperties": false
       },

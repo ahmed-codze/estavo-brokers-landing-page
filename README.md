@@ -45,13 +45,14 @@ The page remains readable without JavaScript; JavaScript adds search and copy.
 Run `npm test` before publishing. The existing daily publisher copies this
 standalone directory without adding it to marketing routes or navigation.
 
-API contract copies were reviewed against API commit
-`e4fdc99320d268c6732f35e990174e4026c2339c`. Refresh
-`documentation/downloads/platform.openapi.json` from the API's
-`docs/integrations/partner-platform.openapi.json` and the resale body schema
-from `docs/integrations/inventory-delivery/resale/request.schema.json` when the
-contract changes (use the generic Estavo title for the latter). Keep provider
-management keys, deployment instructions and partner-specific data out of the
+API contract copies are generated from the API’s canonical
+`docs/integrations/partner-platform.openapi.json` and
+`resources/integrations/onboarding/complete.openapi.json`. Rebuild the latter
+with `php scripts/integrations/build-contract.php` in the API repository, then
+refresh the matching files under `documentation/downloads/`. Keep the runtime
+wizard media guide aligned with this guide. Never publish fixed media prices;
+clients must use the amount returned by each quote. Keep provider management
+keys, deployment instructions and partner-specific data out of the
 public guide. Source behavior comes from the v1 routes, platform schemas,
 service configuration and tracking wrapper; downloads state their own scope.
 

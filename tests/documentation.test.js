@@ -18,3 +18,21 @@ test('search finds endpoints, handles no results and renders search as text',()=
 test('copy controls copy exact displayed code and provide failure recovery',async()=>{const dom=page();const d=dom.window.document;let copied;Object.defineProperty(dom.window.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}}});const b=d.querySelector('[data-copy]');b.click();await new Promise(r=>setImmediate(r));assert.equal(copied,d.getElementById(b.dataset.copy).textContent);assert.match(d.querySelector('#copy-status').textContent,/Example copied/);dom.window.navigator.clipboard.writeText=async()=>{throw Error('Denied');};b.click();await new Promise(r=>setImmediate(r));assert.match(d.querySelector('#copy-status').textContent,/copy it manually/);dom.window.close();});
 test('downloaded API additions and resale schema are valid JSON contracts',()=>{for(const name of ['platform.openapi.json','complete.openapi.json','resale.schema.json','inventory-push.schema.json']){const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads',name),'utf8'));assert.ok(data.openapi||data.$schema);}const schema=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads/resale.schema.json'),'utf8'));assert.match(JSON.stringify(schema),/finishing_options/);});
 test('guide stays out of the marketing navigation and sitemap',()=>{for(const file of ['index.html','en.html','sitemap.xml','tools/partials/header.html','tools/partials/footer.html']){const p=path.join(__dirname,'..',file);if(fs.existsSync(p))assert.doesNotMatch(fs.readFileSync(p,'utf8'),/href=["'][^"']*\/documentation(?:\/|["'])|<loc>[^<]*\/documentation/);}});
+
+test('media guidance selects owned resale units, accepts custom styles and quotes EGP packages',()=>{
+ const dom=page();const section=dom.window.document.querySelector('#media');const text=section.textContent;
+ assert.match(text,/previously imported/);assert.doesNotMatch(text,/EGP (80|50|200|380)/);
+ assert.match(text,/Coastal mixed with Japandi/);assert.match(text,/1–10 distinct/);assert.match(text,/500 characters/);
+ assert.match(text,/refunded_egp/);assert.doesNotMatch(text,/one credit per|credits per input|POST \/uploads/i);
+ const quotes=[...section.querySelectorAll('pre code')].map(code=>JSON.parse(code.textContent)).filter(body=>body.service);
+ assert.ok(quotes.some(body=>body.unit_id===123&&body.style==='Coastal mixed with Japandi'));
+ assert.ok(quotes.some(body=>body.unit_id===123&&body.styles?.length===2&&body.include_tour===true));
+ for(const name of ['platform.openapi.json','complete.openapi.json']){
+  const spec=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads',name),'utf8'));
+  const quote=spec.components.schemas.Quote;
+  assert.ok(quote.required.includes('unit_id'));assert.equal(quote.properties.asset_ids,undefined);
+  assert.equal(quote.properties.style.enum,undefined);assert.equal(quote.properties.styles.maxItems,10);
+  assert.equal(spec.paths['/uploads'],undefined);assert.ok(spec.components.schemas.ServiceJob.required.includes('max_amount_egp'));
+ }
+ dom.window.close();
+});

@@ -27,7 +27,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: upload → verified asset → quote → approved credits → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Walkthrough jobs and unrestricted live inventory lookups are not included. Chatbot developer fallback is disabled. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
+        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: imported resale unit → attached photos → EGP quote → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Walkthrough jobs and unrestricted live inventory lookups are not included. Chatbot developer searches use the same first 10 projects in the assigned cities. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
       }
     ]
   },
@@ -98,7 +98,7 @@
           ],
           [
             "Idempotency-Key: <uuid>",
-            "Required on new platform writes: resources, proposal actions, uploads, quotes and service jobs."
+            "Required on new platform writes: resources, proposal actions, quotes and service jobs."
           ],
           [
             "X-Estavo-Sync-ID: <sync_id>",
@@ -108,7 +108,7 @@
       },
       {
         "type": "html",
-        "html": "<p>Estavo can enable primary inventory, resale and chatbot access separately from workspaces, leads, viewings, saved searches, proposals, analytics, enhancement, furnishing, tours and walkthroughs. A disabled capability returns 403. Related resources must belong to your account and, where applicable, the same workspace.</p><p>Estavo supplies replacement credentials through a secure, one-time link. If the one-time link expires or was already consumed, ask Estavo for a replacement. Save credentials before leaving the reveal page; the API key also clears after five minutes.</p>"
+        "html": "<p>Estavo can enable primary inventory, resale and chatbot access separately from workspaces, leads, viewings, saved searches, proposals, analytics, enhancement, furnishing and AI tours. A disabled capability returns 403. Related resources must belong to your account and, where applicable, the same workspace.</p><p>Estavo supplies replacement credentials through a secure, one-time link. If the one-time link expires or was already consumed, ask Estavo for a replacement. Save credentials before leaving the reveal page; the API key also clears after five minutes.</p>"
       },
       {
         "type": "html",
@@ -216,6 +216,10 @@
         "type": "code",
         "label": "Start a stable snapshot · backend only",
         "text": "curl -X POST \"$ESTAVO_API_URL/catalog/syncs\" \\\n  -H \"Authorization: Bearer $ESTAVO_API_KEY\" \\\n  -H \"X-Estavo-Account-Key: $ESTAVO_ACCOUNT_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"snapshot\":true}'\n# Save data.sync_id; page GET /catalog/units using X-Estavo-Sync-ID.\n# Follow meta.next_cursor until meta.has_more is false."
+      },
+      {
+        "type": "html",
+        "html": "<h3>Primary inventory city scope</h3><p>Estavo assigns the cities your integration may access. The same city boundary applies to inventory sync, live primary-unit results and chatbot developer searches. A request filter may narrow that scope but cannot expand it. Read <code>primary_inventory_scope.city_ids</code> in the wizard profile; <code>null</code> means all permitted cities.</p><p>Test mode exposes a fixed set of at most the first 10 projects by ID within the assigned cities. When only one city is selected, all test projects are from that city. The project cap also applies to units and chatbot results; changing filters or pagination cannot reveal more projects. Refresh the profile and perform a new full sync after Estavo changes city access. Reconcile your local inventory against that authorized snapshot.</p>"
       }
     ]
   },
@@ -720,70 +724,37 @@
   },
   {
     "id": "media",
-    "title": "AI media services",
+    "title": "AI media for your resale units",
     "blocks": [
       {
         "type": "html",
-        "html": "<p>Enhance property photos, furnish interiors, create 360 tours or produce photo walkthrough videos. Each service must be enabled for the integration. <code>GET /services</code> returns enabled services plus <code>credits_remaining</code> and <code>credits_used</code>. Treat the returned quote as the authoritative cost before submission.</p>"
-      },
-      {
-        "type": "table",
-        "label": "Service credits per input image",
-        "head": [
-          "Service",
-          "Credits",
-          "Output / distinction"
-        ],
-        "rows": [
-          [
-            "photo_enhancement",
-            "10",
-            "Enhanced JPEG."
-          ],
-          [
-            "furnishing",
-            "30",
-            "Furnished JPEG in the selected style."
-          ],
-          [
-            "tours · mode ai",
-            "50",
-            "Generated navigable 360 tour; surroundings are imagined."
-          ],
-          [
-            "tours · mode panorama",
-            "5",
-            "Navigable tour from supplied 2:1 equirectangular panoramas."
-          ],
-          [
-            "walkthroughs",
-            "50",
-            "MP4 of AI-enhanced photos, four seconds per photo; not reconstructed spatial movement."
-          ]
-        ]
+        "html": "<p>Enhance photos, furnish interiors in any style and add AI 360 output for resale units you previously imported into Estavo. Send the <code>estavo_unit_id</code> returned by <code>POST /resale</code> as <code>unit_id</code>. Estavo uses only photos already attached to that unit. Standalone photo uploads, asset IDs, arbitrary source URLs, primary-market units and another partner’s units are not accepted.</p>"
       },
       {
         "type": "html",
-        "html": "<h3>Upload, quote, submit, poll</h3><ol><li><code>POST /uploads</code> with MIME, byte size and optional workspace_id. Save <code>data.asset_id</code> and the signed <code>data.upload</code> URL/headers. It expires after 15 minutes.</li><li>PUT the raw image bytes directly to that storage URL using the returned headers. Do not send Estavo API credentials to storage.</li><li><code>POST /uploads/{asset_id}/complete</code> with <code>{}</code>. Estavo verifies bytes, dimensions and type, then freezes the input. Repeat for each image.</li><li><code>POST /service-quotes</code> with service, verified asset IDs and optional style/workspace_id. Only tours accept mode. Save the quote resource ID and its <code>data.credits</code>; quotes expire after 15 minutes.</li><li><code>POST /service-jobs</code> with quote_id and max_credits. Use one idempotency key for this logical submission and retain it through retries. Credits are reserved once.</li><li>Poll <code>GET /service-jobs/{job_id}</code> until completed, failed or cancelled. Completed image/video jobs expose outputs; download them through the authenticated output route. Tours use the viewer route.</li></ol>"
-      },
-      {
-        "type": "code",
-        "label": "Request direct upload · POST /uploads",
-        "text": "{\"mime\":\"image/jpeg\",\"size\":100000}"
-      },
-      {
-        "type": "code",
-        "label": "Quote furnishing · POST /service-quotes",
-        "text": "{\n  \"service\": \"furnishing\",\n  \"asset_ids\": [\"READY_ASSET_UUID\"],\n  \"style\": \"egyptian-modern\"\n}"
-      },
-      {
-        "type": "code",
-        "label": "Submit quoted job · POST /service-jobs",
-        "text": "{\"quote_id\":\"QUOTE_UUID\",\"max_credits\":30}"
+        "html": "<p>The media balance is denominated in whole Egyptian pounds and is separate from chatbot credits and subscriptions. <code>GET /services</code> reports enabled services and your balance. Estavo adds funds to your balance. Always request a quote for the selected unit and options; do not hard-code prices or derive a charge from the number of pictures.</p>"
       },
       {
         "type": "html",
-        "html": "<p>All the JSON writes above require an idempotency key; use a different key for each logical step. Upload size must match the actual file. Accepted source types are JPEG, PNG and WebP, up to 15 MiB and 60 million pixels. Jobs accept 1–10 distinct ready assets from the same workspace.</p><p>Styles: <code>egyptian-modern</code>, <code>egyptian-classic</code>, <code>city-inspired</code>. For tours, mode <code>ai</code> is the default; mode <code>panorama</code> requires approximately 2:1 equirectangular input images.</p>"
+        "html": "<h3>Choose any furnishing style</h3><p>Send <code>style</code> for one free-text style or blend, such as <code>Coastal mixed with Japandi</code>. Send <code>styles</code> for separate variations, such as <code>[\"Industrial\", \"Art Deco\"]</code>. Arabic or English descriptions may include colors, materials and furniture preferences. Do not restrict users to presets.</p><p>Send only one of <code>style</code> or <code>styles</code>. Descriptions must be nonempty and at most 500 characters. A list accepts 1–10 distinct descriptions. For <code>service: \"furnishing\"</code>, omitting both uses <code>egyptian-modern</code>. Enhancement and tours have no furnishing styles unless requested. Adding styles requires furnishing capability; adding 360 requires tours capability.</p><p>A blended description requests one variation. A list requests separate variations for the unit’s usable photos. The worker may combine duplicate views or omit unusable shots. Delivered images identify their <code>variant</code> (<code>enhanced</code> or <code>furnished</code>), <code>style</code> where applicable, and output <code>index</code>.</p>"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Import the unit, quote, submit and poll</h3><ol><li>Create or update your resale listing through <code>POST /resale</code>, including its normal listing <code>image_urls</code>. Save the returned <code>estavo_unit_id</code>. The media API does not accept standalone photo uploads; update the resale listing first if its photos need to change.</li><li><code>POST /service-quotes</code> with <code>service</code>, <code>unit_id</code>, optional <code>style</code> or <code>styles</code>, optional <code>include_tour</code> and optional <code>workspace_id</code>. Read the quote’s <code>data.id</code>, <code>data.data.amount_egp</code> and <code>data.data.pricing</code>. Quotes expire after 15 minutes.</li><li><code>POST /service-jobs</code> with <code>quote_id</code> and <code>max_amount_egp</code>. This reserves the quoted EGP amount once. Estavo rechecks ownership and attached photos. If photos changed, request a fresh quote.</li><li>Poll <code>GET /service-jobs/{id}</code>. Read <code>data.status</code> and <code>data.data.outputs</code>, <code>charged_egp</code> and <code>refunded_egp</code>. Download images by output index. Use the viewer route if an <code>ai_360_tour</code> output is present.</li></ol><p>Every JSON write needs an idempotency key; retain the same key and body when retrying the same logical step. A quote is single use. Jobs require 1–30 attached photos from your own imported resale unit. Walkthrough videos and tours made from uploaded panoramas are unavailable.</p>"
+      },
+      {
+        "type": "code",
+        "label": "One custom style or blend · POST /service-quotes",
+        "text": "{\n  \"service\": \"furnishing\",\n  \"unit_id\": 123,\n  \"style\": \"Coastal mixed with Japandi\"\n}"
+      },
+      {
+        "type": "code",
+        "label": "Separate styles plus 360 output · POST /service-quotes",
+        "text": "{\n  \"service\": \"furnishing\",\n  \"unit_id\": 123,\n  \"styles\": [\n    \"Industrial\",\n    \"Art Deco\"\n  ],\n  \"include_tour\": true\n}"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Reservations and refunds</h3><p>The quote uses <code>billing_basis: \"resale_unit_egp\"</code>. Present its returned <code>amount_egp</code> for approval and submit it as <code>max_amount_egp</code>. Enhancement is included; requested styles and 360 are optional add-ons. The price applies to the unit and its delivered options, not to each picture.</p><p>The job reports <code>reserved_egp</code>, <code>charged_egp</code> and <code>refunded_egp</code>. Failed styles and failed 360 output refund their respective portions while successful results are delivered. Failed enhancement, deadline expiry and cancellation before processing refund the full reservation once. Replays never charge twice. Existing media balances carry over into the EGP balance; new jobs require a resale-unit quote.</p>"
       },
       {
         "type": "table",
@@ -796,34 +767,39 @@
         "rows": [
           [
             "GET",
+            "/services",
+            "Enabled packages, EGP balance and prices."
+          ],
+          [
+            "GET",
             "/service-jobs",
-            "List account jobs; shared resource pagination."
+            "List account jobs."
           ],
           [
             "GET",
             "/service-jobs/{id}",
-            "Read state, reserved credits and outputs."
+            "Status, outputs, EGP reservation, final charge and refund."
           ],
           [
             "GET",
             "/service-jobs/{id}/outputs/{index}",
-            "Download completed image/video; index starts at 0. Not used for tours."
+            "Download a delivered JPEG by its output index."
           ],
           [
             "GET",
             "/service-jobs/{id}/viewer",
-            "Get a tour URL; refresh photographed-tour signed links when needed."
+            "Get the published AI tour URL if 360 output succeeded."
           ],
           [
             "POST",
             "/service-jobs/{id}/cancel",
-            "Cancel only a queued job that has not started; JSON {} and idempotency key."
+            "Cancel an unstarted queued job; JSON {} and an idempotency key."
           ]
         ]
       },
       {
         "type": "html",
-        "html": "<p>Successful jobs consume reserved credits once. Failed jobs, deadline-expired jobs and cancellation before processing return the reservation once. Jobs have a 24-hour overall deadline. An accepted quote is single use. An ambiguous submission timeout must be retried with the original key, not a new job.</p><p>Source uploads and image/video results are private. Photographed tours use expiring signed viewer links; AI tours use unguessable published CDN viewer URLs. Share outputs only with intended recipients. Label AI-generated scenes accurately. Results do not automatically replace media on a live listing.</p>"
+        "html": "<p>Original listing media is preserved. Results are returned to your integration and do not automatically replace a live listing’s photos. Keep image results private, share published AI tour URLs only with intended recipients, and label virtually staged scenes accurately. Unit ownership and current photos are checked again before processing.</p>"
       }
     ]
   },
@@ -892,10 +868,6 @@
           [
             "Source images",
             "15 MiB/image, 60 million pixels, 10 images/job"
-          ],
-          [
-            "New uploads",
-            "100/account/day"
           ],
           [
             "Proposal publishes",
