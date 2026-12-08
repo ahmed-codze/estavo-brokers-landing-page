@@ -1,0 +1,10436 @@
+{
+  "as_of": "2026-12-08T14:31:29+00:00",
+  "note": "Active reference snapshot. Refresh IDs using the API reference/catalogue feeds. This list does not grant inventory access.",
+  "cities": [
+    {
+      "id": 1,
+      "name": {
+        "ar": "القاهرة الجديدة",
+        "en": "New Cairo"
+      }
+    },
+    {
+      "id": 2,
+      "name": {
+        "ar": "العاصمة الجديدة",
+        "en": "The New Capital"
+      }
+    },
+    {
+      "id": 3,
+      "name": {
+        "ar": "مدينة المستقبل",
+        "en": "El Mostakbal City"
+      }
+    },
+    {
+      "id": 4,
+      "name": {
+        "ar": "مدينة الشروق",
+        "en": "El Shorouk City"
+      }
+    },
+    {
+      "id": 5,
+      "name": {
+        "ar": "السادس من أكتوبر",
+        "en": "6th of October"
+      }
+    },
+    {
+      "id": 6,
+      "name": {
+        "ar": "الساحل الشمالي",
+        "en": "North Coast"
+      }
+    },
+    {
+      "id": 7,
+      "name": {
+        "ar": "العين السخنة",
+        "en": "Ain Sokhna"
+      }
+    },
+    {
+      "id": 8,
+      "name": {
+        "ar": "مدينة العبور",
+        "en": "El Obour City"
+      }
+    },
+    {
+      "id": 9,
+      "name": {
+        "ar": "مدينة بدر",
+        "en": "Badr City"
+      }
+    },
+    {
+      "id": 18,
+      "name": {
+        "ar": "المعادي",
+        "en": "Maadi"
+      }
+    },
+    {
+      "id": 19,
+      "name": {
+        "ar": "سوما باي",
+        "en": "Somabay"
+      }
+    },
+    {
+      "id": 22,
+      "name": {
+        "ar": "المقطم",
+        "en": "Mokattam"
+      }
+    },
+    {
+      "id": 23,
+      "name": {
+        "ar": "رأس سدر",
+        "en": "Ras Sudr"
+      }
+    },
+    {
+      "id": 25,
+      "name": {
+        "ar": "الإسكندرية",
+        "en": "Alexandria"
+      }
+    },
+    {
+      "id": 31,
+      "name": {
+        "ar": "مدينة نصر",
+        "en": "Nasr City"
+      }
+    },
+    {
+      "id": 33,
+      "name": {
+        "ar": "مصر الجديدة",
+        "en": "Heliopolis"
+      }
+    },
+    {
+      "id": 35,
+      "name": {
+        "ar": "هليوبوليس الجديدة",
+        "en": "New Heliopolis"
+      }
+    },
+    {
+      "id": 36,
+      "name": {
+        "ar": "وسط البلد",
+        "en": "Downtown"
+      }
+    },
+    {
+      "id": 38,
+      "name": {
+        "ar": "مصر القديمة",
+        "en": "Old Cairo"
+      }
+    },
+    {
+      "id": 42,
+      "name": {
+        "ar": "رأس البر",
+        "en": "Ras El Bar"
+      }
+    },
+    {
+      "id": 43,
+      "name": {
+        "ar": "مدينة السادات",
+        "en": "Sadat City"
+      }
+    }
+  ],
+  "areas": [
+    {
+      "id": 1,
+      "city_id": 2,
+      "name": {
+        "ar": "R1",
+        "en": "R1"
+      }
+    },
+    {
+      "id": 2,
+      "city_id": 2,
+      "name": {
+        "ar": "R2",
+        "en": "R2"
+      }
+    },
+    {
+      "id": 3,
+      "city_id": 2,
+      "name": {
+        "ar": "R3",
+        "en": "R3"
+      }
+    },
+    {
+      "id": 4,
+      "city_id": 2,
+      "name": {
+        "ar": "R4",
+        "en": "R4"
+      }
+    },
+    {
+      "id": 5,
+      "city_id": 2,
+      "name": {
+        "ar": "R5",
+        "en": "R5"
+      }
+    },
+    {
+      "id": 6,
+      "city_id": 2,
+      "name": {
+        "ar": "R6",
+        "en": "R6"
+      }
+    },
+    {
+      "id": 7,
+      "city_id": 2,
+      "name": {
+        "ar": "R7",
+        "en": "R7"
+      }
+    },
+    {
+      "id": 8,
+      "city_id": 2,
+      "name": {
+        "ar": "R8",
+        "en": "R8"
+      }
+    },
+    {
+      "id": 9,
+      "city_id": 2,
+      "name": {
+        "ar": "الحي الحكومي والمالي",
+        "en": "Government & Financial District"
+      }
+    },
+    {
+      "id": 10,
+      "city_id": 2,
+      "name": {
+        "ar": "المربع الدوبلماسي",
+        "en": "Diplomitc Square"
+      }
+    },
+    {
+      "id": 11,
+      "city_id": 5,
+      "name": {
+        "ar": "حدائق أكتوبر",
+        "en": "October Gardens"
+      }
+    },
+    {
+      "id": 12,
+      "city_id": 5,
+      "name": {
+        "ar": "حدائق الاهرام",
+        "en": "Pyramids gardens"
+      }
+    },
+    {
+      "id": 13,
+      "city_id": 5,
+      "name": {
+        "ar": "التوسعات الشرقيه",
+        "en": "Eastern expansions"
+      }
+    },
+    {
+      "id": 14,
+      "city_id": 5,
+      "name": {
+        "ar": "الشيخ زايد",
+        "en": "El Sheikh Zayed"
+      }
+    },
+    {
+      "id": 15,
+      "city_id": 5,
+      "name": {
+        "ar": "اﻟﺜﻮرة اﻟﺨﻀﺮاء",
+        "en": "Green Revolution"
+      }
+    },
+    {
+      "id": 16,
+      "city_id": 5,
+      "name": {
+        "ar": "السادس من اكتوبر",
+        "en": "6th of October"
+      }
+    },
+    {
+      "id": 17,
+      "city_id": 5,
+      "name": {
+        "ar": "التوسعات الشمالية",
+        "en": "Northern Expansion"
+      }
+    },
+    {
+      "id": 18,
+      "city_id": 5,
+      "name": {
+        "ar": "اﻟﺤﺰام اﻻﺧﻀﺮ",
+        "en": "Green Belt"
+      }
+    },
+    {
+      "id": 19,
+      "city_id": 5,
+      "name": {
+        "ar": "زايد الجديده",
+        "en": "New Zayed"
+      }
+    },
+    {
+      "id": 20,
+      "city_id": 5,
+      "name": {
+        "ar": "اكتوبر الجديده",
+        "en": "New October"
+      }
+    },
+    {
+      "id": 22,
+      "city_id": 1,
+      "name": {
+        "ar": "التجمع السادس",
+        "en": "6th Settlement"
+      }
+    },
+    {
+      "id": 23,
+      "city_id": 1,
+      "name": {
+        "ar": "التجمع الخامس",
+        "en": "5th Settlement"
+      }
+    },
+    {
+      "id": 24,
+      "city_id": 1,
+      "name": {
+        "ar": "البنفسج",
+        "en": "El Banafesg"
+      }
+    },
+    {
+      "id": 25,
+      "city_id": 1,
+      "name": {
+        "ar": "الرحاب",
+        "en": "El Rehab"
+      }
+    },
+    {
+      "id": 26,
+      "city_id": 1,
+      "name": {
+        "ar": "التجمع الاول",
+        "en": "El Tagamoa El Awal"
+      }
+    },
+    {
+      "id": 27,
+      "city_id": 1,
+      "name": {
+        "ar": "حي الياسمين",
+        "en": "EL Yasmeen District"
+      }
+    },
+    {
+      "id": 28,
+      "city_id": 1,
+      "name": {
+        "ar": "النرجس",
+        "en": "EL Narges"
+      }
+    },
+    {
+      "id": 29,
+      "city_id": 1,
+      "name": {
+        "ar": "التجمع التالت",
+        "en": "Third  Settlement"
+      }
+    },
+    {
+      "id": 31,
+      "city_id": 1,
+      "name": {
+        "ar": "المستثمريين الشماليه",
+        "en": "North Investors"
+      }
+    },
+    {
+      "id": 32,
+      "city_id": 1,
+      "name": {
+        "ar": "امتداد المستثمريين الشماليه",
+        "en": "Extended North investors"
+      }
+    },
+    {
+      "id": 33,
+      "city_id": 1,
+      "name": {
+        "ar": "اللوتس",
+        "en": "El Lotus"
+      }
+    },
+    {
+      "id": 34,
+      "city_id": 1,
+      "name": {
+        "ar": "القرنفل",
+        "en": "El-Koronfel"
+      }
+    },
+    {
+      "id": 35,
+      "city_id": 1,
+      "name": {
+        "ar": "المستثمريين الجنوبيه",
+        "en": "South Investors"
+      }
+    },
+    {
+      "id": 36,
+      "city_id": 1,
+      "name": {
+        "ar": "امتداد المستثمريين الجنوبيه",
+        "en": "Extended south Investors"
+      }
+    },
+    {
+      "id": 37,
+      "city_id": 1,
+      "name": {
+        "ar": "بيت الوطن",
+        "en": "Beit El Watan"
+      }
+    },
+    {
+      "id": 38,
+      "city_id": 3,
+      "name": {
+        "ar": "المستقبل سيتي",
+        "en": "El Mostakbal City"
+      }
+    },
+    {
+      "id": 39,
+      "city_id": 1,
+      "name": {
+        "ar": "مدينتي",
+        "en": "Madinaty"
+      }
+    },
+    {
+      "id": 42,
+      "city_id": 2,
+      "name": {
+        "ar": "حدائق العاصمه",
+        "en": "Capital Garden"
+      }
+    },
+    {
+      "id": 43,
+      "city_id": 8,
+      "name": {
+        "ar": "العبور الجديده",
+        "en": "New Obour"
+      }
+    },
+    {
+      "id": 44,
+      "city_id": 27,
+      "name": {
+        "ar": "العاشر من رمضان",
+        "en": "10th of Ramdan"
+      }
+    },
+    {
+      "id": 45,
+      "city_id": 4,
+      "name": {
+        "ar": "الشروق",
+        "en": "El Shorouk"
+      }
+    },
+    {
+      "id": 46,
+      "city_id": 6,
+      "name": {
+        "ar": "اﻟﻌﻠﻤﻴﻦ",
+        "en": "El-Alamein"
+      }
+    },
+    {
+      "id": 47,
+      "city_id": 6,
+      "name": {
+        "ar": "ﺳﻴﺪي ﻋﺒﺪ اﻟﺮﺣﻤﻦ",
+        "en": "Sidi Abd El-Rahman"
+      }
+    },
+    {
+      "id": 48,
+      "city_id": 6,
+      "name": {
+        "ar": "ﻏﺰاﻟﺔ ﺑﺎى",
+        "en": "Ghazala Bay"
+      }
+    },
+    {
+      "id": 49,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي الاول",
+        "en": "District 1"
+      }
+    },
+    {
+      "id": 51,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي الثالث",
+        "en": "District 3"
+      }
+    },
+    {
+      "id": 52,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي الرابع",
+        "en": "District 4"
+      }
+    },
+    {
+      "id": 53,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي الخامس",
+        "en": "District 5"
+      }
+    },
+    {
+      "id": 54,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي السادس",
+        "en": "District 6"
+      }
+    },
+    {
+      "id": 55,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي السابع",
+        "en": "District 7"
+      }
+    },
+    {
+      "id": 56,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي الثامن",
+        "en": "District 8"
+      }
+    },
+    {
+      "id": 57,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي التاسع",
+        "en": "District 9"
+      }
+    },
+    {
+      "id": 58,
+      "city_id": 8,
+      "name": {
+        "ar": "حي الشباب",
+        "en": "Youth District"
+      }
+    },
+    {
+      "id": 59,
+      "city_id": 8,
+      "name": {
+        "ar": "الجولف",
+        "en": "Golf"
+      }
+    },
+    {
+      "id": 60,
+      "city_id": 6,
+      "name": {
+        "ar": "اﻟﻀﺒﻌﺔ",
+        "en": "El Dabaa"
+      }
+    },
+    {
+      "id": 61,
+      "city_id": 27,
+      "name": {
+        "ar": "داون تاون",
+        "en": "Down Town"
+      }
+    },
+    {
+      "id": 62,
+      "city_id": 1,
+      "name": {
+        "ar": "شمال الرحاب",
+        "en": "North Al Rehab"
+      }
+    },
+    {
+      "id": 63,
+      "city_id": 1,
+      "name": {
+        "ar": "الاندلس",
+        "en": "El-Andalos"
+      }
+    },
+    {
+      "id": 64,
+      "city_id": 1,
+      "name": {
+        "ar": "النرجس الجديده",
+        "en": "New Narges"
+      }
+    },
+    {
+      "id": 65,
+      "city_id": 1,
+      "name": {
+        "ar": "شرق الاكاديميه",
+        "en": "East The Academy"
+      }
+    },
+    {
+      "id": 66,
+      "city_id": 1,
+      "name": {
+        "ar": "جنوب الاكاديميه",
+        "en": "South Academy"
+      }
+    },
+    {
+      "id": 67,
+      "city_id": 1,
+      "name": {
+        "ar": "النخيل",
+        "en": "Al-Nakhil"
+      }
+    },
+    {
+      "id": 68,
+      "city_id": 1,
+      "name": {
+        "ar": "مجمع البنوك",
+        "en": "Bank Center"
+      }
+    },
+    {
+      "id": 69,
+      "city_id": 1,
+      "name": {
+        "ar": "القطاع الثاني",
+        "en": "Sector 2"
+      }
+    },
+    {
+      "id": 70,
+      "city_id": 1,
+      "name": {
+        "ar": "القطاع الثالث",
+        "en": "Sector 3"
+      }
+    },
+    {
+      "id": 71,
+      "city_id": 1,
+      "name": {
+        "ar": "القطاع الرابع",
+        "en": "Sector 4"
+      }
+    },
+    {
+      "id": 72,
+      "city_id": 2,
+      "name": {
+        "ar": "الداون تاون",
+        "en": "Down Town"
+      }
+    },
+    {
+      "id": 73,
+      "city_id": 2,
+      "name": {
+        "ar": "منطقه الاعمال المركزيه",
+        "en": "Central business district"
+      }
+    },
+    {
+      "id": 74,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي الثاني",
+        "en": "District 2"
+      }
+    },
+    {
+      "id": 75,
+      "city_id": 6,
+      "name": {
+        "ar": "سيدي حنيش",
+        "en": "Sidi Heneish"
+      }
+    },
+    {
+      "id": 76,
+      "city_id": 6,
+      "name": {
+        "ar": "رأس الحكمة",
+        "en": "Ras El Hekma"
+      }
+    },
+    {
+      "id": 77,
+      "city_id": 1,
+      "name": {
+        "ar": "الجولدن سكوير",
+        "en": "Golden Square"
+      }
+    },
+    {
+      "id": 78,
+      "city_id": 1,
+      "name": {
+        "ar": "حي الشويفات",
+        "en": "El-Shouyfat District"
+      }
+    },
+    {
+      "id": 79,
+      "city_id": 1,
+      "name": {
+        "ar": "غرب الجولف",
+        "en": "Gharb El-Golf"
+      }
+    },
+    {
+      "id": 80,
+      "city_id": 33,
+      "name": {
+        "ar": "مصر الجديده",
+        "en": "Heliopolis"
+      }
+    },
+    {
+      "id": 81,
+      "city_id": 33,
+      "name": {
+        "ar": "شيراتون",
+        "en": "Sheraton"
+      }
+    },
+    {
+      "id": 82,
+      "city_id": 38,
+      "name": {
+        "ar": "مصر القديمه",
+        "en": "Old Cairo"
+      }
+    },
+    {
+      "id": 83,
+      "city_id": 7,
+      "name": {
+        "ar": "العين السخنه",
+        "en": "Ain Sokhna"
+      }
+    },
+    {
+      "id": 84,
+      "city_id": 21,
+      "name": {
+        "ar": "الجونه",
+        "en": "El Gouna"
+      }
+    },
+    {
+      "id": 88,
+      "city_id": 9,
+      "name": {
+        "ar": "بدر",
+        "en": "Badr"
+      }
+    },
+    {
+      "id": 89,
+      "city_id": 35,
+      "name": {
+        "ar": "نيو هليوبوليس",
+        "en": "New Heliopolis"
+      }
+    },
+    {
+      "id": 90,
+      "city_id": 8,
+      "name": {
+        "ar": "الحي الترفيهي",
+        "en": "El Hay El Tarfehy"
+      }
+    },
+    {
+      "id": 91,
+      "city_id": 22,
+      "name": {
+        "ar": "المقطم",
+        "en": "El mokattam"
+      }
+    },
+    {
+      "id": 92,
+      "city_id": 5,
+      "name": {
+        "ar": "مدينه سفنكس الجديده",
+        "en": "New Sphinx City"
+      }
+    },
+    {
+      "id": 93,
+      "city_id": 24,
+      "name": {
+        "ar": "بورسعيد",
+        "en": "Port Said"
+      }
+    },
+    {
+      "id": 94,
+      "city_id": 25,
+      "name": {
+        "ar": "اسكنداريه",
+        "en": "Alexandria"
+      }
+    },
+    {
+      "id": 95,
+      "city_id": 6,
+      "name": {
+        "ar": "الساحل القديم",
+        "en": "Old Sahel"
+      }
+    },
+    {
+      "id": 96,
+      "city_id": 6,
+      "name": {
+        "ar": "مارينا",
+        "en": "Marina"
+      }
+    },
+    {
+      "id": 97,
+      "city_id": 26,
+      "name": {
+        "ar": "المنصوره الجديده",
+        "en": "New Mnasoura"
+      }
+    },
+    {
+      "id": 98,
+      "city_id": 20,
+      "name": {
+        "ar": "الغردقه",
+        "en": "Hurghada"
+      }
+    },
+    {
+      "id": 99,
+      "city_id": 19,
+      "name": {
+        "ar": "سوماباي",
+        "en": "Somabay"
+      }
+    },
+    {
+      "id": 100,
+      "city_id": 1,
+      "name": {
+        "ar": "الحي الدبلومسي",
+        "en": "Diplomaseyeen District"
+      }
+    },
+    {
+      "id": 101,
+      "city_id": 1,
+      "name": {
+        "ar": "ارابيلا",
+        "en": "Arabella"
+      }
+    },
+    {
+      "id": 102,
+      "city_id": 1,
+      "name": {
+        "ar": "دار مصر القرنفل",
+        "en": "Dar Misr AlQronfel"
+      }
+    },
+    {
+      "id": 103,
+      "city_id": 1,
+      "name": {
+        "ar": "جاردينا",
+        "en": "Gardenia"
+      }
+    },
+    {
+      "id": 104,
+      "city_id": 1,
+      "name": {
+        "ar": "دار مصر الاندلس",
+        "en": "Dar Masr Al Andalus"
+      }
+    },
+    {
+      "id": 105,
+      "city_id": 1,
+      "name": {
+        "ar": "طريق السويس",
+        "en": "Suez Road"
+      }
+    },
+    {
+      "id": 106,
+      "city_id": 2,
+      "name": {
+        "ar": "النهر الاخضر",
+        "en": "Green River"
+      }
+    },
+    {
+      "id": 108,
+      "city_id": 30,
+      "name": {
+        "ar": "المنيا الجديده",
+        "en": "New Minya"
+      }
+    },
+    {
+      "id": 109,
+      "city_id": 31,
+      "name": {
+        "ar": "مدينه نصر",
+        "en": "Nasr City"
+      }
+    },
+    {
+      "id": 110,
+      "city_id": 23,
+      "name": {
+        "ar": "راس سدر",
+        "en": "Ras Sadr"
+      }
+    },
+    {
+      "id": 111,
+      "city_id": 2,
+      "name": {
+        "ar": "المدينه الطبيه",
+        "en": "Medical City"
+      }
+    },
+    {
+      "id": 112,
+      "city_id": 18,
+      "name": {
+        "ar": "زهراء المعادي",
+        "en": "Zahraa El Maadi"
+      }
+    },
+    {
+      "id": 113,
+      "city_id": 18,
+      "name": {
+        "ar": "المعادي",
+        "en": "El Maadi"
+      }
+    },
+    {
+      "id": 114,
+      "city_id": 1,
+      "name": {
+        "ar": "الجامعه الامريكيه",
+        "en": "AUC"
+      }
+    },
+    {
+      "id": 115,
+      "city_id": 2,
+      "name": {
+        "ar": "الاوكتاجون",
+        "en": "The Octagon"
+      }
+    },
+    {
+      "id": 116,
+      "city_id": 39,
+      "name": {
+        "ar": "شرم الشيخ",
+        "en": "Sharm El Sheikh"
+      }
+    },
+    {
+      "id": 117,
+      "city_id": 1,
+      "name": {
+        "ar": "القطامية الجديدة",
+        "en": "New Katameya"
+      }
+    },
+    {
+      "id": 118,
+      "city_id": 1,
+      "name": {
+        "ar": "القطامية",
+        "en": "Katameya"
+      }
+    },
+    {
+      "id": 119,
+      "city_id": 2,
+      "name": {
+        "ar": "حي المستثمرين",
+        "en": "Investors District"
+      }
+    },
+    {
+      "id": 120,
+      "city_id": 1,
+      "name": {
+        "ar": "تاج سيتي",
+        "en": "Taj City"
+      }
+    },
+    {
+      "id": 121,
+      "city_id": 1,
+      "name": {
+        "ar": "مرتفعات القطامية",
+        "en": "Katameya Heights"
+      }
+    },
+    {
+      "id": 122,
+      "city_id": 1,
+      "name": {
+        "ar": "كايرو فيستيفال سيتي",
+        "en": "Cairo Festival City"
+      }
+    },
+    {
+      "id": 123,
+      "city_id": 1,
+      "name": {
+        "ar": "سيتي جيت",
+        "en": "City Gate"
+      }
+    },
+    {
+      "id": 124,
+      "city_id": 1,
+      "name": {
+        "ar": "هايد بارك",
+        "en": "Hyde Park"
+      }
+    },
+    {
+      "id": 125,
+      "city_id": 29,
+      "name": {
+        "ar": "الوصل",
+        "en": "Al Wasl"
+      }
+    },
+    {
+      "id": 126,
+      "city_id": 29,
+      "name": {
+        "ar": "الميناء",
+        "en": "Al Mina"
+      }
+    },
+    {
+      "id": 127,
+      "city_id": 29,
+      "name": {
+        "ar": "مجمع دبي للاستثمار الثاني",
+        "en": "Dubai Investment Park 2"
+      }
+    },
+    {
+      "id": 128,
+      "city_id": 5,
+      "name": {
+        "ar": "القرية الذكية",
+        "en": "Smart Village"
+      }
+    },
+    {
+      "id": 129,
+      "city_id": 5,
+      "name": {
+        "ar": "هضبة الجيزة",
+        "en": "Giza Plateau"
+      }
+    },
+    {
+      "id": 130,
+      "city_id": 2,
+      "name": {
+        "ar": "منطقة MU12",
+        "en": "MU12"
+      }
+    },
+    {
+      "id": 131,
+      "city_id": 2,
+      "name": {
+        "ar": "منطقة MU23",
+        "en": "MU23"
+      }
+    },
+    {
+      "id": 132,
+      "city_id": 1,
+      "name": {
+        "ar": "القاهرة الجديدة (منطقة غير محددة)",
+        "en": "New Cairo (Unspecified area)"
+      }
+    },
+    {
+      "id": 133,
+      "city_id": 2,
+      "name": {
+        "ar": "العاصمة الجديدة (منطقة غير محددة)",
+        "en": "The New Capital (Unspecified area)"
+      }
+    },
+    {
+      "id": 134,
+      "city_id": 5,
+      "name": {
+        "ar": "السادس من أكتوبر (منطقة غير محددة)",
+        "en": "6th of October (Unspecified area)"
+      }
+    },
+    {
+      "id": 135,
+      "city_id": 6,
+      "name": {
+        "ar": "الساحل الشمالى (منطقة غير محددة)",
+        "en": "North Coast (Unspecified area)"
+      }
+    },
+    {
+      "id": 136,
+      "city_id": 8,
+      "name": {
+        "ar": "مدينة العبور (منطقة غير محددة)",
+        "en": "El Obour City (Unspecified area)"
+      }
+    },
+    {
+      "id": 137,
+      "city_id": 18,
+      "name": {
+        "ar": "المعادي (منطقة غير محددة)",
+        "en": "Maadi (Unspecified area)"
+      }
+    },
+    {
+      "id": 138,
+      "city_id": 23,
+      "name": {
+        "ar": "Ras Sudr (منطقة غير محددة)",
+        "en": "Ras Sudr (Unspecified area)"
+      }
+    },
+    {
+      "id": 143,
+      "city_id": 33,
+      "name": {
+        "ar": "Heliopolis (منطقة غير محددة)",
+        "en": "Heliopolis (Unspecified area)"
+      }
+    },
+    {
+      "id": 144,
+      "city_id": 36,
+      "name": {
+        "ar": "وسط البلد (منطقة غير محددة)",
+        "en": "Down Town (Unspecified area)"
+      }
+    },
+    {
+      "id": 145,
+      "city_id": 5,
+      "name": {
+        "ar": "سولايا",
+        "en": "Soleya"
+      }
+    },
+    {
+      "id": 146,
+      "city_id": 1,
+      "name": {
+        "ar": "لو ريف",
+        "en": "Le Reve"
+      }
+    },
+    {
+      "id": 147,
+      "city_id": 1,
+      "name": {
+        "ar": "ليك فيو",
+        "en": "Lake View"
+      }
+    },
+    {
+      "id": 148,
+      "city_id": 1,
+      "name": {
+        "ar": "ذا سكوير",
+        "en": "The Square"
+      }
+    },
+    {
+      "id": 149,
+      "city_id": 18,
+      "name": {
+        "ar": "البارون سيتي",
+        "en": "Baron City"
+      }
+    },
+    {
+      "id": 150,
+      "city_id": 18,
+      "name": {
+        "ar": "كريستال بلازا",
+        "en": "Crystal Plaza"
+      }
+    },
+    {
+      "id": 151,
+      "city_id": 18,
+      "name": {
+        "ar": "مدينة تبارك",
+        "en": "Tabarak City"
+      }
+    },
+    {
+      "id": 152,
+      "city_id": 6,
+      "name": {
+        "ar": "الدبلوماسيين ٢",
+        "en": "Diplomatic 2"
+      }
+    },
+    {
+      "id": 153,
+      "city_id": 1,
+      "name": {
+        "ar": "ذا تراينجل",
+        "en": "The Triangle"
+      }
+    },
+    {
+      "id": 154,
+      "city_id": 8,
+      "name": {
+        "ar": "مركز المدينة",
+        "en": "City Center"
+      }
+    },
+    {
+      "id": 160,
+      "city_id": 42,
+      "name": {
+        "ar": "واجهة رأس البر البحرية",
+        "en": "Ras El Bar beachfront"
+      }
+    },
+    {
+      "id": 161,
+      "city_id": 43,
+      "name": {
+        "ar": "مدينة السادات",
+        "en": "Sadat City"
+      }
+    },
+    {
+      "id": 162,
+      "city_id": 43,
+      "name": {
+        "ar": "الحي الخامس",
+        "en": "Fifth District"
+      }
+    },
+    {
+      "id": 163,
+      "city_id": 31,
+      "name": {
+        "ar": "طريق السويس / زهراء مدينة نصر",
+        "en": "Suez Road / Zahraa Nasr City"
+      }
+    },
+    {
+      "id": 164,
+      "city_id": 33,
+      "name": {
+        "ar": "شارع النزهة",
+        "en": "Al Nozha Street"
+      }
+    },
+    {
+      "id": 165,
+      "city_id": 8,
+      "name": {
+        "ar": "محور العبور / محور بلبيس",
+        "en": "Obour Axis / Belbeis Axis"
+      }
+    },
+    {
+      "id": 166,
+      "city_id": 32,
+      "name": {
+        "ar": "طريق القطامية العين السخنة / الطريق الدائري",
+        "en": "Kattameya–Ain Sokhna Road / Ring Road"
+      }
+    },
+    {
+      "id": 167,
+      "city_id": 1,
+      "name": {
+        "ar": "مدينة مدى",
+        "en": "MADA City"
+      }
+    },
+    {
+      "id": 168,
+      "city_id": 3,
+      "name": {
+        "ar": "سمو بوليفارد",
+        "en": "Sumou Boulevard"
+      }
+    },
+    {
+      "id": 169,
+      "city_id": 25,
+      "name": {
+        "ar": "غرب الإسكندرية / محور التعمير",
+        "en": "West Alexandria / Al Tameer Axis"
+      }
+    },
+    {
+      "id": 170,
+      "city_id": 25,
+      "name": {
+        "ar": "برج العرب الجديدة / الحي الرابع",
+        "en": "New Borg El Arab / District 4"
+      }
+    }
+  ],
+  "unit_types": [
+    {
+      "id": 1,
+      "name": {
+        "ar": "شقة دور ارضي",
+        "en": "Ground Apartment"
+      },
+      "slug": "ground_apartment",
+      "kind": "residential"
+    },
+    {
+      "id": 2,
+      "name": {
+        "ar": "شقة دور علوي",
+        "en": "Typical Apartment"
+      },
+      "slug": "typical_apartment",
+      "kind": "residential"
+    },
+    {
+      "id": 3,
+      "name": {
+        "ar": "دوبلكس ارضي",
+        "en": "Ground Duplex"
+      },
+      "slug": "ground_duplex",
+      "kind": "residential"
+    },
+    {
+      "id": 4,
+      "name": {
+        "ar": "بنتهاوس",
+        "en": "Penthouse"
+      },
+      "slug": "penthouse",
+      "kind": "residential"
+    },
+    {
+      "id": 5,
+      "name": {
+        "ar": "دوبلكس دور علوي",
+        "en": "Typical Duplex"
+      },
+      "slug": "typical_duplex",
+      "kind": "residential"
+    },
+    {
+      "id": 6,
+      "name": {
+        "ar": "فيلا مستقلة",
+        "en": "Standalone Villa"
+      },
+      "slug": "standalone_villa",
+      "kind": "residential"
+    },
+    {
+      "id": 7,
+      "name": {
+        "ar": "تاون هاوس كورنر",
+        "en": "Town House Corner"
+      },
+      "slug": "town_house_corner",
+      "kind": "residential"
+    },
+    {
+      "id": 8,
+      "name": {
+        "ar": "تاون هاوس ميدل",
+        "en": "Town House Middle"
+      },
+      "slug": "town_house_middle",
+      "kind": "residential"
+    },
+    {
+      "id": 9,
+      "name": {
+        "ar": "توين هاوس",
+        "en": "Twinhouse"
+      },
+      "slug": "twinhouse",
+      "kind": "residential"
+    },
+    {
+      "id": 10,
+      "name": {
+        "ar": "شاليه دور ارضي",
+        "en": "Ground Challet"
+      },
+      "slug": "ground_challet",
+      "kind": "residential"
+    },
+    {
+      "id": 11,
+      "name": {
+        "ar": "شاليه دور علوي",
+        "en": "Typical Challet"
+      },
+      "slug": "typical_challet",
+      "kind": "residential"
+    },
+    {
+      "id": 12,
+      "name": {
+        "ar": "شقة فندقية دور ارضي",
+        "en": "Ground Hotels Apartment"
+      },
+      "slug": "ground_hotels_apartment",
+      "kind": "residential"
+    },
+    {
+      "id": 13,
+      "name": {
+        "ar": "شقة فندقية دور علوي",
+        "en": "Typical Hotels Apartment"
+      },
+      "slug": "typical_hotels_apartment",
+      "kind": "residential"
+    },
+    {
+      "id": 14,
+      "name": {
+        "ar": "شقة فندقية دور أرضي",
+        "en": "Ground Service Apartment"
+      },
+      "slug": "ground_service_apartment",
+      "kind": "residential"
+    },
+    {
+      "id": 15,
+      "name": {
+        "ar": "شقة فندقية دور علوي",
+        "en": "Typical Service Apartment"
+      },
+      "slug": "typical_service_apartment",
+      "kind": "residential"
+    },
+    {
+      "id": 101,
+      "name": {
+        "ar": "تجاري دور ارضي",
+        "en": "Ground Retail"
+      },
+      "slug": "ground_retail",
+      "kind": "commercial"
+    },
+    {
+      "id": 102,
+      "name": {
+        "ar": "تجاري دور علوي",
+        "en": "Typical Retail"
+      },
+      "slug": "typical_retail",
+      "kind": "commercial"
+    },
+    {
+      "id": 103,
+      "name": {
+        "ar": "مكتب",
+        "en": "Office"
+      },
+      "slug": "office",
+      "kind": "commercial"
+    },
+    {
+      "id": 104,
+      "name": {
+        "ar": "صيدلية",
+        "en": "Pharmacy"
+      },
+      "slug": "pharmacy",
+      "kind": "commercial"
+    },
+    {
+      "id": 105,
+      "name": {
+        "ar": "عيادة",
+        "en": "Clinic"
+      },
+      "slug": "clinic",
+      "kind": "commercial"
+    },
+    {
+      "id": 106,
+      "name": {
+        "ar": "معمل",
+        "en": "Laboratory"
+      },
+      "slug": "laboratory",
+      "kind": "commercial"
+    },
+    {
+      "id": 111,
+      "name": {
+        "ar": "سيرفس بنتهاوس",
+        "en": "Service Penthouse"
+      },
+      "slug": "service_penthouse",
+      "kind": "residential"
+    },
+    {
+      "id": 140,
+      "name": {
+        "ar": "استوديو",
+        "en": "Studio"
+      },
+      "slug": "studio",
+      "kind": "residential"
+    },
+    {
+      "id": 144,
+      "name": {
+        "ar": "لوفت",
+        "en": "Loft"
+      },
+      "slug": "loft",
+      "kind": "residential"
+    },
+    {
+      "id": 147,
+      "name": {
+        "ar": "فاميلي هاوس",
+        "en": "Family House"
+      },
+      "slug": "family_house",
+      "kind": "residential"
+    },
+    {
+      "id": 148,
+      "name": {
+        "ar": "كابين",
+        "en": "Cabin"
+      },
+      "slug": "cabin",
+      "kind": "residential"
+    },
+    {
+      "id": 150,
+      "name": {
+        "ar": "مبني",
+        "en": "Building"
+      },
+      "slug": "building",
+      "kind": "residential"
+    },
+    {
+      "id": 153,
+      "name": {
+        "ar": "إس فيلا",
+        "en": "s villa"
+      },
+      "slug": "s_villa",
+      "kind": "residential"
+    },
+    {
+      "id": 154,
+      "name": {
+        "ar": "تريبلكس",
+        "en": "triplex"
+      },
+      "slug": "triplex",
+      "kind": "residential"
+    },
+    {
+      "id": 157,
+      "name": {
+        "ar": "تاون هاوس كواترو",
+        "en": "townhouse quatro"
+      },
+      "slug": "townhouse_quatro",
+      "kind": "residential"
+    },
+    {
+      "id": 158,
+      "name": {
+        "ar": "كوندو",
+        "en": "condo"
+      },
+      "slug": "condo",
+      "kind": "residential"
+    },
+    {
+      "id": 164,
+      "name": {
+        "ar": "ون ستوري فيلا",
+        "en": "One Story Villa"
+      },
+      "slug": "one_story_villa",
+      "kind": "residential"
+    },
+    {
+      "id": 169,
+      "name": {
+        "ar": "محل",
+        "en": "Shop"
+      },
+      "slug": "shop",
+      "kind": "commercial"
+    },
+    {
+      "id": 177,
+      "name": {
+        "ar": "فوربلكس",
+        "en": "Fourplex"
+      },
+      "slug": "fourplex",
+      "kind": "residential"
+    },
+    {
+      "id": 178,
+      "name": {
+        "ar": "منزل على البحيرة",
+        "en": "Lake House"
+      },
+      "slug": "lake_house",
+      "kind": "residential"
+    },
+    {
+      "id": 180,
+      "name": {
+        "ar": "استوديو فندقي",
+        "en": "Service Studio"
+      },
+      "slug": "service_studio",
+      "kind": "residential"
+    },
+    {
+      "id": 181,
+      "name": {
+        "ar": "شاليه فندقي",
+        "en": "Service Chalet"
+      },
+      "slug": "service_chalet",
+      "kind": "residential"
+    },
+    {
+      "id": 182,
+      "name": {
+        "ar": "شقة بعلامة تجارية",
+        "en": "Branded Apartment"
+      },
+      "slug": "branded_apartment",
+      "kind": "residential"
+    },
+    {
+      "id": 183,
+      "name": {
+        "ar": "آي فيلا",
+        "en": "I Villa"
+      },
+      "slug": "i_villa",
+      "kind": "residential"
+    },
+    {
+      "id": 185,
+      "name": {
+        "ar": "آي فيلا روف",
+        "en": "I Villa Roof"
+      },
+      "slug": "i_villa_roof",
+      "kind": "residential"
+    },
+    {
+      "id": 187,
+      "name": {
+        "ar": "قصر",
+        "en": "Palace"
+      },
+      "slug": "palace",
+      "kind": "residential"
+    },
+    {
+      "id": 188,
+      "name": {
+        "ar": "آي فيلا جاردن",
+        "en": "I Villa Garden"
+      },
+      "slug": "i_villa_garden",
+      "kind": "residential"
+    },
+    {
+      "id": 189,
+      "name": {
+        "ar": "جاردن ميلينيال",
+        "en": "Garden Millennial"
+      },
+      "slug": "garden_millennial",
+      "kind": "residential"
+    },
+    {
+      "id": 190,
+      "name": {
+        "ar": "ميلينيال",
+        "en": "Millennial"
+      },
+      "slug": "millennial",
+      "kind": "residential"
+    },
+    {
+      "id": 191,
+      "name": {
+        "ar": "شقة على الشاطئ",
+        "en": "Beachfront Apt"
+      },
+      "slug": "beachfront_apt",
+      "kind": "residential"
+    },
+    {
+      "id": 192,
+      "name": {
+        "ar": "آي فيلا بيتش هاوس",
+        "en": "Iv Beach House"
+      },
+      "slug": "iv_beach_house",
+      "kind": "residential"
+    },
+    {
+      "id": 193,
+      "name": {
+        "ar": "شقة 360",
+        "en": "Apartment 360"
+      },
+      "slug": "apartment_360",
+      "kind": "residential"
+    },
+    {
+      "id": 194,
+      "name": {
+        "ar": "شقة على الشاطئ 360",
+        "en": "Beachfront Apt 360"
+      },
+      "slug": "beachfront_apt_360",
+      "kind": "residential"
+    },
+    {
+      "id": 196,
+      "name": {
+        "ar": "غرف فندقية",
+        "en": "Hotel Rooms"
+      },
+      "slug": "hotel_rooms",
+      "kind": "residential"
+    },
+    {
+      "id": 197,
+      "name": {
+        "ar": "منزل شاطئي",
+        "en": "Beach House"
+      },
+      "slug": "beach_house",
+      "kind": "residential"
+    },
+    {
+      "id": 198,
+      "name": {
+        "ar": "بدروم",
+        "en": "Basement"
+      },
+      "slug": "basement",
+      "kind": "mixed"
+    },
+    {
+      "id": 199,
+      "name": {
+        "ar": "زد فيلا",
+        "en": "Z Villa"
+      },
+      "slug": "z_villa",
+      "kind": "residential"
+    },
+    {
+      "id": 200,
+      "name": {
+        "ar": "جيم",
+        "en": "Gym"
+      },
+      "slug": "gym",
+      "kind": "commercial"
+    },
+    {
+      "id": 201,
+      "name": {
+        "ar": "سكاي فيلا",
+        "en": "Sky Villa"
+      },
+      "slug": "skyvilla",
+      "kind": "residential"
+    },
+    {
+      "id": 202,
+      "name": {
+        "ar": "بنك",
+        "en": "Bank"
+      },
+      "slug": "bank",
+      "kind": "commercial"
+    },
+    {
+      "id": 203,
+      "name": {
+        "ar": "F&B",
+        "en": "F&B"
+      },
+      "slug": "fb",
+      "kind": "commercial"
+    },
+    {
+      "id": 204,
+      "name": {
+        "ar": "مخزن",
+        "en": "Warehouse"
+      },
+      "slug": "warehouse",
+      "kind": "commercial"
+    },
+    {
+      "id": 205,
+      "name": {
+        "ar": "روف",
+        "en": "Roof"
+      },
+      "slug": "roof",
+      "kind": "residential"
+    },
+    {
+      "id": 206,
+      "name": {
+        "ar": "منشأة طبية",
+        "en": "Medical Facility"
+      },
+      "slug": "medical_facility",
+      "kind": "commercial"
+    },
+    {
+      "id": 207,
+      "name": {
+        "ar": "مبنى تجاري",
+        "en": "Commercial Building"
+      },
+      "slug": "commercial_building",
+      "kind": "commercial"
+    }
+  ],
+  "amenities": [
+    {
+      "id": 1,
+      "name": {
+        "ar": "كمبوند مغلق",
+        "en": "Gated Community"
+      }
+    },
+    {
+      "id": 2,
+      "name": {
+        "ar": "حراسة 24 ساعة",
+        "en": "24/7 Security"
+      }
+    },
+    {
+      "id": 3,
+      "name": {
+        "ar": "كاميرات مراقبة",
+        "en": "CCTV Surveillance"
+      }
+    },
+    {
+      "id": 4,
+      "name": {
+        "ar": "منطقة تجارية",
+        "en": "Commercial Area"
+      }
+    },
+    {
+      "id": 5,
+      "name": {
+        "ar": "سوبر ماركت",
+        "en": "Supermarket"
+      }
+    },
+    {
+      "id": 6,
+      "name": {
+        "ar": "صيدلية",
+        "en": "Pharmacy"
+      }
+    },
+    {
+      "id": 7,
+      "name": {
+        "ar": "كافيهات ومطاعم",
+        "en": "Cafes & Restaurants"
+      }
+    },
+    {
+      "id": 8,
+      "name": {
+        "ar": "مساحات خضراء",
+        "en": "Green Areas"
+      }
+    },
+    {
+      "id": 9,
+      "name": {
+        "ar": "مسارات مشي وجري",
+        "en": "Walking Tracks"
+      }
+    },
+    {
+      "id": 10,
+      "name": {
+        "ar": "بحيرات / نوافير",
+        "en": "Water Features"
+      }
+    },
+    {
+      "id": 11,
+      "name": {
+        "ar": "منطقة ألعاب أطفال",
+        "en": "Kids Play Area"
+      }
+    },
+    {
+      "id": 12,
+      "name": {
+        "ar": "كلوب هاوس",
+        "en": "Clubhouse"
+      }
+    },
+    {
+      "id": 13,
+      "name": {
+        "ar": "حمامات سباحة",
+        "en": "Swimming Pools"
+      }
+    },
+    {
+      "id": 14,
+      "name": {
+        "ar": "جيم",
+        "en": "Gym"
+      }
+    },
+    {
+      "id": 15,
+      "name": {
+        "ar": "ملاعب رياضية",
+        "en": "Sports Courts"
+      }
+    },
+    {
+      "id": 16,
+      "name": {
+        "ar": "مسجد",
+        "en": "Mosque"
+      }
+    },
+    {
+      "id": 17,
+      "name": {
+        "ar": "جراجات",
+        "en": "Parking"
+      }
+    },
+    {
+      "id": 19,
+      "name": {
+        "ar": "مركز أعمال",
+        "en": "Business Hub"
+      }
+    },
+    {
+      "id": 22,
+      "name": {
+        "ar": "منطقة شواء",
+        "en": "Barbecue Area"
+      }
+    },
+    {
+      "id": 23,
+      "name": {
+        "ar": "مسارات دراجات",
+        "en": "Bicycle Lanes"
+      }
+    },
+    {
+      "id": 24,
+      "name": {
+        "ar": "وحدات شحن السيارات الكهربائية",
+        "en": "Electric Car Charging Units"
+      }
+    },
+    {
+      "id": 26,
+      "name": {
+        "ar": "خدمة كونسيرج",
+        "en": "Concierge"
+      }
+    },
+    {
+      "id": 27,
+      "name": {
+        "ar": "دعم ذوي الإعاقة",
+        "en": "Disability Support"
+      }
+    },
+    {
+      "id": 33,
+      "name": {
+        "ar": "مركز طبي",
+        "en": "Medical Center"
+      }
+    },
+    {
+      "id": 37,
+      "name": {
+        "ar": "مدارس",
+        "en": "Schools"
+      }
+    },
+    {
+      "id": 39,
+      "name": {
+        "ar": "سبا",
+        "en": "Spa"
+      }
+    },
+    {
+      "id": 40,
+      "name": {
+        "ar": "أندية رياضية",
+        "en": "Sports Clubs"
+      }
+    }
+  ],
+  "developers": [
+    {
+      "id": 1,
+      "name": {
+        "ar": "أدفا للتطوير",
+        "en": "Adva"
+      }
+    },
+    {
+      "id": 2,
+      "name": {
+        "ar": "آفاق ديفيلوبمنتس",
+        "en": "Afaaq"
+      }
+    },
+    {
+      "id": 3,
+      "name": {
+        "ar": "أوج للتطوير",
+        "en": "Afg Developments"
+      }
+    },
+    {
+      "id": 4,
+      "name": {
+        "ar": "ايجيك ديفلوبمنتس",
+        "en": "Agec Developments"
+      }
+    },
+    {
+      "id": 5,
+      "name": {
+        "ar": "أجنا ديفلوبمنتس",
+        "en": "Ajna"
+      }
+    },
+    {
+      "id": 6,
+      "name": {
+        "ar": "أكام الراجحي ديفيلوبمنتس",
+        "en": "Akamalrajhi"
+      }
+    },
+    {
+      "id": 7,
+      "name": {
+        "ar": "",
+        "en": "Akoya"
+      }
+    },
+    {
+      "id": 8,
+      "name": {
+        "ar": "الأهلي صبور",
+        "en": "Al Ahly Sabbour"
+      }
+    },
+    {
+      "id": 9,
+      "name": {
+        "ar": "الدولية بوتيك ديفيلوبمنتس",
+        "en": "Al Dawlia"
+      }
+    },
+    {
+      "id": 10,
+      "name": {
+        "ar": "الرياض مصر",
+        "en": "Al Riyadh Misr"
+      }
+    },
+    {
+      "id": 12,
+      "name": {
+        "ar": "",
+        "en": "Aljazi"
+      }
+    },
+    {
+      "id": 13,
+      "name": {
+        "ar": "الكرمة ديفيلوبمنتس",
+        "en": "Alkarma"
+      }
+    },
+    {
+      "id": 14,
+      "name": {
+        "ar": "المراسم",
+        "en": "Almarasem"
+      }
+    },
+    {
+      "id": 15,
+      "name": {
+        "ar": "القمزي ديفلوبمنتس",
+        "en": "Alqamzi"
+      }
+    },
+    {
+      "id": 16,
+      "name": {
+        "ar": "عامر جروب",
+        "en": "Amer Group"
+      }
+    },
+    {
+      "id": 17,
+      "name": {
+        "ar": "آراب ديفيلوبرز هولدينج",
+        "en": "Arab Developers"
+      }
+    },
+    {
+      "id": 18,
+      "name": {
+        "ar": "أرابكو للتطوير العقاري",
+        "en": "Arabco"
+      }
+    },
+    {
+      "id": 19,
+      "name": {
+        "ar": "أرابيلا للتطوير السياحي والعمراني",
+        "en": "Arabella"
+      }
+    },
+    {
+      "id": 20,
+      "name": {
+        "ar": "أرابيا هولدنج",
+        "en": "Arabia Holding"
+      }
+    },
+    {
+      "id": 21,
+      "name": {
+        "ar": "",
+        "en": "Arco Egypt"
+      }
+    },
+    {
+      "id": 22,
+      "name": {
+        "ar": "أرديك",
+        "en": "Ardic"
+      }
+    },
+    {
+      "id": 23,
+      "name": {
+        "ar": "",
+        "en": "Asas"
+      }
+    },
+    {
+      "id": 24,
+      "name": {
+        "ar": "أتريك للتطوير",
+        "en": "Atric"
+      }
+    },
+    {
+      "id": 25,
+      "name": {
+        "ar": "بيتا للتطويرات",
+        "en": "Beta Egypt"
+      }
+    },
+    {
+      "id": 26,
+      "name": {
+        "ar": "بيتر هوم",
+        "en": "Better Home"
+      }
+    },
+    {
+      "id": 27,
+      "name": {
+        "ar": "بيتر هاوس",
+        "en": "Better House"
+      }
+    },
+    {
+      "id": 28,
+      "name": {
+        "ar": "إمكان مصر",
+        "en": "Imkan"
+      }
+    },
+    {
+      "id": 29,
+      "name": {
+        "ar": "سيتي إيدج ديفيلوبمنتس",
+        "en": "City Edge"
+      }
+    },
+    {
+      "id": 30,
+      "name": {
+        "ar": "كليوباترا ديفيلوبمنتس",
+        "en": "Cleopatra"
+      }
+    },
+    {
+      "id": 32,
+      "name": {
+        "ar": "دار العالمية ديفيلوبمنتس",
+        "en": "Dar Al Alamia"
+      }
+    },
+    {
+      "id": 33,
+      "name": {
+        "ar": "دلتا ديفيلوبمنت",
+        "en": "Delta"
+      }
+    },
+    {
+      "id": 35,
+      "name": {
+        "ar": "دي إم للتطوير العقاري",
+        "en": "Dm"
+      }
+    },
+    {
+      "id": 36,
+      "name": {
+        "ar": "دورا للتطويرات",
+        "en": "Dorra"
+      }
+    },
+    {
+      "id": 37,
+      "name": {
+        "ar": "إيجيجاب ديفيلوبمنتس",
+        "en": "Egygab"
+      }
+    },
+    {
+      "id": 39,
+      "name": {
+        "ar": "روك ديفلوبمنتس",
+        "en": "Rock"
+      }
+    },
+    {
+      "id": 40,
+      "name": {
+        "ar": "المصرية جروب",
+        "en": "El Masria Group"
+      }
+    },
+    {
+      "id": 41,
+      "name": {
+        "ar": "إيمار مصر",
+        "en": "Emaar Misr"
+      }
+    },
+    {
+      "id": 42,
+      "name": {
+        "ar": "إي آر جي ديفلوبمنتس",
+        "en": "Erg"
+      }
+    },
+    {
+      "id": 43,
+      "name": {
+        "ar": "جراند بلازا",
+        "en": "Grand Plaza"
+      }
+    },
+    {
+      "id": 45,
+      "name": {
+        "ar": "حسن علام بروبرتيز",
+        "en": "Hassan Allam Properties"
+      }
+    },
+    {
+      "id": 46,
+      "name": {
+        "ar": "إتش دي بي",
+        "en": "Hdp Egypt"
+      }
+    },
+    {
+      "id": 47,
+      "name": {
+        "ar": "هورايزون إيجيبت ديفيلوبمنتس",
+        "en": "Horizon"
+      }
+    },
+    {
+      "id": 48,
+      "name": {
+        "ar": "هايد بارك للتطوير",
+        "en": "Hyde Park"
+      }
+    },
+    {
+      "id": 49,
+      "name": {
+        "ar": "I Capital",
+        "en": "I Capital"
+      }
+    },
+    {
+      "id": 50,
+      "name": {
+        "ar": "Ibn Sina",
+        "en": "Ibn Sina"
+      }
+    },
+    {
+      "id": 51,
+      "name": {
+        "ar": "آي جي آي ديفيلوبمنتس",
+        "en": "Igi"
+      }
+    },
+    {
+      "id": 52,
+      "name": {
+        "ar": "إل كازار",
+        "en": "Il Cazar"
+      }
+    },
+    {
+      "id": 53,
+      "name": {
+        "ar": "إنرشيا إيجيبت",
+        "en": "Inertia Egypt"
+      }
+    },
+    {
+      "id": 54,
+      "name": {
+        "ar": "إتش إم إيه ديفيلوبمنتس",
+        "en": "Hma"
+      }
+    },
+    {
+      "id": 55,
+      "name": {
+        "ar": "ايوان ديفيلوبمنتس",
+        "en": "Iwan"
+      }
+    },
+    {
+      "id": 56,
+      "name": {
+        "ar": "جدير",
+        "en": "Jadeer"
+      }
+    },
+    {
+      "id": 57,
+      "name": {
+        "ar": "جدار",
+        "en": "Jdar"
+      }
+    },
+    {
+      "id": 58,
+      "name": {
+        "ar": "كارناك للتطوير العقاري",
+        "en": "Karnak Group"
+      }
+    },
+    {
+      "id": 59,
+      "name": {
+        "ar": "خالد صبري ديفيلوبمنتس",
+        "en": "Khaled Sabry"
+      }
+    },
+    {
+      "id": 60,
+      "name": {
+        "ar": "لا فيستا ديفيلوبمنتس",
+        "en": "La Vista"
+      }
+    },
+    {
+      "id": 62,
+      "name": {
+        "ar": "LMD",
+        "en": "LMD"
+      }
+    },
+    {
+      "id": 63,
+      "name": {
+        "ar": "لاسيرينا",
+        "en": "Lasirena"
+      }
+    },
+    {
+      "id": 64,
+      "name": {
+        "ar": "إم سكويرد",
+        "en": "M Squared"
+      }
+    },
+    {
+      "id": 65,
+      "name": {
+        "ar": "مباني إدريس",
+        "en": "Mabany Edris"
+      }
+    },
+    {
+      "id": 66,
+      "name": {
+        "ar": "مدار",
+        "en": "Madar"
+      }
+    },
+    {
+      "id": 67,
+      "name": {
+        "ar": "مدينة مصر",
+        "en": "Madinet Masr"
+      }
+    },
+    {
+      "id": 68,
+      "name": {
+        "ar": "مالفرن ديفيلوبمنتس",
+        "en": "Malvern"
+      }
+    },
+    {
+      "id": 69,
+      "name": {
+        "ar": "",
+        "en": "Manara"
+      }
+    },
+    {
+      "id": 70,
+      "name": {
+        "ar": "مراكز",
+        "en": "Marakez"
+      }
+    },
+    {
+      "id": 72,
+      "name": {
+        "ar": "مافن ديفيلوبمنتس",
+        "en": "Maven"
+      }
+    },
+    {
+      "id": 73,
+      "name": {
+        "ar": "ماكسيم إنفستمنت جروب",
+        "en": "Maxim Investment Group"
+      }
+    },
+    {
+      "id": 74,
+      "name": {
+        "ar": "معمار المرشدي",
+        "en": "Memaar Al Morshedy"
+      }
+    },
+    {
+      "id": 75,
+      "name": {
+        "ar": "مينا جروب",
+        "en": "Mena Group"
+      }
+    },
+    {
+      "id": 76,
+      "name": {
+        "ar": "مزيان",
+        "en": "Mezyan"
+      }
+    },
+    {
+      "id": 77,
+      "name": {
+        "ar": "إم جي ديفيلوبمنتس",
+        "en": "Mg"
+      }
+    },
+    {
+      "id": 79,
+      "name": {
+        "ar": "مصر إيطاليا للعقارات",
+        "en": "Misr Italia"
+      }
+    },
+    {
+      "id": 80,
+      "name": {
+        "ar": "مودون ديفيلوبمنتس",
+        "en": "Modon Developments"
+      }
+    },
+    {
+      "id": 81,
+      "name": {
+        "ar": "ماونتن فيو",
+        "en": "Mountain View"
+      }
+    },
+    {
+      "id": 82,
+      "name": {
+        "ar": "نايا للتطوير",
+        "en": "Naia"
+      }
+    },
+    {
+      "id": 83,
+      "name": {
+        "ar": "إن سي بي ديفيلوبمنتس",
+        "en": "Ncb"
+      }
+    },
+    {
+      "id": 84,
+      "name": {
+        "ar": "نيو جنيريشن ديفيلوبمنتس",
+        "en": "New Generation"
+      }
+    },
+    {
+      "id": 85,
+      "name": {
+        "ar": "نيو جيرسي ديفيلوبمنتس",
+        "en": "New Jersey"
+      }
+    },
+    {
+      "id": 86,
+      "name": {
+        "ar": "نيو بلان ديفيلوبمنتس",
+        "en": "New Plan"
+      }
+    },
+    {
+      "id": 88,
+      "name": {
+        "ar": "كونفوي للتطوير",
+        "en": "Convoy"
+      }
+    },
+    {
+      "id": 89,
+      "name": {
+        "ar": "نايل ديفيلوبمنتس",
+        "en": "Nile"
+      }
+    },
+    {
+      "id": 90,
+      "name": {
+        "ar": "نورث أفريقيا فور ريال إستيت إنفستمنت",
+        "en": "North Africa"
+      }
+    },
+    {
+      "id": 91,
+      "name": {
+        "ar": "نوفوس ستانزا",
+        "en": "Novus Stanza"
+      }
+    },
+    {
+      "id": 92,
+      "name": {
+        "ar": "أورا ديفيلوبرز إيجيبت",
+        "en": "Ora Egypt"
+      }
+    },
+    {
+      "id": 93,
+      "name": {
+        "ar": "أوربت ديفلوبمنتس",
+        "en": "Orbit"
+      }
+    },
+    {
+      "id": 94,
+      "name": {
+        "ar": "بالم هيلز ديفيلوبمنتس",
+        "en": "Palm Hills"
+      }
+    },
+    {
+      "id": 95,
+      "name": {
+        "ar": "Pavilion Development (NEOM)",
+        "en": "Pavilion"
+      }
+    },
+    {
+      "id": 96,
+      "name": {
+        "ar": "بيبۆل أند بليسز",
+        "en": "People And Places"
+      }
+    },
+    {
+      "id": 97,
+      "name": {
+        "ar": "بلازا جاردنز ديفيلوبمنتس",
+        "en": "Plaza Gardens"
+      }
+    },
+    {
+      "id": 98,
+      "name": {
+        "ar": "بي آر إي للتطوير",
+        "en": "Pre"
+      }
+    },
+    {
+      "id": 99,
+      "name": {
+        "ar": "بيراميدز ديفيلوبمنتس",
+        "en": "Pyramids"
+      }
+    },
+    {
+      "id": 100,
+      "name": {
+        "ar": "كيو ديفيلوبمنتس",
+        "en": "Q Developments"
+      }
+    },
+    {
+      "id": 101,
+      "name": {
+        "ar": "ريدي ديفيلوبمنت",
+        "en": "Reedy Group"
+      }
+    },
+    {
+      "id": 102,
+      "name": {
+        "ar": "Remco Group",
+        "en": "Remco"
+      }
+    },
+    {
+      "id": 103,
+      "name": {
+        "ar": "ريبورتاج إيجيبيت",
+        "en": "Reportage Egypt"
+      }
+    },
+    {
+      "id": 104,
+      "name": {
+        "ar": "ريزيدنس للتطوير",
+        "en": "Residence"
+      }
+    },
+    {
+      "id": 105,
+      "name": {
+        "ar": "ريتان هايتس",
+        "en": "Retan"
+      }
+    },
+    {
+      "id": 106,
+      "name": {
+        "ar": "رويا ديفيلوبمنتس",
+        "en": "Roya"
+      }
+    },
+    {
+      "id": 107,
+      "name": {
+        "ar": "رويال هومز ديفلوبمنتس - RHD",
+        "en": "Royal"
+      }
+    },
+    {
+      "id": 108,
+      "name": {
+        "ar": "",
+        "en": "Sag"
+      }
+    },
+    {
+      "id": 109,
+      "name": {
+        "ar": "سقاره للتطوير العقاري",
+        "en": "Sakkara Developments"
+      }
+    },
+    {
+      "id": 110,
+      "name": {
+        "ar": "سامكو هولدينج",
+        "en": "Samco"
+      }
+    },
+    {
+      "id": 111,
+      "name": {
+        "ar": "السعودية المصرية للتعمير (SED)",
+        "en": "Saudi Egyptian Developers (SED)"
+      }
+    },
+    {
+      "id": 112,
+      "name": {
+        "ar": "سيفورا للتطوير العقاري",
+        "en": "Sephora"
+      }
+    },
+    {
+      "id": 113,
+      "name": {
+        "ar": "سيراك ديفيلوبمنتس",
+        "en": "Serac"
+      }
+    },
+    {
+      "id": 114,
+      "name": {
+        "ar": "سكاي إيه دي ديفيلوبمنتس",
+        "en": "Sky Ad"
+      }
+    },
+    {
+      "id": 115,
+      "name": {
+        "ar": "سوديك",
+        "en": "SODIC"
+      }
+    },
+    {
+      "id": 116,
+      "name": {
+        "ar": "",
+        "en": "Srd"
+      }
+    },
+    {
+      "id": 117,
+      "name": {
+        "ar": "ستارلايت ديفلوبمنتس",
+        "en": "Starlight"
+      }
+    },
+    {
+      "id": 118,
+      "name": {
+        "ar": "ستايل هوم ريال إستيت ديفلوبمنت",
+        "en": "Style Home"
+      }
+    },
+    {
+      "id": 119,
+      "name": {
+        "ar": "تي بي كي",
+        "en": "Tbk"
+      }
+    },
+    {
+      "id": 120,
+      "name": {
+        "ar": "تعمير",
+        "en": "Tameer"
+      }
+    },
+    {
+      "id": 121,
+      "name": {
+        "ar": "تطوير مصر",
+        "en": "Tatweer Misr"
+      }
+    },
+    {
+      "id": 123,
+      "name": {
+        "ar": "ذامارك",
+        "en": "The Marq"
+      }
+    },
+    {
+      "id": 124,
+      "name": {
+        "ar": "ذاواتر واي ديفيلوبمنتس",
+        "en": "The Waterway"
+      }
+    },
+    {
+      "id": 125,
+      "name": {
+        "ar": "تايمز للتطوير",
+        "en": "Times"
+      }
+    },
+    {
+      "id": 126,
+      "name": {
+        "ar": "تاون رايترز",
+        "en": "Town Writers"
+      }
+    },
+    {
+      "id": 127,
+      "name": {
+        "ar": "يونايتد ريل إستيت ديفيلوبمنتس",
+        "en": "United real estate development"
+      }
+    },
+    {
+      "id": 128,
+      "name": {
+        "ar": "أبويد",
+        "en": "Upwyde"
+      }
+    },
+    {
+      "id": 129,
+      "name": {
+        "ar": "أربنلاينز",
+        "en": "Urbnlanes"
+      }
+    },
+    {
+      "id": 130,
+      "name": {
+        "ar": "فانتج ديفلوكمنتس",
+        "en": "Vantage"
+      }
+    },
+    {
+      "id": 131,
+      "name": {
+        "ar": "فيرونا شركة للتطوير العقاري",
+        "en": "Verona"
+      }
+    },
+    {
+      "id": 132,
+      "name": {
+        "ar": "وادي دجلة ديفيلوبمنتس",
+        "en": "Wadi Degla"
+      }
+    },
+    {
+      "id": 133,
+      "name": {
+        "ar": "كريد ديفيلوبمنتس",
+        "en": "Cred"
+      }
+    },
+    {
+      "id": 134,
+      "name": {
+        "ar": "",
+        "en": "Ted"
+      }
+    },
+    {
+      "id": 135,
+      "name": {
+        "ar": "كورنرستون ديفيلوبمنت",
+        "en": "Cornerstone"
+      }
+    },
+    {
+      "id": 136,
+      "name": {
+        "ar": "مارجنز ديفلوبمنتس",
+        "en": "Margins"
+      }
+    },
+    {
+      "id": 137,
+      "name": {
+        "ar": "إل تايبي ديفيلوبمنتس",
+        "en": "El Tayebi"
+      }
+    },
+    {
+      "id": 138,
+      "name": {
+        "ar": "عقار مصر ديفيلوبمنتس",
+        "en": "Aqar Masr"
+      }
+    },
+    {
+      "id": 139,
+      "name": {
+        "ar": "تي إ ال دي - ذا لاند ديفيلوبرز",
+        "en": "The Land (TLD)"
+      }
+    },
+    {
+      "id": 140,
+      "name": {
+        "ar": "صفوة أوربان للتطوير",
+        "en": "Safwa Urban"
+      }
+    },
+    {
+      "id": 141,
+      "name": {
+        "ar": "جيتس ديفيلوبمنتس",
+        "en": "Gates"
+      }
+    },
+    {
+      "id": 142,
+      "name": {
+        "ar": "تاج مصر للتطوير العقاري",
+        "en": "Taj Misr Developments"
+      }
+    },
+    {
+      "id": 143,
+      "name": {
+        "ar": "كابيتال إيليت ديفيلوبمنتس",
+        "en": "Capital Elite"
+      }
+    },
+    {
+      "id": 144,
+      "name": {
+        "ar": "صروح ديفلوبمنتس",
+        "en": "Sorouh"
+      }
+    },
+    {
+      "id": 145,
+      "name": {
+        "ar": "فور سيزونس جروب",
+        "en": "Four Season Group"
+      }
+    },
+    {
+      "id": 147,
+      "name": {
+        "ar": "آر إف سي أو ديفيلوبمنت",
+        "en": "Rfco"
+      }
+    },
+    {
+      "id": 148,
+      "name": {
+        "ar": "برايم ديفلوبمنتس",
+        "en": "Prime"
+      }
+    },
+    {
+      "id": 149,
+      "name": {
+        "ar": "",
+        "en": "Oud"
+      }
+    },
+    {
+      "id": 150,
+      "name": {
+        "ar": "كابيتال لينك ديفلوبمنتس",
+        "en": "Capital Link"
+      }
+    },
+    {
+      "id": 151,
+      "name": {
+        "ar": "",
+        "en": "Laverde"
+      }
+    },
+    {
+      "id": 152,
+      "name": {
+        "ar": "ماك ديفلوبمنت",
+        "en": "Mak"
+      }
+    },
+    {
+      "id": 153,
+      "name": {
+        "ar": "دبي ديفلوبمنتس",
+        "en": "Dubai Misr"
+      }
+    },
+    {
+      "id": 154,
+      "name": {
+        "ar": "مارديف",
+        "en": "Mardev"
+      }
+    },
+    {
+      "id": 155,
+      "name": {
+        "ar": "إيدجستون",
+        "en": "Edgestone"
+      }
+    },
+    {
+      "id": 156,
+      "name": {
+        "ar": "إيدج هولدنج",
+        "en": "Edge Holding"
+      }
+    },
+    {
+      "id": 157,
+      "name": {
+        "ar": "",
+        "en": "Amg"
+      }
+    },
+    {
+      "id": 159,
+      "name": {
+        "ar": "إم بي جي ديفلوبمنتس",
+        "en": "Mbg"
+      }
+    },
+    {
+      "id": 160,
+      "name": {
+        "ar": "راماتان",
+        "en": "Ramatan"
+      }
+    },
+    {
+      "id": 161,
+      "name": {
+        "ar": "راديكس ديفيلوبمنت",
+        "en": "Radix"
+      }
+    },
+    {
+      "id": 162,
+      "name": {
+        "ar": "ألتامير أرابيان",
+        "en": "Altameer Arabian"
+      }
+    },
+    {
+      "id": 163,
+      "name": {
+        "ar": "جولدِن هاوس فور ريال إستيت",
+        "en": "Golden House"
+      }
+    },
+    {
+      "id": 164,
+      "name": {
+        "ar": "أكام ديفيلوبمنتس",
+        "en": "Akam"
+      }
+    },
+    {
+      "id": 165,
+      "name": {
+        "ar": "ستاو ديفيلوبمنتس",
+        "en": "Stau"
+      }
+    },
+    {
+      "id": 166,
+      "name": {
+        "ar": "ساك ديفيلوبمنتس",
+        "en": "Sak"
+      }
+    },
+    {
+      "id": 167,
+      "name": {
+        "ar": "يو سي ديفيلوبمنتس",
+        "en": "Uc"
+      }
+    },
+    {
+      "id": 168,
+      "name": {
+        "ar": "ماستر جروب",
+        "en": "Master"
+      }
+    },
+    {
+      "id": 169,
+      "name": {
+        "ar": "إي جي ماستر",
+        "en": "Eg Master"
+      }
+    },
+    {
+      "id": 170,
+      "name": {
+        "ar": "ليفنج ياردز",
+        "en": "Living Yards"
+      }
+    },
+    {
+      "id": 171,
+      "name": {
+        "ar": "سمارت فيو",
+        "en": "Smart View"
+      }
+    },
+    {
+      "id": 172,
+      "name": {
+        "ar": "كونتراك",
+        "en": "Qontrac"
+      }
+    },
+    {
+      "id": 173,
+      "name": {
+        "ar": "إعمار أليكس للتطوير",
+        "en": "Emaar Alex"
+      }
+    },
+    {
+      "id": 175,
+      "name": {
+        "ar": "كابيتال هيلز ديفيلوبمنتس",
+        "en": "Capital Hills"
+      }
+    },
+    {
+      "id": 176,
+      "name": {
+        "ar": "",
+        "en": "Havana"
+      }
+    },
+    {
+      "id": 178,
+      "name": {
+        "ar": "T Developments",
+        "en": "T Developments"
+      }
+    },
+    {
+      "id": 181,
+      "name": {
+        "ar": "",
+        "en": "El-gabry"
+      }
+    },
+    {
+      "id": 182,
+      "name": {
+        "ar": "أركان بالم",
+        "en": "Arkan Palm Developments"
+      }
+    },
+    {
+      "id": 183,
+      "name": {
+        "ar": "فيرست جروب",
+        "en": "First Group"
+      }
+    },
+    {
+      "id": 184,
+      "name": {
+        "ar": "",
+        "en": "El Khalifa Group"
+      }
+    },
+    {
+      "id": 185,
+      "name": {
+        "ar": "",
+        "en": "Beyond"
+      }
+    },
+    {
+      "id": 186,
+      "name": {
+        "ar": "زايا ديفلوبمنتس",
+        "en": "Zaya"
+      }
+    },
+    {
+      "id": 188,
+      "name": {
+        "ar": "",
+        "en": "Concrete (west)"
+      }
+    },
+    {
+      "id": 190,
+      "name": {
+        "ar": "كايرو كابيتال ديفيلوبمنتس",
+        "en": "Cairo Capital"
+      }
+    },
+    {
+      "id": 191,
+      "name": {
+        "ar": "إل أتال هولدينج",
+        "en": "El Attal"
+      }
+    },
+    {
+      "id": 193,
+      "name": {
+        "ar": "إيفرست فيو",
+        "en": "Everest View"
+      }
+    },
+    {
+      "id": 194,
+      "name": {
+        "ar": "سكن",
+        "en": "Sakan"
+      }
+    },
+    {
+      "id": 195,
+      "name": {
+        "ar": "",
+        "en": "Namya West"
+      }
+    },
+    {
+      "id": 196,
+      "name": {
+        "ar": "ميلي",
+        "en": "Melee"
+      }
+    },
+    {
+      "id": 197,
+      "name": {
+        "ar": "أوراسكوم للتنمية مصر",
+        "en": "Orascom Development Egypt (ODE)"
+      }
+    },
+    {
+      "id": 198,
+      "name": {
+        "ar": "إي في آي دي إيجيبت ديفيلوبمنتس",
+        "en": "Efid Egypt"
+      }
+    },
+    {
+      "id": 199,
+      "name": {
+        "ar": "ويست واي ديفيلوبمنتس",
+        "en": "West Way"
+      }
+    },
+    {
+      "id": 200,
+      "name": {
+        "ar": "إي بي دي ديفيلوبمنتس",
+        "en": "Epd"
+      }
+    },
+    {
+      "id": 201,
+      "name": {
+        "ar": "سوليمار للتطوير العقاري",
+        "en": "Solimar"
+      }
+    },
+    {
+      "id": 202,
+      "name": {
+        "ar": "الشركة الثلاثية للإعمار والمقاولات",
+        "en": "Al Tholathea for Construction & Development"
+      }
+    },
+    {
+      "id": 203,
+      "name": {
+        "ar": "جميرا مصر",
+        "en": "Jumeirah"
+      }
+    },
+    {
+      "id": 204,
+      "name": {
+        "ar": "دونز ديفيلوبمنتس",
+        "en": "Dunes"
+      }
+    },
+    {
+      "id": 205,
+      "name": {
+        "ar": "",
+        "en": "Dominick"
+      }
+    },
+    {
+      "id": 207,
+      "name": {
+        "ar": "بالمير ديفيلوبمنتس",
+        "en": "Palmier"
+      }
+    },
+    {
+      "id": 208,
+      "name": {
+        "ar": "زد جي ديفيلوبمنتس",
+        "en": "Zg"
+      }
+    },
+    {
+      "id": 209,
+      "name": {
+        "ar": "مناج للتطوير العقاري",
+        "en": "Manaj"
+      }
+    },
+    {
+      "id": 210,
+      "name": {
+        "ar": "بليدج ديفلوبمنت",
+        "en": "Pledge"
+      }
+    },
+    {
+      "id": 211,
+      "name": {
+        "ar": "تميز",
+        "en": "Tamayoz"
+      }
+    },
+    {
+      "id": 212,
+      "name": {
+        "ar": "ال بارون ديفيلوبمنتس",
+        "en": "Baron"
+      }
+    },
+    {
+      "id": 213,
+      "name": {
+        "ar": "ذا آرك ديفيلوبمنت",
+        "en": "The Ark"
+      }
+    },
+    {
+      "id": 214,
+      "name": {
+        "ar": "سيف جروب",
+        "en": "Seif"
+      }
+    },
+    {
+      "id": 215,
+      "name": {
+        "ar": "كازانوفا للتطوير العقاري",
+        "en": "Casanova"
+      }
+    },
+    {
+      "id": 216,
+      "name": {
+        "ar": "لاين ديفيلوبمنتس",
+        "en": "Line"
+      }
+    },
+    {
+      "id": 217,
+      "name": {
+        "ar": "كود فور ريال إستيت",
+        "en": "Code"
+      }
+    },
+    {
+      "id": 218,
+      "name": {
+        "ar": "سيمفوني للتطوير",
+        "en": "Symphony"
+      }
+    },
+    {
+      "id": 219,
+      "name": {
+        "ar": "نيو إيفنت ديفيلوبمنتس",
+        "en": "New Event"
+      }
+    },
+    {
+      "id": 220,
+      "name": {
+        "ar": "",
+        "en": "The Lakeview"
+      }
+    },
+    {
+      "id": 222,
+      "name": {
+        "ar": "ميركون ديفيلوبمنتس",
+        "en": "Mercon"
+      }
+    },
+    {
+      "id": 223,
+      "name": {
+        "ar": "إيدن جروب",
+        "en": "Eden group"
+      }
+    },
+    {
+      "id": 224,
+      "name": {
+        "ar": "سومو ديفلوبمنتس",
+        "en": "Somow"
+      }
+    },
+    {
+      "id": 225,
+      "name": {
+        "ar": "كابتن ديفلوبمنتس",
+        "en": "Captain"
+      }
+    },
+    {
+      "id": 226,
+      "name": {
+        "ar": "إيجلز للتطوير العقاري",
+        "en": "Eagles"
+      }
+    },
+    {
+      "id": 227,
+      "name": {
+        "ar": "",
+        "en": "Jd"
+      }
+    },
+    {
+      "id": 228,
+      "name": {
+        "ar": "",
+        "en": "Al-mustafa"
+      }
+    },
+    {
+      "id": 229,
+      "name": {
+        "ar": "",
+        "en": "Tahiti"
+      }
+    },
+    {
+      "id": 231,
+      "name": {
+        "ar": "",
+        "en": "Emtelak"
+      }
+    },
+    {
+      "id": 233,
+      "name": {
+        "ar": "ثراء للتطوير",
+        "en": "Tharaa"
+      }
+    },
+    {
+      "id": 234,
+      "name": {
+        "ar": "الراشد ديفيلوبمنتس",
+        "en": "Al Rashed"
+      }
+    },
+    {
+      "id": 235,
+      "name": {
+        "ar": "المنارة للتطوير",
+        "en": "Elmanara"
+      }
+    },
+    {
+      "id": 236,
+      "name": {
+        "ar": "مناصات للتطوير",
+        "en": "Menassat"
+      }
+    },
+    {
+      "id": 237,
+      "name": {
+        "ar": "كونكريت ديفيلوبمنتس",
+        "en": "Concrete"
+      }
+    },
+    {
+      "id": 239,
+      "name": {
+        "ar": "ويست إند",
+        "en": "West End"
+      }
+    },
+    {
+      "id": 240,
+      "name": {
+        "ar": "إيه إم كابيتال ديفيلوبمنتس",
+        "en": "Am Capital"
+      }
+    },
+    {
+      "id": 241,
+      "name": {
+        "ar": "ريتال ديفيلوبمنتس",
+        "en": "Retal"
+      }
+    },
+    {
+      "id": 242,
+      "name": {
+        "ar": "كونتكت ديفيلوبمنتس",
+        "en": "Contact"
+      }
+    },
+    {
+      "id": 243,
+      "name": {
+        "ar": "سنترادا",
+        "en": "Centrada"
+      }
+    },
+    {
+      "id": 244,
+      "name": {
+        "ar": "بريمير جروب",
+        "en": "Premier"
+      }
+    },
+    {
+      "id": 245,
+      "name": {
+        "ar": "دوجا ديفلوبمنتس",
+        "en": "Doja"
+      }
+    },
+    {
+      "id": 246,
+      "name": {
+        "ar": "رويال هومز ديفلوبمنتس - RHD",
+        "en": "Royal Homes"
+      }
+    },
+    {
+      "id": 247,
+      "name": {
+        "ar": "",
+        "en": "La Maison"
+      }
+    },
+    {
+      "id": 248,
+      "name": {
+        "ar": "بريكستون ديفيلوبمنتس",
+        "en": "Brixton"
+      }
+    },
+    {
+      "id": 249,
+      "name": {
+        "ar": "",
+        "en": "Tg developments"
+      }
+    },
+    {
+      "id": 251,
+      "name": {
+        "ar": "سلام بروبرتيز",
+        "en": "Salam Properties"
+      }
+    },
+    {
+      "id": 252,
+      "name": {
+        "ar": "ريمال ديفيلوبمنتس",
+        "en": "Remal"
+      }
+    },
+    {
+      "id": 253,
+      "name": {
+        "ar": "إيميرالد ديفيلوبمنتس",
+        "en": "Emerald"
+      }
+    },
+    {
+      "id": 254,
+      "name": {
+        "ar": "هارفا ديفلوبمنتس",
+        "en": "Harva"
+      }
+    },
+    {
+      "id": 256,
+      "name": {
+        "ar": "تيسلا",
+        "en": "Tesla"
+      }
+    },
+    {
+      "id": 258,
+      "name": {
+        "ar": "أبتاون أكتوبر ديفلوبمنتس",
+        "en": "Uptown October"
+      }
+    },
+    {
+      "id": 259,
+      "name": {
+        "ar": "إكس إيستيت ديفيلوبمنتس",
+        "en": "X Estate"
+      }
+    },
+    {
+      "id": 260,
+      "name": {
+        "ar": "ال ناصر ديفيلوبمنتس",
+        "en": "Al Naser"
+      }
+    },
+    {
+      "id": 261,
+      "name": {
+        "ar": "",
+        "en": "Albostany"
+      }
+    },
+    {
+      "id": 262,
+      "name": {
+        "ar": "أنكور للتطوير العقاري",
+        "en": "Anchor"
+      }
+    },
+    {
+      "id": 263,
+      "name": {
+        "ar": "",
+        "en": "Archplan"
+      }
+    },
+    {
+      "id": 264,
+      "name": {
+        "ar": "أريفا ديفيلوبمنت",
+        "en": "Areva"
+      }
+    },
+    {
+      "id": 265,
+      "name": {
+        "ar": "أرقى ديفلوبمنت جروب",
+        "en": "Arqa"
+      }
+    },
+    {
+      "id": 266,
+      "name": {
+        "ar": "أركس للتطوير",
+        "en": "Arx"
+      }
+    },
+    {
+      "id": 267,
+      "name": {
+        "ar": "سي سي آر ديفيلوبمنتس",
+        "en": "Ccr"
+      }
+    },
+    {
+      "id": 268,
+      "name": {
+        "ar": "تشانيل لوكيشنز ديفلوبمنتس",
+        "en": "Channel Locations"
+      }
+    },
+    {
+      "id": 269,
+      "name": {
+        "ar": "إن تي جي للتطوير العقاري",
+        "en": "Ntg"
+      }
+    },
+    {
+      "id": 270,
+      "name": {
+        "ar": "دولمن ديفلوبمنتس",
+        "en": "Dolmen"
+      }
+    },
+    {
+      "id": 271,
+      "name": {
+        "ar": "إلوروبا ديفيلوبمنتس",
+        "en": "Eloruba"
+      }
+    },
+    {
+      "id": 272,
+      "name": {
+        "ar": "عنوان ديفيلوبمنتس",
+        "en": "Enwan"
+      }
+    },
+    {
+      "id": 273,
+      "name": {
+        "ar": "Everest Mohamed & Mounir",
+        "en": "Everest Mohamed & Mounir"
+      }
+    },
+    {
+      "id": 275,
+      "name": {
+        "ar": "جولدن تاون ديفيلوبمنت",
+        "en": "Golden Town"
+      }
+    },
+    {
+      "id": 276,
+      "name": {
+        "ar": "عليوه جروب",
+        "en": "Eliwah Group"
+      }
+    },
+    {
+      "id": 277,
+      "name": {
+        "ar": "جذور",
+        "en": "Juzur"
+      }
+    },
+    {
+      "id": 278,
+      "name": {
+        "ar": "ماينلاندز ديفيلوبمنت",
+        "en": "Mainlands"
+      }
+    },
+    {
+      "id": 279,
+      "name": {
+        "ar": "مقام مصر",
+        "en": "Maqam Misr"
+      }
+    },
+    {
+      "id": 280,
+      "name": {
+        "ar": "نخيل للتطوير العقاري",
+        "en": "Nakheel"
+      }
+    },
+    {
+      "id": 281,
+      "name": {
+        "ar": "آر إي ديفلوبمنتس",
+        "en": "Re"
+      }
+    },
+    {
+      "id": 282,
+      "name": {
+        "ar": "",
+        "en": "Sense"
+      }
+    },
+    {
+      "id": 283,
+      "name": {
+        "ar": "سكاي واي ديفلوبمنت",
+        "en": "Skyway"
+      }
+    },
+    {
+      "id": 285,
+      "name": {
+        "ar": "ريدمايندز ديفيلوبمنتس",
+        "en": "Redminds"
+      }
+    },
+    {
+      "id": 286,
+      "name": {
+        "ar": "ويلث هولدينج",
+        "en": "Wealth Holding"
+      }
+    },
+    {
+      "id": 287,
+      "name": {
+        "ar": "راين ديفيلوبمنتس",
+        "en": "Rayn Developments"
+      }
+    },
+    {
+      "id": 288,
+      "name": {
+        "ar": "مزايا للتطوير العقاري",
+        "en": "Mazaya"
+      }
+    },
+    {
+      "id": 289,
+      "name": {
+        "ar": "النحال",
+        "en": "El Nahal Development"
+      }
+    },
+    {
+      "id": 290,
+      "name": {
+        "ar": "ريدكون بروبرتيز",
+        "en": "Redcon"
+      }
+    },
+    {
+      "id": 291,
+      "name": {
+        "ar": "ريجان للتطوير",
+        "en": "Rejan"
+      }
+    },
+    {
+      "id": 292,
+      "name": {
+        "ar": "آر جي دي ديفيلوبمنتس",
+        "en": "Rgd"
+      }
+    },
+    {
+      "id": 293,
+      "name": {
+        "ar": "ركاز العقارية",
+        "en": "Rikaz"
+      }
+    },
+    {
+      "id": 294,
+      "name": {
+        "ar": "سكوب ديفيلوبمنتس",
+        "en": "Scope"
+      }
+    },
+    {
+      "id": 295,
+      "name": {
+        "ar": "",
+        "en": "Makeplace."
+      }
+    },
+    {
+      "id": 296,
+      "name": {
+        "ar": "أوربان إيدج",
+        "en": "Urban Edge"
+      }
+    },
+    {
+      "id": 297,
+      "name": {
+        "ar": "ياسر عبد الله ديفيلوبمنتس",
+        "en": "Yasser Abdallah"
+      }
+    },
+    {
+      "id": 298,
+      "name": {
+        "ar": "آر إن إيه ديفيلوبمنتس",
+        "en": "Rna"
+      }
+    },
+    {
+      "id": 301,
+      "name": {
+        "ar": "وارين للتطوير العقاري",
+        "en": "Waren"
+      }
+    },
+    {
+      "id": 302,
+      "name": {
+        "ar": "ريو ريال إستيت ديفيلوبمنت",
+        "en": "Rio"
+      }
+    },
+    {
+      "id": 303,
+      "name": {
+        "ar": "",
+        "en": "Rwabet"
+      }
+    },
+    {
+      "id": 304,
+      "name": {
+        "ar": "بروق ديفلوبمنتس",
+        "en": "Brouq"
+      }
+    },
+    {
+      "id": 305,
+      "name": {
+        "ar": "إمباير ستيت للتطوير العمراني",
+        "en": "Empire State"
+      }
+    },
+    {
+      "id": 307,
+      "name": {
+        "ar": "جولدن فيو ديفلوكمنتس",
+        "en": "Golden View"
+      }
+    },
+    {
+      "id": 308,
+      "name": {
+        "ar": "إيفوريا جروب",
+        "en": "Euphoria"
+      }
+    },
+    {
+      "id": 309,
+      "name": {
+        "ar": "نجمة بروبرتيز",
+        "en": "Najma"
+      }
+    },
+    {
+      "id": 310,
+      "name": {
+        "ar": "فاليو ديفلوبمنتس",
+        "en": "Value"
+      }
+    },
+    {
+      "id": 311,
+      "name": {
+        "ar": "كاتاليست ديفيلوبمنتس",
+        "en": "Catalyst"
+      }
+    },
+    {
+      "id": 312,
+      "name": {
+        "ar": "سبيريت للتطوير العقاري",
+        "en": "Spirit"
+      }
+    },
+    {
+      "id": 313,
+      "name": {
+        "ar": "",
+        "en": "Hpd"
+      }
+    },
+    {
+      "id": 314,
+      "name": {
+        "ar": "أرابيا فور هاوسينج أند ديفيلوبمنت",
+        "en": "Arabia For Housing&development"
+      }
+    },
+    {
+      "id": 315,
+      "name": {
+        "ar": "ماركي للتطوير",
+        "en": "Marquee"
+      }
+    },
+    {
+      "id": 317,
+      "name": {
+        "ar": "زادة ديفيلوبمنتس",
+        "en": "Zada"
+      }
+    },
+    {
+      "id": 318,
+      "name": {
+        "ar": "زين للتطوير",
+        "en": "Zein"
+      }
+    },
+    {
+      "id": 319,
+      "name": {
+        "ar": "قنديل جروب",
+        "en": "Kandeel Group"
+      }
+    },
+    {
+      "id": 320,
+      "name": {
+        "ar": "بي تي سي ريال إستيت ديفيلوبمنت",
+        "en": "Ptc"
+      }
+    },
+    {
+      "id": 321,
+      "name": {
+        "ar": "توليدو ديفيلوبمنتس",
+        "en": "Toledo"
+      }
+    },
+    {
+      "id": 322,
+      "name": {
+        "ar": "الرباط بروبرتيز",
+        "en": "Alrabat"
+      }
+    },
+    {
+      "id": 323,
+      "name": {
+        "ar": "",
+        "en": "Ma`alem"
+      }
+    },
+    {
+      "id": 325,
+      "name": {
+        "ar": "إم أر إس للتطوير العقاري",
+        "en": "Mrs"
+      }
+    },
+    {
+      "id": 326,
+      "name": {
+        "ar": "",
+        "en": "Rsd"
+      }
+    },
+    {
+      "id": 327,
+      "name": {
+        "ar": "",
+        "en": "Mobco"
+      }
+    },
+    {
+      "id": 328,
+      "name": {
+        "ar": "ماس للتطويرات",
+        "en": "Mass"
+      }
+    },
+    {
+      "id": 329,
+      "name": {
+        "ar": "هوم جروب",
+        "en": "Home Group"
+      }
+    },
+    {
+      "id": 330,
+      "name": {
+        "ar": "ابتكار للتطوير العقاري",
+        "en": "Ibtkar"
+      }
+    },
+    {
+      "id": 331,
+      "name": {
+        "ar": "سمارت جروب هولدينج",
+        "en": "Smart Group Holdings"
+      }
+    },
+    {
+      "id": 332,
+      "name": {
+        "ar": "ماين ماركس",
+        "en": "Main Marks"
+      }
+    },
+    {
+      "id": 333,
+      "name": {
+        "ar": "",
+        "en": "Amazon"
+      }
+    },
+    {
+      "id": 334,
+      "name": {
+        "ar": "بابيلون للتطوير العمراني",
+        "en": "Babylon Urban"
+      }
+    },
+    {
+      "id": 335,
+      "name": {
+        "ar": "زيتون",
+        "en": "Zaytoun"
+      }
+    },
+    {
+      "id": 336,
+      "name": {
+        "ar": "فاي ديفيلوبمنتس",
+        "en": "Vai"
+      }
+    },
+    {
+      "id": 337,
+      "name": {
+        "ar": "مجموعة ديلز للاستثمار (DIG)",
+        "en": "Deals Investment Group (DIG)"
+      }
+    },
+    {
+      "id": 338,
+      "name": {
+        "ar": "إس في ديفيلوبمنتس",
+        "en": "Sv Developments"
+      }
+    },
+    {
+      "id": 339,
+      "name": {
+        "ar": "في ديفيلوبمنتس",
+        "en": "V Developments"
+      }
+    },
+    {
+      "id": 340,
+      "name": {
+        "ar": "",
+        "en": "Phd"
+      }
+    },
+    {
+      "id": 341,
+      "name": {
+        "ar": "موداد بروبيرتيز",
+        "en": "Modad"
+      }
+    },
+    {
+      "id": 342,
+      "name": {
+        "ar": "Magna",
+        "en": "Magna"
+      }
+    },
+    {
+      "id": 343,
+      "name": {
+        "ar": "إل عز ديفيلوبمنتس",
+        "en": "El Ezz"
+      }
+    },
+    {
+      "id": 344,
+      "name": {
+        "ar": "لاريز ديفلوبمنتس",
+        "en": "Larz"
+      }
+    },
+    {
+      "id": 345,
+      "name": {
+        "ar": "إنفستويل إيجيبت",
+        "en": "Investwell Egypt"
+      }
+    },
+    {
+      "id": 346,
+      "name": {
+        "ar": "إيجيبتشن ديفلوبيرز",
+        "en": "Egyptian Developers"
+      }
+    },
+    {
+      "id": 347,
+      "name": {
+        "ar": "إي جي تاورز",
+        "en": "Eg Towers"
+      }
+    },
+    {
+      "id": 349,
+      "name": {
+        "ar": "هوم تاون للتطوير العقاري",
+        "en": "Hometown"
+      }
+    },
+    {
+      "id": 350,
+      "name": {
+        "ar": "أوج للتطوير",
+        "en": "Aog"
+      }
+    },
+    {
+      "id": 351,
+      "name": {
+        "ar": "مكي للتطوير العقاري",
+        "en": "Mekky"
+      }
+    },
+    {
+      "id": 352,
+      "name": {
+        "ar": "إنماء",
+        "en": "Enmaa"
+      }
+    },
+    {
+      "id": 353,
+      "name": {
+        "ar": "باراجون",
+        "en": "Paragon"
+      }
+    },
+    {
+      "id": 354,
+      "name": {
+        "ar": "أواجيك للتطوير العقاري",
+        "en": "Owagik Development"
+      }
+    },
+    {
+      "id": 355,
+      "name": {
+        "ar": "بيزنس باي للتطوير العقاري",
+        "en": "Business Bay"
+      }
+    },
+    {
+      "id": 357,
+      "name": {
+        "ar": "وايت إيجل ديفيلوبمنت",
+        "en": "White Eagle"
+      }
+    },
+    {
+      "id": 358,
+      "name": {
+        "ar": "كليك ديفيلوبمنتس",
+        "en": "Kleek"
+      }
+    },
+    {
+      "id": 359,
+      "name": {
+        "ar": "كالتشر للتطوير العقاري",
+        "en": "Kulture"
+      }
+    },
+    {
+      "id": 360,
+      "name": {
+        "ar": "سياك ديفيلوبمنتس",
+        "en": "Siac"
+      }
+    },
+    {
+      "id": 361,
+      "name": {
+        "ar": "ماي هوم",
+        "en": "My Home"
+      }
+    },
+    {
+      "id": 362,
+      "name": {
+        "ar": "سيفيليا ديفيلوبمنتس",
+        "en": "Civilia"
+      }
+    },
+    {
+      "id": 363,
+      "name": {
+        "ar": "إيه دي ديفلوبمنتس",
+        "en": "AD Developments"
+      }
+    },
+    {
+      "id": 364,
+      "name": {
+        "ar": "أرتال",
+        "en": "Artal"
+      }
+    },
+    {
+      "id": 365,
+      "name": {
+        "ar": "نيج ديفيلوبمنت",
+        "en": "Nig"
+      }
+    },
+    {
+      "id": 368,
+      "name": {
+        "ar": "جواد ديفلوبمنتس",
+        "en": "Jawad"
+      }
+    },
+    {
+      "id": 369,
+      "name": {
+        "ar": "إعماركم جروب",
+        "en": "Emarcom Group"
+      }
+    },
+    {
+      "id": 370,
+      "name": {
+        "ar": "دومينار",
+        "en": "Dominar"
+      }
+    },
+    {
+      "id": 371,
+      "name": {
+        "ar": "الاماكن ديفلوبمنتس",
+        "en": "Al Amaken​ Developments"
+      }
+    },
+    {
+      "id": 372,
+      "name": {
+        "ar": "",
+        "en": "Wealth+"
+      }
+    },
+    {
+      "id": 373,
+      "name": {
+        "ar": "سكويرز ديفيلوبمنتس",
+        "en": "Squares"
+      }
+    },
+    {
+      "id": 374,
+      "name": {
+        "ar": "",
+        "en": "Vow"
+      }
+    },
+    {
+      "id": 375,
+      "name": {
+        "ar": "إيلاف ديفيلوبمنتس",
+        "en": "Elaf"
+      }
+    },
+    {
+      "id": 376,
+      "name": {
+        "ar": "الخليج",
+        "en": "Al Khalij"
+      }
+    },
+    {
+      "id": 377,
+      "name": {
+        "ar": "كي ديفيلوبمنتس",
+        "en": "K Developments"
+      }
+    },
+    {
+      "id": 378,
+      "name": {
+        "ar": "ارث",
+        "en": "Earth"
+      }
+    },
+    {
+      "id": 380,
+      "name": {
+        "ar": "جولدن بيلرز",
+        "en": "Golden Pillars"
+      }
+    },
+    {
+      "id": 381,
+      "name": {
+        "ar": "ريجينسي أوربان ديفيلوبمنتس",
+        "en": "Regency Urban"
+      }
+    },
+    {
+      "id": 382,
+      "name": {
+        "ar": "جورا ديفيلوبمنتس",
+        "en": "Jora"
+      }
+    },
+    {
+      "id": 383,
+      "name": {
+        "ar": "",
+        "en": "Arabisk"
+      }
+    },
+    {
+      "id": 385,
+      "name": {
+        "ar": "البروج مصر",
+        "en": "Al Borouj Misr"
+      }
+    },
+    {
+      "id": 386,
+      "name": {
+        "ar": "فاوندرز",
+        "en": "Founders"
+      }
+    },
+    {
+      "id": 387,
+      "name": {
+        "ar": "جيديكو ديفيلوبمنتس",
+        "en": "Gedico"
+      }
+    },
+    {
+      "id": 388,
+      "name": {
+        "ar": "هاي آرت",
+        "en": "High Art"
+      }
+    },
+    {
+      "id": 389,
+      "name": {
+        "ar": "",
+        "en": "A Plus"
+      }
+    },
+    {
+      "id": 390,
+      "name": {
+        "ar": "درِيم هيلز",
+        "en": "Dream Hills"
+      }
+    },
+    {
+      "id": 392,
+      "name": {
+        "ar": "كونستركتا",
+        "en": "Constructa"
+      }
+    },
+    {
+      "id": 393,
+      "name": {
+        "ar": "تورك ديفلوبمنتس",
+        "en": "Torec"
+      }
+    },
+    {
+      "id": 394,
+      "name": {
+        "ar": "يو إي للتطوير العقاري",
+        "en": "Ue"
+      }
+    },
+    {
+      "id": 395,
+      "name": {
+        "ar": "فريمو ديفيلوبمنتس",
+        "en": "Frimo"
+      }
+    },
+    {
+      "id": 396,
+      "name": {
+        "ar": "",
+        "en": "Dana"
+      }
+    },
+    {
+      "id": 398,
+      "name": {
+        "ar": "",
+        "en": "Emerald West"
+      }
+    },
+    {
+      "id": 399,
+      "name": {
+        "ar": "",
+        "en": "Verona West"
+      }
+    },
+    {
+      "id": 400,
+      "name": {
+        "ar": "ال ميراج ديفلوبمنتس",
+        "en": "Al Mirage"
+      }
+    },
+    {
+      "id": 401,
+      "name": {
+        "ar": "هامات",
+        "en": "Hamat"
+      }
+    },
+    {
+      "id": 402,
+      "name": {
+        "ar": "",
+        "en": "Mint Ahly Sabbour"
+      }
+    },
+    {
+      "id": 403,
+      "name": {
+        "ar": "",
+        "en": "Slvr"
+      }
+    },
+    {
+      "id": 404,
+      "name": {
+        "ar": "مرسى باغوش",
+        "en": "Marsa Baghush"
+      }
+    },
+    {
+      "id": 405,
+      "name": {
+        "ar": "",
+        "en": "Rud"
+      }
+    },
+    {
+      "id": 406,
+      "name": {
+        "ar": "أسبكت ديفيلوبمنتس",
+        "en": "Aspect"
+      }
+    },
+    {
+      "id": 407,
+      "name": {
+        "ar": "فويا ديفيلوبمنت",
+        "en": "Voya"
+      }
+    },
+    {
+      "id": 408,
+      "name": {
+        "ar": "أجاد",
+        "en": "Ajad"
+      }
+    },
+    {
+      "id": 409,
+      "name": {
+        "ar": "إيديك ديفلوبمنت",
+        "en": "Edic"
+      }
+    },
+    {
+      "id": 410,
+      "name": {
+        "ar": "",
+        "en": "Sgd"
+      }
+    },
+    {
+      "id": 411,
+      "name": {
+        "ar": "جلوبال ايربان للتطوير",
+        "en": "Global Urban"
+      }
+    },
+    {
+      "id": 412,
+      "name": {
+        "ar": "",
+        "en": "Raya"
+      }
+    },
+    {
+      "id": 413,
+      "name": {
+        "ar": "",
+        "en": "Living Line"
+      }
+    },
+    {
+      "id": 414,
+      "name": {
+        "ar": "أهرامات روكس",
+        "en": "Pyramids Rock's"
+      }
+    },
+    {
+      "id": 415,
+      "name": {
+        "ar": "نيشنز أوف سكاي",
+        "en": "Nations Of Sky"
+      }
+    },
+    {
+      "id": 416,
+      "name": {
+        "ar": "مجموعة العمار",
+        "en": "El Amar Group"
+      }
+    },
+    {
+      "id": 417,
+      "name": {
+        "ar": "واجهة للتطوير العقاري",
+        "en": "Wajha"
+      }
+    },
+    {
+      "id": 418,
+      "name": {
+        "ar": "الديوان",
+        "en": "Al Diwan Development"
+      }
+    },
+    {
+      "id": 419,
+      "name": {
+        "ar": "إتش إم دي ديفيلوبمنتس",
+        "en": "Hmd"
+      }
+    },
+    {
+      "id": 420,
+      "name": {
+        "ar": "",
+        "en": "Geometric"
+      }
+    },
+    {
+      "id": 421,
+      "name": {
+        "ar": "ليجاسي إستيتس ديفيلوبمنتس",
+        "en": "Legacy Estates"
+      }
+    },
+    {
+      "id": 422,
+      "name": {
+        "ar": "دال ديفيلوبمنتس",
+        "en": "Dal"
+      }
+    },
+    {
+      "id": 423,
+      "name": {
+        "ar": "مسكون ديفيلوبمنتس",
+        "en": "Maskoon"
+      }
+    },
+    {
+      "id": 424,
+      "name": {
+        "ar": "قرطبة للتطوير العقاري",
+        "en": "Qurtuba"
+      }
+    },
+    {
+      "id": 425,
+      "name": {
+        "ar": "أريبيان مارك للتطوير العقاري",
+        "en": "Arabian Mark"
+      }
+    },
+    {
+      "id": 426,
+      "name": {
+        "ar": "زعيم هولدينج",
+        "en": "Zaeem Holding"
+      }
+    },
+    {
+      "id": 427,
+      "name": {
+        "ar": "قوافل",
+        "en": "Qawafil"
+      }
+    },
+    {
+      "id": 428,
+      "name": {
+        "ar": "البسيوني للتطوير",
+        "en": "Al Basiony"
+      }
+    },
+    {
+      "id": 429,
+      "name": {
+        "ar": "أعفان ؤففلوبمنؤس",
+        "en": "Aayan"
+      }
+    },
+    {
+      "id": 430,
+      "name": {
+        "ar": "هايفيل ديفيلوبمنتس",
+        "en": "Highvale"
+      }
+    },
+    {
+      "id": 431,
+      "name": {
+        "ar": "بيلدكس",
+        "en": "Buildex"
+      }
+    },
+    {
+      "id": 432,
+      "name": {
+        "ar": "أريبا",
+        "en": "Areeba"
+      }
+    },
+    {
+      "id": 433,
+      "name": {
+        "ar": "ليدرز ديفيلوبمنتس",
+        "en": "Leaders"
+      }
+    },
+    {
+      "id": 434,
+      "name": {
+        "ar": "اس دي ار ديفيلوبمنت",
+        "en": "Sdr"
+      }
+    },
+    {
+      "id": 435,
+      "name": {
+        "ar": "كابيتال إيدج",
+        "en": "Capital Edge"
+      }
+    },
+    {
+      "id": 436,
+      "name": {
+        "ar": "ليفلز ديفلوبمنتس",
+        "en": "Levels"
+      }
+    },
+    {
+      "id": 437,
+      "name": {
+        "ar": "دايما بروبرتيز",
+        "en": "Daima"
+      }
+    },
+    {
+      "id": 438,
+      "name": {
+        "ar": "فيفيندا ديفيلوبمنتس",
+        "en": "Vivienda"
+      }
+    },
+    {
+      "id": 439,
+      "name": {
+        "ar": "زايرد ديفيلوبمنتس",
+        "en": "Zayard"
+      }
+    },
+    {
+      "id": 440,
+      "name": {
+        "ar": "إلم ديفلوبمنتس",
+        "en": "Elm"
+      }
+    },
+    {
+      "id": 441,
+      "name": {
+        "ar": "وايز للتطوير العقاري",
+        "en": "Wise"
+      }
+    },
+    {
+      "id": 442,
+      "name": {
+        "ar": "لوكايشنز ديفيلوبمنت",
+        "en": "Locations"
+      }
+    },
+    {
+      "id": 443,
+      "name": {
+        "ar": "فايف بالم",
+        "en": "Five Palm"
+      }
+    },
+    {
+      "id": 444,
+      "name": {
+        "ar": "مقام فور أوربان ديفيلوبمنت",
+        "en": "Maqam Urban"
+      }
+    },
+    {
+      "id": 445,
+      "name": {
+        "ar": "أوج ديفيلوبمنتس",
+        "en": "Awj"
+      }
+    },
+    {
+      "id": 446,
+      "name": {
+        "ar": "",
+        "en": "Mag"
+      }
+    },
+    {
+      "id": 447,
+      "name": {
+        "ar": "اكاديا ديفيلوبمنتس",
+        "en": "Akadia"
+      }
+    },
+    {
+      "id": 448,
+      "name": {
+        "ar": "",
+        "en": "On Plan"
+      }
+    },
+    {
+      "id": 449,
+      "name": {
+        "ar": "جست ديفلوبمنت",
+        "en": "Just"
+      }
+    },
+    {
+      "id": 450,
+      "name": {
+        "ar": "سي ديفيلوبمنتس",
+        "en": "C Development"
+      }
+    },
+    {
+      "id": 452,
+      "name": {
+        "ar": "سكايلرز",
+        "en": "Sckylers"
+      }
+    },
+    {
+      "id": 453,
+      "name": {
+        "ar": "أوربيس ديفيلوبمنت",
+        "en": "Orbis"
+      }
+    },
+    {
+      "id": 454,
+      "name": {
+        "ar": "ون آد",
+        "en": "One Ad"
+      }
+    },
+    {
+      "id": 455,
+      "name": {
+        "ar": "إنجنيرز ديفلوبمنتس",
+        "en": "Engineers"
+      }
+    },
+    {
+      "id": 456,
+      "name": {
+        "ar": "سيتاديل ديفيلوبمنتس",
+        "en": "Citadel"
+      }
+    },
+    {
+      "id": 457,
+      "name": {
+        "ar": "إيماراي",
+        "en": "Imarrae"
+      }
+    },
+    {
+      "id": 458,
+      "name": {
+        "ar": "إيونس ديفيلوبمنتس",
+        "en": "Eons"
+      }
+    },
+    {
+      "id": 459,
+      "name": {
+        "ar": "ديستريكت 4 ديفيلوبمنتس",
+        "en": "District 4"
+      }
+    },
+    {
+      "id": 460,
+      "name": {
+        "ar": "ون أوف ون",
+        "en": "One Of One"
+      }
+    },
+    {
+      "id": 461,
+      "name": {
+        "ar": "جويرا للتطوير",
+        "en": "Guira"
+      }
+    },
+    {
+      "id": 462,
+      "name": {
+        "ar": "كاستوريا",
+        "en": "Kastoria"
+      }
+    },
+    {
+      "id": 463,
+      "name": {
+        "ar": "آر إتش إكسكلوسيف",
+        "en": "Rh Exclusive"
+      }
+    },
+    {
+      "id": 464,
+      "name": {
+        "ar": "دهب ديفيلوبمنت",
+        "en": "Dahab"
+      }
+    },
+    {
+      "id": 465,
+      "name": {
+        "ar": "آر أو آي للتطوير العقاري",
+        "en": "Roi"
+      }
+    },
+    {
+      "id": 466,
+      "name": {
+        "ar": "",
+        "en": "Misr El Gadida"
+      }
+    },
+    {
+      "id": 467,
+      "name": {
+        "ar": "أوتاد ديفيلوبمنت",
+        "en": "Awtad"
+      }
+    },
+    {
+      "id": 468,
+      "name": {
+        "ar": "جيوا للتطوير العقاري",
+        "en": "Jiwa"
+      }
+    },
+    {
+      "id": 469,
+      "name": {
+        "ar": "",
+        "en": "W's"
+      }
+    },
+    {
+      "id": 470,
+      "name": {
+        "ar": "بي ان جي ديفيلوبمنت",
+        "en": "Bng"
+      }
+    },
+    {
+      "id": 471,
+      "name": {
+        "ar": "دي سي إم ديفيلوبمنتس",
+        "en": "Dcm"
+      }
+    },
+    {
+      "id": 472,
+      "name": {
+        "ar": "ميقات",
+        "en": "Miqaat"
+      }
+    },
+    {
+      "id": 473,
+      "name": {
+        "ar": "نايل ستون",
+        "en": "Nile Stone"
+      }
+    },
+    {
+      "id": 474,
+      "name": {
+        "ar": "حربي جروب",
+        "en": "Harby Group"
+      }
+    },
+    {
+      "id": 475,
+      "name": {
+        "ar": "جريت بروبرتيز",
+        "en": "Grit"
+      }
+    },
+    {
+      "id": 476,
+      "name": {
+        "ar": "إل إتش دي ديفيلوبمنت",
+        "en": "Lhd"
+      }
+    },
+    {
+      "id": 477,
+      "name": {
+        "ar": "",
+        "en": "Diamond"
+      }
+    },
+    {
+      "id": 478,
+      "name": {
+        "ar": "هيلز ديفيلوبمنتس",
+        "en": "Hills"
+      }
+    },
+    {
+      "id": 479,
+      "name": {
+        "ar": "أكنان ديفيلوبمنتس",
+        "en": "Aknan"
+      }
+    },
+    {
+      "id": 480,
+      "name": {
+        "ar": "آي إتش دي للتطوير العقاري",
+        "en": "Ihd"
+      }
+    },
+    {
+      "id": 481,
+      "name": {
+        "ar": "جِنْوَا دِيفِيلُوبْمِنْتِس",
+        "en": "Genwa"
+      }
+    },
+    {
+      "id": 482,
+      "name": {
+        "ar": "بنباز",
+        "en": "Binbaz"
+      }
+    },
+    {
+      "id": 484,
+      "name": {
+        "ar": "ناسداك أوربان ديفلوبمنت",
+        "en": "Nasdaq"
+      }
+    },
+    {
+      "id": 485,
+      "name": {
+        "ar": "نجم ديفيلوبمنتس",
+        "en": "Najm"
+      }
+    },
+    {
+      "id": 486,
+      "name": {
+        "ar": "مراف للتطوير العمراني",
+        "en": "Maraf"
+      }
+    },
+    {
+      "id": 487,
+      "name": {
+        "ar": "جولدن لاند للتطوير العقاري",
+        "en": "Golden Land"
+      }
+    },
+    {
+      "id": 488,
+      "name": {
+        "ar": "رأيات",
+        "en": "Rayat"
+      }
+    },
+    {
+      "id": 489,
+      "name": {
+        "ar": "دامورا ديفيلوبمنتس",
+        "en": "Damora"
+      }
+    },
+    {
+      "id": 490,
+      "name": {
+        "ar": "الاولي",
+        "en": "Aloula"
+      }
+    },
+    {
+      "id": 491,
+      "name": {
+        "ar": "تاون واي",
+        "en": "Town Way"
+      }
+    },
+    {
+      "id": 492,
+      "name": {
+        "ar": "كي في آر دي",
+        "en": "Kvrd"
+      }
+    },
+    {
+      "id": 493,
+      "name": {
+        "ar": "لازورا",
+        "en": "Lazura"
+      }
+    },
+    {
+      "id": 494,
+      "name": {
+        "ar": "مدكور للتطوير",
+        "en": "Madkour"
+      }
+    },
+    {
+      "id": 495,
+      "name": {
+        "ar": "بيراميزا هوتيلز آند ريزورتس",
+        "en": "Pyramisa"
+      }
+    },
+    {
+      "id": 496,
+      "name": {
+        "ar": "إم إيه جروب",
+        "en": "MA Group"
+      }
+    },
+    {
+      "id": 497,
+      "name": {
+        "ar": "Tawfikia",
+        "en": "Tawfikia"
+      }
+    },
+    {
+      "id": 500,
+      "name": {
+        "ar": "عزيز بروبيرتيز",
+        "en": "Aziz"
+      }
+    },
+    {
+      "id": 501,
+      "name": {
+        "ar": "الكرمة ديفيلوبمنتس",
+        "en": "Karma"
+      }
+    },
+    {
+      "id": 502,
+      "name": {
+        "ar": "نجمة بروبرتيز",
+        "en": "Najma Properties"
+      }
+    },
+    {
+      "id": 503,
+      "name": {
+        "ar": "فالدا ديفيلوبمنتس",
+        "en": "Valda"
+      }
+    },
+    {
+      "id": 504,
+      "name": {
+        "ar": "بن سالم جروب",
+        "en": "Bin Salem"
+      }
+    },
+    {
+      "id": 505,
+      "name": {
+        "ar": "",
+        "en": "Matter Makers"
+      }
+    },
+    {
+      "id": 506,
+      "name": {
+        "ar": "ايونو ديفيلوبمنتس",
+        "en": "Iunu"
+      }
+    },
+    {
+      "id": 507,
+      "name": {
+        "ar": "ايه ام ايه للتطوير العقاري",
+        "en": "Ama"
+      }
+    },
+    {
+      "id": 509,
+      "name": {
+        "ar": "",
+        "en": "Montreal"
+      }
+    },
+    {
+      "id": 510,
+      "name": {
+        "ar": "إس تي إم",
+        "en": "Stm"
+      }
+    },
+    {
+      "id": 511,
+      "name": {
+        "ar": "اد بروبيرتيز",
+        "en": "ADD Properties"
+      }
+    },
+    {
+      "id": 512,
+      "name": {
+        "ar": "Urban Expansions",
+        "en": "Urban Expansions"
+      }
+    },
+    {
+      "id": 513,
+      "name": {
+        "ar": "كريت",
+        "en": "Crete"
+      }
+    },
+    {
+      "id": 514,
+      "name": {
+        "ar": "متواضع جروب",
+        "en": "Metwadee Group"
+      }
+    },
+    {
+      "id": 515,
+      "name": {
+        "ar": "فلو للتطوير",
+        "en": "Flow developments"
+      }
+    },
+    {
+      "id": 516,
+      "name": {
+        "ar": "كيان العبور الجديدة",
+        "en": "Kayan new obour"
+      }
+    },
+    {
+      "id": 518,
+      "name": {
+        "ar": "الأشرف للتطوير العقاري",
+        "en": "Al Ashraaf Developments"
+      }
+    },
+    {
+      "id": 519,
+      "name": {
+        "ar": "فاليرو للتطوير العقاري",
+        "en": "Valero Development"
+      }
+    },
+    {
+      "id": 520,
+      "name": {
+        "ar": "معمار هايتس",
+        "en": "Memaar Heights"
+      }
+    },
+    {
+      "id": 521,
+      "name": {
+        "ar": "مروج",
+        "en": "Muroj"
+      }
+    },
+    {
+      "id": 522,
+      "name": {
+        "ar": "ريد ان",
+        "en": "RED IN"
+      }
+    },
+    {
+      "id": 523,
+      "name": {
+        "ar": "تراث العقارية",
+        "en": "Turath Real Estate"
+      }
+    },
+    {
+      "id": 525,
+      "name": {
+        "ar": "ريفليكت للتطوير العقاري",
+        "en": "Reflect Developments"
+      }
+    },
+    {
+      "id": 526,
+      "name": {
+        "ar": "دي ام بي",
+        "en": "DMP"
+      }
+    },
+    {
+      "id": 545,
+      "name": {
+        "ar": "New Star Real Estate Development Company.",
+        "en": "New Star Real Estate Development Company."
+      }
+    },
+    {
+      "id": 546,
+      "name": {
+        "ar": "Travco properties",
+        "en": "Travco properties"
+      }
+    },
+    {
+      "id": 547,
+      "name": {
+        "ar": "Sky Innovo Developments",
+        "en": "Sky Innovo Developments"
+      }
+    },
+    {
+      "id": 549,
+      "name": {
+        "ar": "Solid Developments",
+        "en": "Solid Developments"
+      }
+    },
+    {
+      "id": 550,
+      "name": {
+        "ar": "History For Urban Development HUD",
+        "en": "History For Urban Development HUD"
+      }
+    },
+    {
+      "id": 551,
+      "name": {
+        "ar": "Qatari Diar",
+        "en": "Qatari Diar"
+      }
+    },
+    {
+      "id": 552,
+      "name": {
+        "ar": "Beit Al Bahr",
+        "en": "Beit Al Bahr"
+      }
+    },
+    {
+      "id": 553,
+      "name": {
+        "ar": "The Affix Development",
+        "en": "The Affix Development"
+      }
+    },
+    {
+      "id": 554,
+      "name": {
+        "ar": "Al Guzeira Group",
+        "en": "Al Guzeira Group"
+      }
+    },
+    {
+      "id": 555,
+      "name": {
+        "ar": "Somabay",
+        "en": "Somabay"
+      }
+    },
+    {
+      "id": 556,
+      "name": {
+        "ar": "Namaa AlKhaleej Development",
+        "en": "Namaa AlKhaleej Development"
+      }
+    },
+    {
+      "id": 557,
+      "name": {
+        "ar": "Doroob developments",
+        "en": "Doroob developments"
+      }
+    },
+    {
+      "id": 558,
+      "name": {
+        "ar": "G Developments",
+        "en": "G Developments"
+      }
+    },
+    {
+      "id": 559,
+      "name": {
+        "ar": "El Nada Development",
+        "en": "El Nada Development"
+      }
+    },
+    {
+      "id": 560,
+      "name": {
+        "ar": "Ritzy Developments",
+        "en": "Ritzy Developments"
+      }
+    },
+    {
+      "id": 561,
+      "name": {
+        "ar": "ArtLife Developments",
+        "en": "ArtLife Developments"
+      }
+    },
+    {
+      "id": 562,
+      "name": {
+        "ar": "Garnet Developments",
+        "en": "Garnet Developments"
+      }
+    },
+    {
+      "id": 563,
+      "name": {
+        "ar": "Urban Developments",
+        "en": "Urban Developments"
+      }
+    },
+    {
+      "id": 564,
+      "name": {
+        "ar": "Reside Developments",
+        "en": "Reside Developments"
+      }
+    },
+    {
+      "id": 565,
+      "name": {
+        "ar": "Misr Tourism Development Company",
+        "en": "Misr Tourism Development Company"
+      }
+    },
+    {
+      "id": 566,
+      "name": {
+        "ar": "New City Developments",
+        "en": "New City Developments"
+      }
+    },
+    {
+      "id": 567,
+      "name": {
+        "ar": "Misr Co. for Investment and Development",
+        "en": "Misr Co. for Investment and Development"
+      }
+    },
+    {
+      "id": 568,
+      "name": {
+        "ar": "Orientals for Urban Development",
+        "en": "Orientals for Urban Development"
+      }
+    },
+    {
+      "id": 569,
+      "name": {
+        "ar": "Al Yasmine International For Trade & Contracting",
+        "en": "Al Yasmine International For Trade & Contracting"
+      }
+    },
+    {
+      "id": 570,
+      "name": {
+        "ar": "Gosour Development",
+        "en": "Gosour Development"
+      }
+    },
+    {
+      "id": 571,
+      "name": {
+        "ar": "Azmeel Group Real Estate",
+        "en": "Azmeel Group Real Estate"
+      }
+    },
+    {
+      "id": 572,
+      "name": {
+        "ar": "Bonyan for Development and Trade",
+        "en": "Bonyan for Development and Trade"
+      }
+    },
+    {
+      "id": 573,
+      "name": {
+        "ar": "Inverse Group Developments",
+        "en": "Inverse Group Developments"
+      }
+    },
+    {
+      "id": 574,
+      "name": {
+        "ar": "AMCO",
+        "en": "AMCO"
+      }
+    },
+    {
+      "id": 575,
+      "name": {
+        "ar": "Haya for urban developments",
+        "en": "Haya for urban developments"
+      }
+    },
+    {
+      "id": 576,
+      "name": {
+        "ar": "Sallidar Real Estate Development",
+        "en": "Sallidar Real Estate Development"
+      }
+    },
+    {
+      "id": 577,
+      "name": {
+        "ar": "Ocean Blue Group",
+        "en": "Ocean Blue Group"
+      }
+    },
+    {
+      "id": 578,
+      "name": {
+        "ar": "Al Nasr Housing and Development",
+        "en": "Al Nasr Housing and Development"
+      }
+    },
+    {
+      "id": 579,
+      "name": {
+        "ar": "Leena Real Estate",
+        "en": "Leena Real Estate"
+      }
+    },
+    {
+      "id": 580,
+      "name": {
+        "ar": "Al Azizia Commercial Investment Company",
+        "en": "Al Azizia Commercial Investment Company"
+      }
+    },
+    {
+      "id": 581,
+      "name": {
+        "ar": "Wadi El Nakhil",
+        "en": "Wadi El Nakhil"
+      }
+    },
+    {
+      "id": 582,
+      "name": {
+        "ar": "October for Development and Real Estate",
+        "en": "October for Development and Real Estate"
+      }
+    },
+    {
+      "id": 583,
+      "name": {
+        "ar": "Mousa Coast Development",
+        "en": "Mousa Coast Development"
+      }
+    },
+    {
+      "id": 584,
+      "name": {
+        "ar": "LUD -Lozan Urban Development",
+        "en": "LUD -Lozan Urban Development"
+      }
+    },
+    {
+      "id": 585,
+      "name": {
+        "ar": "Masr El Hayah For Real Estate Development",
+        "en": "Masr El Hayah For Real Estate Development"
+      }
+    },
+    {
+      "id": 586,
+      "name": {
+        "ar": "Cecelia for Construction",
+        "en": "Cecelia for Construction"
+      }
+    },
+    {
+      "id": 587,
+      "name": {
+        "ar": "PACT Real Estate",
+        "en": "PACT Real Estate"
+      }
+    },
+    {
+      "id": 588,
+      "name": {
+        "ar": "Safwa Real Estate",
+        "en": "Safwa Real Estate"
+      }
+    },
+    {
+      "id": 589,
+      "name": {
+        "ar": "United For Housing and Development",
+        "en": "United For Housing and Development"
+      }
+    },
+    {
+      "id": 590,
+      "name": {
+        "ar": "El Wadi For Investment",
+        "en": "El Wadi For Investment"
+      }
+    },
+    {
+      "id": 591,
+      "name": {
+        "ar": "Al- Kamel",
+        "en": "Al- Kamel"
+      }
+    },
+    {
+      "id": 592,
+      "name": {
+        "ar": "Golden Eagle For Construction",
+        "en": "Golden Eagle For Construction"
+      }
+    },
+    {
+      "id": 593,
+      "name": {
+        "ar": "Orouba Misr Development",
+        "en": "Orouba Misr Development"
+      }
+    },
+    {
+      "id": 594,
+      "name": {
+        "ar": "Heliopolis Developers Group",
+        "en": "Heliopolis Developers Group"
+      }
+    },
+    {
+      "id": 595,
+      "name": {
+        "ar": "Al Babtain Group",
+        "en": "Al Babtain Group"
+      }
+    },
+    {
+      "id": 596,
+      "name": {
+        "ar": "Infinity Towers For Urban Developments",
+        "en": "Infinity Towers For Urban Developments"
+      }
+    },
+    {
+      "id": 597,
+      "name": {
+        "ar": "INMA Developments",
+        "en": "INMA Developments"
+      }
+    },
+    {
+      "id": 598,
+      "name": {
+        "ar": "مجموعه طلعت مصطفي",
+        "en": "Talaat Moustafa Group"
+      }
+    },
+    {
+      "id": 599,
+      "name": {
+        "ar": "Jebal Developments",
+        "en": "Jebal Developments"
+      }
+    },
+    {
+      "id": 600,
+      "name": {
+        "ar": "Al Moez Holding Group",
+        "en": "Al Moez Holding Group"
+      }
+    },
+    {
+      "id": 601,
+      "name": {
+        "ar": "Zodiac Development",
+        "en": "Zodiac Development"
+      }
+    },
+    {
+      "id": 602,
+      "name": {
+        "ar": "La Quinta Group",
+        "en": "La Quinta Group"
+      }
+    },
+    {
+      "id": 604,
+      "name": {
+        "ar": "Everest Properties",
+        "en": "Everest Properties"
+      }
+    },
+    {
+      "id": 606,
+      "name": {
+        "ar": "Housing Pgesco",
+        "en": "Housing Pgesco"
+      }
+    },
+    {
+      "id": 607,
+      "name": {
+        "ar": "Mimary Group",
+        "en": "Mimary Group"
+      }
+    },
+    {
+      "id": 608,
+      "name": {
+        "ar": "A Capital Holding",
+        "en": "A Capital Holding"
+      }
+    },
+    {
+      "id": 609,
+      "name": {
+        "ar": "Engineering Company For Construction",
+        "en": "Engineering Company For Construction"
+      }
+    },
+    {
+      "id": 610,
+      "name": {
+        "ar": "Grand Group",
+        "en": "Grand Group"
+      }
+    },
+    {
+      "id": 611,
+      "name": {
+        "ar": "Almadaen Misr",
+        "en": "Almadaen Misr"
+      }
+    },
+    {
+      "id": 612,
+      "name": {
+        "ar": "Hamzawy Holding",
+        "en": "Hamzawy Holding"
+      }
+    },
+    {
+      "id": 613,
+      "name": {
+        "ar": "GV developments",
+        "en": "GV developments"
+      }
+    },
+    {
+      "id": 614,
+      "name": {
+        "ar": "Tiba For Urban Development",
+        "en": "Tiba For Urban Development"
+      }
+    },
+    {
+      "id": 615,
+      "name": {
+        "ar": "Egyptian Kuwaiti Real Estate Development",
+        "en": "Egyptian Kuwaiti Real Estate Development"
+      }
+    },
+    {
+      "id": 616,
+      "name": {
+        "ar": "Dream Town Real Estate Development",
+        "en": "Dream Town Real Estate Development"
+      }
+    },
+    {
+      "id": 617,
+      "name": {
+        "ar": "Nouvara Developments",
+        "en": "Nouvara Developments"
+      }
+    },
+    {
+      "id": 618,
+      "name": {
+        "ar": "Z Group",
+        "en": "Z Group"
+      }
+    },
+    {
+      "id": 619,
+      "name": {
+        "ar": "Marseilia Real Estate Investment S.A.E",
+        "en": "Marseilia Real Estate Investment S.A.E"
+      }
+    },
+    {
+      "id": 620,
+      "name": {
+        "ar": "EGYDEV",
+        "en": "EGYDEV"
+      }
+    },
+    {
+      "id": 621,
+      "name": {
+        "ar": "IG for Development and Investment",
+        "en": "IG for Development and Investment"
+      }
+    },
+    {
+      "id": 622,
+      "name": {
+        "ar": "Skywalk Developments",
+        "en": "Skywalk Developments"
+      }
+    },
+    {
+      "id": 623,
+      "name": {
+        "ar": "Rayhana Developments",
+        "en": "Rayhana Developments"
+      }
+    },
+    {
+      "id": 624,
+      "name": {
+        "ar": "Al Rayan Holding co.",
+        "en": "Al Rayan Holding co."
+      }
+    },
+    {
+      "id": 625,
+      "name": {
+        "ar": "South Qoronfil Developments",
+        "en": "South Qoronfil Developments"
+      }
+    },
+    {
+      "id": 626,
+      "name": {
+        "ar": "Milestone Developments",
+        "en": "Milestone Developments"
+      }
+    },
+    {
+      "id": 628,
+      "name": {
+        "ar": "IC Real Estate Development",
+        "en": "IC Real Estate Development"
+      }
+    },
+    {
+      "id": 629,
+      "name": {
+        "ar": "Ofouk Developments",
+        "en": "Ofouk Developments"
+      }
+    },
+    {
+      "id": 648,
+      "name": {
+        "ar": "Al-Futtaim Group Real Estate",
+        "en": "Al-Futtaim Group Real Estate"
+      }
+    },
+    {
+      "id": 649,
+      "name": {
+        "ar": "Manazel Developments",
+        "en": "Manazel Developments"
+      }
+    },
+    {
+      "id": 650,
+      "name": {
+        "ar": "Al Rabwa Group",
+        "en": "Al Rabwa Group"
+      }
+    },
+    {
+      "id": 651,
+      "name": {
+        "ar": "ERC [ Egyptian Resorts Company ]",
+        "en": "ERC [ Egyptian Resorts Company ]"
+      }
+    },
+    {
+      "id": 652,
+      "name": {
+        "ar": "Mirage City",
+        "en": "Mirage City"
+      }
+    },
+    {
+      "id": 653,
+      "name": {
+        "ar": "Ghazala Bay",
+        "en": "Ghazala Bay"
+      }
+    },
+    {
+      "id": 654,
+      "name": {
+        "ar": "El-Shahawi Group",
+        "en": "El-Shahawi Group"
+      }
+    },
+    {
+      "id": 655,
+      "name": {
+        "ar": "Capital Development",
+        "en": "Capital Development"
+      }
+    },
+    {
+      "id": 656,
+      "name": {
+        "ar": "Dome Marina Company",
+        "en": "Dome Marina Company"
+      }
+    },
+    {
+      "id": 657,
+      "name": {
+        "ar": "Green Beach",
+        "en": "Green Beach"
+      }
+    },
+    {
+      "id": 658,
+      "name": {
+        "ar": "Samcrete Investments",
+        "en": "Samcrete Investments"
+      }
+    },
+    {
+      "id": 659,
+      "name": {
+        "ar": "La Rose",
+        "en": "La Rose"
+      }
+    },
+    {
+      "id": 660,
+      "name": {
+        "ar": "Jewar",
+        "en": "Jewar"
+      }
+    },
+    {
+      "id": 661,
+      "name": {
+        "ar": "El Abd Resort Sidi Heneish",
+        "en": "El Abd Resort Sidi Heneish"
+      }
+    },
+    {
+      "id": 662,
+      "name": {
+        "ar": "Core Developments",
+        "en": "Core Developments"
+      }
+    },
+    {
+      "id": 663,
+      "name": {
+        "ar": "Wady El Nile",
+        "en": "Wady El Nile"
+      }
+    },
+    {
+      "id": 664,
+      "name": {
+        "ar": "Vie Communities",
+        "en": "Vie Communities"
+      }
+    },
+    {
+      "id": 665,
+      "name": {
+        "ar": "Majid Al Futtaim",
+        "en": "Majid Al Futtaim"
+      }
+    },
+    {
+      "id": 666,
+      "name": {
+        "ar": "GRM Developments",
+        "en": "GRM Developments"
+      }
+    },
+    {
+      "id": 667,
+      "name": {
+        "ar": "Mediterranean Tourism Investment Company",
+        "en": "Mediterranean Tourism Investment Company"
+      }
+    },
+    {
+      "id": 668,
+      "name": {
+        "ar": "Al Jawhara Real Estate Development",
+        "en": "Al Jawhara Real Estate Development"
+      }
+    },
+    {
+      "id": 669,
+      "name": {
+        "ar": "First Residence Development",
+        "en": "First Residence Development"
+      }
+    },
+    {
+      "id": 670,
+      "name": {
+        "ar": "Garana",
+        "en": "Garana"
+      }
+    },
+    {
+      "id": 671,
+      "name": {
+        "ar": "Kuwadico",
+        "en": "Kuwadico"
+      }
+    },
+    {
+      "id": 672,
+      "name": {
+        "ar": "Concord For Engineering and Contracting",
+        "en": "Concord For Engineering and Contracting"
+      }
+    },
+    {
+      "id": 673,
+      "name": {
+        "ar": "Concord Real Estate Development and Construction Industries Group",
+        "en": "Concord Real Estate Development and Construction Industries Group"
+      }
+    },
+    {
+      "id": 674,
+      "name": {
+        "ar": "Bahgat Group",
+        "en": "Bahgat Group"
+      }
+    },
+    {
+      "id": 675,
+      "name": {
+        "ar": "Beverly Hills Development",
+        "en": "Beverly Hills Development"
+      }
+    },
+    {
+      "id": 676,
+      "name": {
+        "ar": "Infinity Investments",
+        "en": "Infinity Investments"
+      }
+    },
+    {
+      "id": 677,
+      "name": {
+        "ar": "Pillarz Real Estate Developments",
+        "en": "Pillarz Real Estate Developments"
+      }
+    },
+    {
+      "id": 678,
+      "name": {
+        "ar": "Yafa Mac Developments",
+        "en": "Yafa Mac Developments"
+      }
+    },
+    {
+      "id": 679,
+      "name": {
+        "ar": "Al Waly Developments",
+        "en": "Al Waly Developments"
+      }
+    },
+    {
+      "id": 680,
+      "name": {
+        "ar": "Egyptian Engineering Company",
+        "en": "Egyptian Engineering Company"
+      }
+    },
+    {
+      "id": 681,
+      "name": {
+        "ar": "Dar El Maghraby",
+        "en": "Dar El Maghraby"
+      }
+    },
+    {
+      "id": 682,
+      "name": {
+        "ar": "North Africa For Real Estate Investment",
+        "en": "North Africa For Real Estate Investment"
+      }
+    },
+    {
+      "id": 683,
+      "name": {
+        "ar": "Afifi for development and construction",
+        "en": "Afifi for development and construction"
+      }
+    },
+    {
+      "id": 684,
+      "name": {
+        "ar": "Aroma Development",
+        "en": "Aroma Development"
+      }
+    },
+    {
+      "id": 685,
+      "name": {
+        "ar": "Raslan Group",
+        "en": "Raslan Group"
+      }
+    },
+    {
+      "id": 686,
+      "name": {
+        "ar": "Verdura",
+        "en": "Verdura"
+      }
+    },
+    {
+      "id": 687,
+      "name": {
+        "ar": "El Mansour Development",
+        "en": "El Mansour Development"
+      }
+    },
+    {
+      "id": 688,
+      "name": {
+        "ar": "Gulf Property Development Co",
+        "en": "Gulf Property Development Co"
+      }
+    },
+    {
+      "id": 689,
+      "name": {
+        "ar": "CASTELLO",
+        "en": "CASTELLO"
+      }
+    },
+    {
+      "id": 690,
+      "name": {
+        "ar": "Ricon",
+        "en": "Ricon"
+      }
+    },
+    {
+      "id": 691,
+      "name": {
+        "ar": "Winvestor Development",
+        "en": "Winvestor Development"
+      }
+    },
+    {
+      "id": 693,
+      "name": {
+        "ar": "Egyptian Engineers",
+        "en": "Egyptian Engineers"
+      }
+    },
+    {
+      "id": 694,
+      "name": {
+        "ar": "eagle group",
+        "en": "eagle group"
+      }
+    },
+    {
+      "id": 695,
+      "name": {
+        "ar": "Hayah Developments",
+        "en": "Hayah Developments"
+      }
+    },
+    {
+      "id": 696,
+      "name": {
+        "ar": "JOYA",
+        "en": "JOYA"
+      }
+    },
+    {
+      "id": 698,
+      "name": {
+        "ar": "Venisia",
+        "en": "Venisia"
+      }
+    },
+    {
+      "id": 699,
+      "name": {
+        "ar": "AIKA",
+        "en": "AIKA"
+      }
+    },
+    {
+      "id": 701,
+      "name": {
+        "ar": "البطل للتطوير العقاري",
+        "en": "El batal Developments"
+      }
+    },
+    {
+      "id": 702,
+      "name": {
+        "ar": "Enza Development",
+        "en": "Enza Development"
+      }
+    },
+    {
+      "id": 703,
+      "name": {
+        "ar": "RSI",
+        "en": "RSI"
+      }
+    },
+    {
+      "id": 704,
+      "name": {
+        "ar": "Hegaz Development",
+        "en": "Hegaz Development"
+      }
+    },
+    {
+      "id": 705,
+      "name": {
+        "ar": "TIBIA",
+        "en": "TIBIA"
+      }
+    },
+    {
+      "id": 706,
+      "name": {
+        "ar": "Ghoneim Developments Group",
+        "en": "Ghoneim Developments Group"
+      }
+    },
+    {
+      "id": 707,
+      "name": {
+        "ar": "Aljar",
+        "en": "Aljar"
+      }
+    },
+    {
+      "id": 709,
+      "name": {
+        "ar": "Meraki Development",
+        "en": "Meraki Development"
+      }
+    },
+    {
+      "id": 711,
+      "name": {
+        "ar": "Liberty",
+        "en": "Liberty"
+      }
+    },
+    {
+      "id": 712,
+      "name": {
+        "ar": "Monterra",
+        "en": "Monterra"
+      }
+    },
+    {
+      "id": 713,
+      "name": {
+        "ar": "ماسف",
+        "en": "Massive"
+      }
+    },
+    {
+      "id": 714,
+      "name": {
+        "ar": "المعمرون العرب",
+        "en": "Al-moameron al-Arab"
+      }
+    },
+    {
+      "id": 716,
+      "name": {
+        "ar": "Center of Earth",
+        "en": "Center of Earth"
+      }
+    },
+    {
+      "id": 717,
+      "name": {
+        "ar": "av. Developments",
+        "en": "av. Developments"
+      }
+    },
+    {
+      "id": 718,
+      "name": {
+        "ar": "Premium S",
+        "en": "Premium S"
+      }
+    },
+    {
+      "id": 722,
+      "name": {
+        "ar": "Naeem",
+        "en": "Naeem"
+      }
+    },
+    {
+      "id": 723,
+      "name": {
+        "ar": "Axis West",
+        "en": "Axis West"
+      }
+    },
+    {
+      "id": 724,
+      "name": {
+        "ar": "Mng",
+        "en": "Mng"
+      }
+    },
+    {
+      "id": 725,
+      "name": {
+        "ar": "Al Remas",
+        "en": "Al Remas"
+      }
+    },
+    {
+      "id": 727,
+      "name": {
+        "ar": "new era",
+        "en": "new era"
+      }
+    },
+    {
+      "id": 728,
+      "name": {
+        "ar": "Segments 4",
+        "en": "Segments 4"
+      }
+    },
+    {
+      "id": 729,
+      "name": {
+        "ar": "Oria",
+        "en": "Oria"
+      }
+    },
+    {
+      "id": 730,
+      "name": {
+        "ar": "Keral",
+        "en": "Keral"
+      }
+    },
+    {
+      "id": 731,
+      "name": {
+        "ar": "Sites",
+        "en": "Sites"
+      }
+    },
+    {
+      "id": 732,
+      "name": {
+        "ar": "Telal Alaqarya",
+        "en": "Telal Alaqarya"
+      }
+    },
+    {
+      "id": 733,
+      "name": {
+        "ar": "Mng",
+        "en": "Mng"
+      }
+    },
+    {
+      "id": 734,
+      "name": {
+        "ar": "Sera",
+        "en": "Sera"
+      }
+    },
+    {
+      "id": 735,
+      "name": {
+        "ar": "almaqsad",
+        "en": "almaqsad"
+      }
+    },
+    {
+      "id": 736,
+      "name": {
+        "ar": "Mawten",
+        "en": "Mawten"
+      }
+    },
+    {
+      "id": 739,
+      "name": {
+        "ar": "Hig",
+        "en": "Hig"
+      }
+    },
+    {
+      "id": 740,
+      "name": {
+        "ar": "VIA",
+        "en": "VIA"
+      }
+    },
+    {
+      "id": 741,
+      "name": {
+        "ar": "Al Waheed",
+        "en": "Al Waheed"
+      }
+    },
+    {
+      "id": 742,
+      "name": {
+        "ar": "Asaal",
+        "en": "Asaal"
+      }
+    },
+    {
+      "id": 750,
+      "name": {
+        "ar": "مدن هولدنج",
+        "en": "Modon Holding"
+      }
+    },
+    {
+      "id": 751,
+      "name": {
+        "ar": "Rekaz Development",
+        "en": "Rekaz Development"
+      }
+    },
+    {
+      "id": 753,
+      "name": {
+        "ar": "Haven And Rise",
+        "en": "Haven And Rise"
+      }
+    },
+    {
+      "id": 754,
+      "name": {
+        "ar": "Cmd",
+        "en": "Cmd"
+      }
+    },
+    {
+      "id": 755,
+      "name": {
+        "ar": "Alchemy",
+        "en": "Alchemy"
+      }
+    },
+    {
+      "id": 756,
+      "name": {
+        "ar": "Zhour",
+        "en": "Zhour"
+      }
+    },
+    {
+      "id": 757,
+      "name": {
+        "ar": "T Developments",
+        "en": "T Developments"
+      }
+    },
+    {
+      "id": 758,
+      "name": {
+        "ar": "Top Kapi",
+        "en": "Top Kapi"
+      }
+    },
+    {
+      "id": 760,
+      "name": {
+        "ar": "Sam Development",
+        "en": "Sam Development"
+      }
+    },
+    {
+      "id": 761,
+      "name": {
+        "ar": "Illume Societies",
+        "en": "Illume Societies"
+      }
+    },
+    {
+      "id": 762,
+      "name": {
+        "ar": "Amlak Development",
+        "en": "Amlak Development"
+      }
+    },
+    {
+      "id": 767,
+      "name": {
+        "ar": "Al Diwaniya",
+        "en": "Al Diwaniya"
+      }
+    },
+    {
+      "id": 768,
+      "name": {
+        "ar": "The Eye",
+        "en": "The Eye"
+      }
+    },
+    {
+      "id": 769,
+      "name": {
+        "ar": "Zee And Zag",
+        "en": "Zee Development"
+      }
+    },
+    {
+      "id": 770,
+      "name": {
+        "ar": "Land And More Development",
+        "en": "Land And More Development"
+      }
+    },
+    {
+      "id": 771,
+      "name": {
+        "ar": "AL Aliaa developments",
+        "en": "AL Aliaa developments"
+      }
+    },
+    {
+      "id": 773,
+      "name": {
+        "ar": "Rayz Developments",
+        "en": "Rayz Developments"
+      }
+    },
+    {
+      "id": 774,
+      "name": {
+        "ar": "Vie",
+        "en": "Vie"
+      }
+    },
+    {
+      "id": 775,
+      "name": {
+        "ar": "Astra Rise",
+        "en": "Astra Rise"
+      }
+    },
+    {
+      "id": 776,
+      "name": {
+        "ar": "Egy Holding",
+        "en": "Egy Holding"
+      }
+    },
+    {
+      "id": 778,
+      "name": {
+        "ar": "Asaldi",
+        "en": "Asaldi"
+      }
+    },
+    {
+      "id": 780,
+      "name": {
+        "ar": "Eastern Developments",
+        "en": "Eastern Developments"
+      }
+    },
+    {
+      "id": 789,
+      "name": {
+        "ar": "وينرز ديفيلوبر",
+        "en": "Winners Developer"
+      }
+    },
+    {
+      "id": 792,
+      "name": {
+        "ar": "كيان 6 اكتوبر",
+        "en": "Kayan 6th of october"
+      }
+    },
+    {
+      "id": 793,
+      "name": {
+        "ar": "كيان-القاهرة الجديدة،الشروق",
+        "en": "kayan-New Cairo and El Shorouk"
+      }
+    },
+    {
+      "id": 794,
+      "name": {
+        "ar": "كيان-الغردقة، البحر الاحمر",
+        "en": "Kayan hurghada,red sea"
+      }
+    },
+    {
+      "id": 797,
+      "name": {
+        "ar": "كيان-حدايق الاهرام،جيزة",
+        "en": "Kayan-Hadayek Al Ahram, Giza"
+      }
+    },
+    {
+      "id": 799,
+      "name": {
+        "ar": "Shehab Mazhar",
+        "en": "Shehab Mazhar"
+      }
+    },
+    {
+      "id": 800,
+      "name": {
+        "ar": "BADRELDIN DEVELOPMENTS",
+        "en": "BADRELDIN DEVELOPMENTS"
+      }
+    },
+    {
+      "id": 801,
+      "name": {
+        "ar": "Katameya Group",
+        "en": "Katameya Group"
+      }
+    },
+    {
+      "id": 802,
+      "name": {
+        "ar": "Dunes Capital Group",
+        "en": "Dunes Capital Group"
+      }
+    },
+    {
+      "id": 803,
+      "name": {
+        "ar": "Damac",
+        "en": "Damac"
+      }
+    },
+    {
+      "id": 804,
+      "name": {
+        "ar": "Nawassy",
+        "en": "Nawassy"
+      }
+    },
+    {
+      "id": 805,
+      "name": {
+        "ar": "New Park",
+        "en": "New Park"
+      }
+    },
+    {
+      "id": 807,
+      "name": {
+        "ar": "Cairo global construction",
+        "en": "Cairo global construction"
+      }
+    },
+    {
+      "id": 808,
+      "name": {
+        "ar": "Roses",
+        "en": "Roses"
+      }
+    },
+    {
+      "id": 809,
+      "name": {
+        "ar": "AG",
+        "en": "AG Developments"
+      }
+    },
+    {
+      "id": 810,
+      "name": {
+        "ar": "ARCOM",
+        "en": "ARCOM"
+      }
+    },
+    {
+      "id": 811,
+      "name": {
+        "ar": "Selena Developments",
+        "en": "Selena Developments"
+      }
+    },
+    {
+      "id": 812,
+      "name": {
+        "ar": "Benaa Real Estate Development and Investment",
+        "en": "Benaa Real Estate Development and Investment"
+      }
+    },
+    {
+      "id": 813,
+      "name": {
+        "ar": "Sdg",
+        "en": "Sdg"
+      }
+    },
+    {
+      "id": 815,
+      "name": {
+        "ar": "المصريه الدوليه للسياحه",
+        "en": "egyptian international tourism"
+      }
+    },
+    {
+      "id": 817,
+      "name": {
+        "ar": "جروفا",
+        "en": "Grova Development"
+      }
+    },
+    {
+      "id": 818,
+      "name": {
+        "ar": "أون",
+        "en": "ON"
+      }
+    },
+    {
+      "id": 822,
+      "name": {
+        "ar": "مرتقى",
+        "en": "murtaqa"
+      }
+    },
+    {
+      "id": 823,
+      "name": {
+        "ar": "اليت ديفلوبمنت",
+        "en": "Elite development"
+      }
+    },
+    {
+      "id": 825,
+      "name": {
+        "ar": "سولفيا",
+        "en": "Solvia Developments"
+      }
+    },
+    {
+      "id": 826,
+      "name": {
+        "ar": "ابو طالب جروب",
+        "en": "abu talip group"
+      }
+    },
+    {
+      "id": 829,
+      "name": {
+        "ar": "زغلول هولدينجس",
+        "en": "Zaghloul Holdings"
+      }
+    },
+    {
+      "id": 830,
+      "name": {
+        "ar": "ار جي",
+        "en": "rg development"
+      }
+    },
+    {
+      "id": 831,
+      "name": {
+        "ar": "اسواق",
+        "en": "aswaq"
+      }
+    },
+    {
+      "id": 833,
+      "name": {
+        "ar": "لا فيتا ديفيلوبمنت",
+        "en": "la vita development"
+      }
+    },
+    {
+      "id": 834,
+      "name": {
+        "ar": "رواق",
+        "en": "riwaq"
+      }
+    },
+    {
+      "id": 837,
+      "name": {
+        "ar": "ابو عمر ديفيلوبمنت",
+        "en": "abu omar development"
+      }
+    },
+    {
+      "id": 838,
+      "name": {
+        "ar": "الفرات للتطوير العقاري",
+        "en": "Al Forat developments"
+      }
+    },
+    {
+      "id": 839,
+      "name": {
+        "ar": "جروبا",
+        "en": "groupa"
+      }
+    },
+    {
+      "id": 840,
+      "name": {
+        "ar": "دلتا كابيتال",
+        "en": "delta capital for urban development"
+      }
+    },
+    {
+      "id": 841,
+      "name": {
+        "ar": "الراعي",
+        "en": "Al raeey"
+      }
+    },
+    {
+      "id": 842,
+      "name": {
+        "ar": "سيفا",
+        "en": "Siva"
+      }
+    },
+    {
+      "id": 843,
+      "name": {
+        "ar": "الملتقي للتطوير العقاري",
+        "en": "El Moltqa Developments"
+      }
+    },
+    {
+      "id": 844,
+      "name": {
+        "ar": "ميترا ديفيلوبمينتس",
+        "en": "Metra Developments"
+      }
+    },
+    {
+      "id": 845,
+      "name": {
+        "ar": "Adds Developments",
+        "en": "Adds Developments"
+      }
+    },
+    {
+      "id": 846,
+      "name": {
+        "ar": "نييت ديفيلوبمنت",
+        "en": "NEAT Development"
+      }
+    },
+    {
+      "id": 847,
+      "name": {
+        "ar": "نييت ديفيلوبمنت",
+        "en": "NEAT Development"
+      }
+    },
+    {
+      "id": 848,
+      "name": {
+        "ar": "جروفا ديفيلوبمنتس",
+        "en": "Grova Developments"
+      }
+    },
+    {
+      "id": 849,
+      "name": {
+        "ar": "كور ديفيلوبمنتس",
+        "en": "QORE Developments"
+      }
+    },
+    {
+      "id": 850,
+      "name": {
+        "ar": "سبيس شاربس",
+        "en": "Space Shapers"
+      }
+    },
+    {
+      "id": 853,
+      "name": {
+        "ar": "مرسوم للتطوير العقاري",
+        "en": "Marsoum development"
+      }
+    },
+    {
+      "id": 854,
+      "name": {
+        "ar": "الوعد جروب",
+        "en": "Al Waad Group"
+      }
+    },
+    {
+      "id": 856,
+      "name": {
+        "ar": "المصباح العربية للتطوير العقاري",
+        "en": "Al Misbah Al Arabia Developments"
+      }
+    },
+    {
+      "id": 857,
+      "name": {
+        "ar": "عوده للتطوير العقاري",
+        "en": "Ouda Developments"
+      }
+    },
+    {
+      "id": 858,
+      "name": {
+        "ar": "ملاذ ديفيلوبمنت",
+        "en": "Malaz development"
+      }
+    },
+    {
+      "id": 859,
+      "name": {
+        "ar": "Arabia Company",
+        "en": "Arabia Company"
+      }
+    },
+    {
+      "id": 860,
+      "name": {
+        "ar": "أركلين للتطوير العقاري",
+        "en": "Arclyn Developments"
+      }
+    },
+    {
+      "id": 861,
+      "name": {
+        "ar": "ريجينت سيجنتشر للتطوير العقاري",
+        "en": "Regent Signature Developments"
+      }
+    },
+    {
+      "id": 862,
+      "name": {
+        "ar": "دارك للتطوير العقاري",
+        "en": "Darak developments"
+      }
+    },
+    {
+      "id": 863,
+      "name": {
+        "ar": "تشييد للتطوير العقاري",
+        "en": "Tasheed development"
+      }
+    },
+    {
+      "id": 864,
+      "name": {
+        "ar": "براكس للتطوير العقاري",
+        "en": "Prax Development"
+      }
+    },
+    {
+      "id": 865,
+      "name": {
+        "ar": "معمار للتطوير العقاري",
+        "en": "Meamar Developments"
+      }
+    },
+    {
+      "id": 866,
+      "name": {
+        "ar": "مارفل جرين للتطوير العقاري",
+        "en": "Marvel Green Development"
+      }
+    },
+    {
+      "id": 867,
+      "name": {
+        "ar": "جمال الغنيمي للتطوير العقاري",
+        "en": "Gamal El-ghoneimy development"
+      }
+    },
+    {
+      "id": 868,
+      "name": {
+        "ar": "ريبورتاج العقارية",
+        "en": "Reportage Properties"
+      }
+    },
+    {
+      "id": 869,
+      "name": {
+        "ar": "خميس الغنيمي",
+        "en": "Khamis El-Ghoneimy"
+      }
+    },
+    {
+      "id": 870,
+      "name": {
+        "ar": "HDP TULUA",
+        "en": "HDP TULUA"
+      }
+    },
+    {
+      "id": 871,
+      "name": {
+        "ar": "Kuwait Developers Group(KDG)",
+        "en": "Kuwait Developers Group(KDG)"
+      }
+    },
+    {
+      "id": 872,
+      "name": {
+        "ar": "urbanz development",
+        "en": "urbanz development"
+      }
+    },
+    {
+      "id": 873,
+      "name": {
+        "ar": "Al Saraya",
+        "en": "Al Saraya"
+      }
+    },
+    {
+      "id": 874,
+      "name": {
+        "ar": "Alrehab Heights",
+        "en": "Alrehab Heights"
+      }
+    },
+    {
+      "id": 876,
+      "name": {
+        "ar": "Zahran holding",
+        "en": "Zahran holding"
+      }
+    },
+    {
+      "id": 878,
+      "name": {
+        "ar": "أنابيا",
+        "en": "Anabiya"
+      }
+    },
+    {
+      "id": 879,
+      "name": {
+        "ar": "ISLA Developments",
+        "en": "ISLA Developments"
+      }
+    },
+    {
+      "id": 880,
+      "name": {
+        "ar": "جروساين للتطوير العقاري",
+        "en": "Grosign Development"
+      }
+    },
+    {
+      "id": 881,
+      "name": {
+        "ar": "عمران هاوس",
+        "en": "Omran House Developments"
+      }
+    },
+    {
+      "id": 882,
+      "name": {
+        "ar": "D development",
+        "en": "D development"
+      }
+    },
+    {
+      "id": 883,
+      "name": {
+        "ar": "موفن بيك",
+        "en": "Movenpick"
+      }
+    },
+    {
+      "id": 884,
+      "name": {
+        "ar": "علامات للتطوير العقاري",
+        "en": "Alamat Development"
+      }
+    },
+    {
+      "id": 885,
+      "name": {
+        "ar": "ايفرست العقارية",
+        "en": "Everst Properties"
+      }
+    },
+    {
+      "id": 887,
+      "name": {
+        "ar": "باراجون أدير",
+        "en": "Paragon Adeer"
+      }
+    },
+    {
+      "id": 888,
+      "name": {
+        "ar": "معمار الحسين للتطوير العقاري",
+        "en": "MHD"
+      }
+    },
+    {
+      "id": 889,
+      "name": {
+        "ar": "ثقة للتطوير العقاري",
+        "en": "THIQA Real Estate"
+      }
+    },
+    {
+      "id": 890,
+      "name": {
+        "ar": "بارونز كورت للرياضة والترفيه",
+        "en": "Barons Court Sports & Leisure"
+      }
+    },
+    {
+      "id": 891,
+      "name": {
+        "ar": "سكاي للاستثمارات القابضة",
+        "en": "Sky Investments Holding"
+      }
+    },
+    {
+      "id": 892,
+      "name": {
+        "ar": "جوارية للتطوير العقاري",
+        "en": "Jawaria Developments"
+      }
+    },
+    {
+      "id": 893,
+      "name": {
+        "ar": "ايدين ديفيلوبمنت",
+        "en": "Eden development"
+      }
+    },
+    {
+      "id": 894,
+      "name": {
+        "ar": "دبي للتطوير العقاري",
+        "en": "Dubai Development"
+      }
+    },
+    {
+      "id": 895,
+      "name": {
+        "ar": "الميرا",
+        "en": "Almira developments"
+      }
+    },
+    {
+      "id": 896,
+      "name": {
+        "ar": "بريفان",
+        "en": "Bervan developments"
+      }
+    },
+    {
+      "id": 897,
+      "name": {
+        "ar": "المهندس للتطوير العقاري",
+        "en": "Elmohands developments"
+      }
+    },
+    {
+      "id": 898,
+      "name": {
+        "ar": "اصول",
+        "en": "Osool development"
+      }
+    },
+    {
+      "id": 899,
+      "name": {
+        "ar": "المعادي للتنمية والتعمير",
+        "en": "Maadi Development & Reconstruction"
+      }
+    },
+    {
+      "id": 900,
+      "name": {
+        "ar": "HIDAB Properties",
+        "en": "HIDAB Properties"
+      }
+    },
+    {
+      "id": 901,
+      "name": {
+        "ar": "أثر للتطوير العمراني",
+        "en": "ATHAR Developments"
+      }
+    },
+    {
+      "id": 902,
+      "name": {
+        "ar": "ابني للتطوير العقاري",
+        "en": "Ebny Development"
+      }
+    },
+    {
+      "id": 903,
+      "name": {
+        "ar": "الاهرام للتطوير العقاري",
+        "en": "Al Ahram Real estate"
+      }
+    }
+  ],
+  "finishing_types": [
+    "semi_finished",
+    "fully_finished",
+    "not_finished",
+    "not_specified",
+    "core_and_shell",
+    "fully_furnished",
+    "fully_finished_with_ac",
+    "fully_furnished_with_ac",
+    "fully_finished_with_ac_and_kitchen_cabinets",
+    "flexi",
+    "fully_finished_with_kitchen_cabinets"
+  ],
+  "project_statuses": [
+    "available",
+    "by_request",
+    "on_hold",
+    "sold_out",
+    "launching_soon",
+    "launching"
+  ],
+  "project_types": [
+    "residential",
+    "mixed_use",
+    "commercial"
+  ],
+  "unit_type_kinds": [
+    "residential",
+    "commercial",
+    "mixed"
+  ],
+  "payment_plan_types": [
+    "equal",
+    "front_loaded",
+    "back_loaded"
+  ],
+  "resale_listing_statuses": [
+    "available",
+    "reserved",
+    "sold",
+    "off_market"
+  ],
+  "landmarks": [
+    {
+      "id": 740,
+      "area_id": 25,
+      "name": {
+        "ar": "مدرسة المستقبل",
+        "en": "Ecole de l'Avenir"
+      },
+      "category": "school"
+    },
+    {
+      "id": 752,
+      "area_id": 11,
+      "name": {
+        "ar": "بيونير للغات",
+        "en": "Poineer Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 767,
+      "area_id": 23,
+      "name": {
+        "ar": "المدرسة الألمانية الخاصة",
+        "en": "Private Deutsche Schule"
+      },
+      "category": "school"
+    },
+    {
+      "id": 770,
+      "area_id": 14,
+      "name": {
+        "en": "Beverly Hills schools"
+      },
+      "category": "school"
+    },
+    {
+      "id": 796,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الدلتا للغات",
+        "en": "Al-Delta Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 862,
+      "area_id": 16,
+      "name": {
+        "ar": "د.محمد البراغى",
+        "en": "Dr.Mohamed El baraghi"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 864,
+      "area_id": 16,
+      "name": {
+        "ar": "مركز الهادى لتعليم قيادة السيارات",
+        "en": "Al Hady center for car drive learning"
+      },
+      "category": "school"
+    },
+    {
+      "id": 877,
+      "area_id": 16,
+      "name": {
+        "ar": "مركز الحصرى الصحى",
+        "en": "AL Hosary medical department"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 918,
+      "area_id": 16,
+      "name": {
+        "ar": "الشلال",
+        "en": "El-Shalal"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 936,
+      "area_id": 70,
+      "name": {
+        "ar": "سينما لافا",
+        "en": "Cinema Lava"
+      },
+      "category": "cinema"
+    },
+    {
+      "id": 945,
+      "area_id": 59,
+      "name": {
+        "ar": "سينما جولف سيتى",
+        "en": "Golf City Cinema"
+      },
+      "category": "cinema"
+    },
+    {
+      "id": 953,
+      "area_id": 16,
+      "name": {
+        "ar": "مركز الأهرام للأشعة",
+        "en": "Al Ahram Scan"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 955,
+      "area_id": 35,
+      "name": {
+        "ar": "مدرسة ال ياسر"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 957,
+      "area_id": 16,
+      "name": {
+        "ar": "سنتر وادى الملكة",
+        "en": "Wadi El-Malika Center"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 995,
+      "area_id": 16,
+      "name": {
+        "ar": "حديقة جاردينيا",
+        "en": "Gardenia Park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 1016,
+      "area_id": 23,
+      "name": {
+        "ar": "مركز الطبيب",
+        "en": "Al Tabib Centre"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1031,
+      "area_id": 31,
+      "name": {
+        "en": "Sultan lasheen sq"
+      },
+      "category": "park"
+    },
+    {
+      "id": 1034,
+      "area_id": 58,
+      "name": {
+        "ar": "عيادة التامين الصحي بالعبور (القليوبية)"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1045,
+      "area_id": 29,
+      "name": {
+        "en": "Samir Fahmy Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1048,
+      "area_id": 25,
+      "name": {
+        "en": "The British School Al Rehab"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1068,
+      "area_id": 16,
+      "name": {
+        "ar": "المعهد التكنولوجي العالي",
+        "en": "Higher technology institute HTI"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1104,
+      "area_id": 34,
+      "name": {
+        "ar": "مول تجاري"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1127,
+      "area_id": 25,
+      "name": {
+        "en": "المركز الطبي ٢"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1148,
+      "area_id": 35,
+      "name": {
+        "ar": "بوينت 90 سينما",
+        "en": "Point 90 Cinema"
+      },
+      "category": "cinema"
+    },
+    {
+      "id": 1160,
+      "area_id": 45,
+      "name": {
+        "ar": "مدرسة الدوار"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1168,
+      "area_id": 14,
+      "name": {
+        "ar": "مدرسة مهارات سوبر جلوبال البريطانية الدولية بمصر",
+        "en": "M.S.G International British School of Egypt"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1173,
+      "area_id": 32,
+      "name": {
+        "ar": "مول ماكسيم",
+        "en": "Maxim Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1178,
+      "area_id": 28,
+      "name": {
+        "en": "UC MATH"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1188,
+      "area_id": 26,
+      "name": {
+        "ar": "اسماء بنت ابى بكر",
+        "en": "Asmaa bint Abi Bakr School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1242,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الحي الثاني الإسباني",
+        "en": "2nd district Spanish school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1290,
+      "area_id": 68,
+      "name": {
+        "en": "9D Cinema"
+      },
+      "category": "cinema"
+    },
+    {
+      "id": 1306,
+      "area_id": 45,
+      "name": {
+        "ar": "مركز 73 متر"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1313,
+      "area_id": 14,
+      "name": {
+        "en": "GERMAN VETERINARY HOSPITAL EGYPT"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1319,
+      "area_id": 49,
+      "name": {
+        "ar": "مدرسة الجولف"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1329,
+      "area_id": 14,
+      "name": {
+        "en": "Seniors Dental Clinic"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1340,
+      "area_id": 23,
+      "name": {
+        "ar": "مستشفى",
+        "en": "Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1342,
+      "area_id": 23,
+      "name": {
+        "ar": "جى اوت مول",
+        "en": "G.OUT Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1354,
+      "area_id": 63,
+      "name": {
+        "en": "Gateway International Montessori School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1371,
+      "area_id": 49,
+      "name": {
+        "ar": "معاذ ابن جبل"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1456,
+      "area_id": 41,
+      "name": {
+        "ar": "الياسمين"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1468,
+      "area_id": 23,
+      "name": {
+        "ar": "أخناتون المصرية للغات",
+        "en": "Akhnaton Egyptian Language Schools"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1540,
+      "area_id": 41,
+      "name": {
+        "ar": "مدرسة طلعت حرب الفندقية"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1542,
+      "area_id": 41,
+      "name": {
+        "ar": "مدرسة تحيا مصر الإعدادية"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1549,
+      "area_id": 40,
+      "name": {
+        "ar": "بدر بلازا مول - Badr Plaza Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1568,
+      "area_id": 45,
+      "name": {
+        "en": "Sky Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1592,
+      "area_id": 11,
+      "name": {
+        "ar": "شارع حورس"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1593,
+      "area_id": 11,
+      "name": {
+        "ar": "مدرسة الشباب والرياضة"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1704,
+      "area_id": 23,
+      "name": {
+        "en": "Canadian International School of Cairo"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1734,
+      "area_id": 23,
+      "name": {
+        "ar": "معاهد البخارى التجمع",
+        "en": "Bakhary school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1739,
+      "area_id": 23,
+      "name": {
+        "en": "Life Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1746,
+      "area_id": 45,
+      "name": {
+        "ar": "ماربيلا مول",
+        "en": "Marbella Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1748,
+      "area_id": 45,
+      "name": {
+        "en": "FUTURE MALL"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1752,
+      "area_id": 45,
+      "name": {
+        "en": "Value Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1771,
+      "area_id": 14,
+      "name": {
+        "en": "Rofayda Maternity Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1787,
+      "area_id": 63,
+      "name": {
+        "ar": "مدرسة النيل المصرية",
+        "en": "Nile Egyptian School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1789,
+      "area_id": 16,
+      "name": {
+        "ar": "زهره المدائن"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1793,
+      "area_id": 11,
+      "name": {
+        "ar": "المركز الطبى"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1853,
+      "area_id": 23,
+      "name": {
+        "en": "XS79 Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1867,
+      "area_id": 25,
+      "name": {
+        "ar": "مدرسة غرياني الدولية",
+        "en": "Gheriany International School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1923,
+      "area_id": 45,
+      "name": {
+        "ar": "معهد الشروق الابتدائي النموذجي",
+        "en": "Al Shorouq The Model Elementary Institute"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1924,
+      "area_id": 11,
+      "name": {
+        "ar": "مول 1",
+        "en": "Mall 1"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1946,
+      "area_id": 23,
+      "name": {
+        "ar": "إخناتون"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1964,
+      "area_id": 45,
+      "name": {
+        "ar": "المركز الطبى العالمى",
+        "en": "International Medical Center"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1971,
+      "area_id": 39,
+      "name": {
+        "ar": "مجموعه 122"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1976,
+      "area_id": 13,
+      "name": {
+        "ar": "مدارس النيل للغات",
+        "en": "Al Nile International School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 1990,
+      "area_id": 53,
+      "name": {
+        "ar": "مستشفى فريد حبيب"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 1995,
+      "area_id": 16,
+      "name": {
+        "ar": "دولفين لاند مول",
+        "en": "Dolphin Mall Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 1998,
+      "area_id": 31,
+      "name": {
+        "en": "The v mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2001,
+      "area_id": 41,
+      "name": {
+        "ar": "مستشفي بدر الجامعي - جامعة حلوان"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2029,
+      "area_id": 14,
+      "name": {
+        "ar": "مدرسة مارفيل"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2030,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى أكتوبر كلينيك"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2039,
+      "area_id": 45,
+      "name": {
+        "en": "TOWN CENTER MALL"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2040,
+      "area_id": 45,
+      "name": {
+        "en": "Car Parking Area"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2069,
+      "area_id": 23,
+      "name": {
+        "ar": "قيتباي الدولية"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2113,
+      "area_id": 25,
+      "name": {
+        "ar": "مدرسة"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2144,
+      "area_id": 11,
+      "name": {
+        "en": "STEM High School for Boys-6th of October"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2154,
+      "area_id": 11,
+      "name": {
+        "ar": "جامعة بادية"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2173,
+      "area_id": 45,
+      "name": {
+        "en": "Kaissar Clinic"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2174,
+      "area_id": 45,
+      "name": {
+        "ar": "معمل ألفا",
+        "en": "Alfa Labs"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2202,
+      "area_id": 45,
+      "name": {
+        "ar": "مول البوابة",
+        "en": "The Gate Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2204,
+      "area_id": 45,
+      "name": {
+        "ar": "الشروق سيتي مول ٥",
+        "en": "El-Shorouk City Mall 5"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2205,
+      "area_id": 45,
+      "name": {
+        "ar": "مون يارد مول",
+        "en": "Moon Yard Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2243,
+      "area_id": 16,
+      "name": {
+        "en": "Annex 26 | ARQA"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2244,
+      "area_id": 72,
+      "name": {
+        "en": "I Business Park | ARQA"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2251,
+      "area_id": 16,
+      "name": {
+        "ar": "مجمع البنوك"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2252,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة سمارت فيجين",
+        "en": "Smart Vision School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2253,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى كابيتال كير",
+        "en": "Capital Care Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2254,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى نيوراسبتاليا",
+        "en": "Neuro Espetalia Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2257,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى فوقية"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2297,
+      "area_id": 13,
+      "name": {
+        "ar": "مستشفى المحور",
+        "en": "Mehwar Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2322,
+      "area_id": 45,
+      "name": {
+        "ar": "كانتري مول Country Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2332,
+      "area_id": 55,
+      "name": {
+        "ar": "اليابنيه"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2334,
+      "area_id": 55,
+      "name": {
+        "ar": "احمد الشريف"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2343,
+      "area_id": 26,
+      "name": {
+        "ar": "مدرسة مجدي يعقوب",
+        "en": "Magdi Yacoub School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2344,
+      "area_id": 26,
+      "name": {
+        "ar": "مدرسة بنت الشاطئ",
+        "en": "Bint Al-Shati’ School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2361,
+      "area_id": 55,
+      "name": {
+        "ar": "مسجد النور"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2397,
+      "area_id": 43,
+      "name": {
+        "en": "El Horeya School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2398,
+      "area_id": 43,
+      "name": {
+        "en": "El Gomhoreya School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2408,
+      "area_id": 28,
+      "name": {
+        "en": "Modern American school of Egy0t 2000"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2409,
+      "area_id": 13,
+      "name": {
+        "en": "Golf Central Palm Hills"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2415,
+      "area_id": 54,
+      "name": {
+        "ar": "ريفلكت"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2425,
+      "area_id": 41,
+      "name": {
+        "ar": "مركز بدر الطبي"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2433,
+      "area_id": 55,
+      "name": {
+        "ar": "كشك"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2438,
+      "area_id": 55,
+      "name": {
+        "ar": "ممر عربيه"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2442,
+      "area_id": 61,
+      "name": {
+        "ar": "ميدان التحرير",
+        "en": "El Tahrir Square"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2445,
+      "area_id": 14,
+      "name": {
+        "ar": "مستشفى الشيخ زايد المركزي العام",
+        "en": "El-Sheikh Zayed General Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2448,
+      "area_id": 14,
+      "name": {
+        "ar": "الوجيه سنتر مول",
+        "en": "El-Wageah Center Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2456,
+      "area_id": 11,
+      "name": {
+        "ar": "ماجيك لاند",
+        "en": "Magic Land"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2458,
+      "area_id": 45,
+      "name": {
+        "ar": "الجامعة البريطانية فى مصر",
+        "en": "British University in Egypt"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2460,
+      "area_id": 16,
+      "name": {
+        "ar": "جامعة ٦ أكتوبر",
+        "en": "October 6 University"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2461,
+      "area_id": 16,
+      "name": {
+        "ar": "حديقة الحصرى",
+        "en": "Al Hosary park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2462,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى دار الفؤاد",
+        "en": "Dar Al-Fourad hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2464,
+      "area_id": 16,
+      "name": {
+        "ar": "جامعة مصر للعلوم والتكنولوجيا",
+        "en": "Misr University For Science And Technology"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2467,
+      "area_id": 45,
+      "name": {
+        "ar": "المركز الطبى العالمى",
+        "en": "International Medical Centre"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2473,
+      "area_id": 11,
+      "name": {
+        "ar": "الأكاديمية الدولية للهندسة وعلوم الأعلام",
+        "en": "International Academy for Engineering and Media Science"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2474,
+      "area_id": 11,
+      "name": {
+        "en": "El-Gedida Mine Railway"
+      },
+      "category": "rail"
+    },
+    {
+      "id": 2476,
+      "area_id": 13,
+      "name": {
+        "ar": "نادى بالم هيلز",
+        "en": "palm hills club"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2477,
+      "area_id": 14,
+      "name": {
+        "ar": "هايبر وان الشيخ زايد",
+        "en": "Hyper One"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2479,
+      "area_id": 14,
+      "name": {
+        "ar": "كلية الهندسة - جامعة القاهرة (فرع الشيخ زايد - اعدادي هندسة)",
+        "en": "Faculty of Engineering - Cairo University (Sheikh Zayed Branch)"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2480,
+      "area_id": 16,
+      "name": {
+        "ar": "رامو مول",
+        "en": "Ramo Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2481,
+      "area_id": 25,
+      "name": {
+        "en": "Al-Rihab Mall 2"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2482,
+      "area_id": 16,
+      "name": {
+        "ar": "المعهد العالي للفنون التطبيقية",
+        "en": "Higher Institute of Applied Arts"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2483,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الحي السابع الأعدادية و الثانوية",
+        "en": "7th District Preparatory and Secondary school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2484,
+      "area_id": 16,
+      "name": {
+        "ar": "مكتبة جامعة 6 أكتوبر",
+        "en": "6 October University library"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2485,
+      "area_id": 16,
+      "name": {
+        "ar": "مدارس جيل 2000 للغات",
+        "en": "Generation 2000 language school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2486,
+      "area_id": 16,
+      "name": {
+        "ar": "معهد اكتوبر العالي للهندسة والتكنولوجيا",
+        "en": "october high institute for engineering & technology"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2487,
+      "area_id": 16,
+      "name": {
+        "ar": "سنتر المدينة التجارى",
+        "en": "center El Madina"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2488,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الشاملة",
+        "en": "El Shamla school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2489,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة 6 أكتوبر الأبتدائية الجديدة",
+        "en": "6th October new elementry school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2490,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة نجيب محفوظ الأعدادية بنين",
+        "en": "Nagib Mahfouz preparatory school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2491,
+      "area_id": 16,
+      "name": {
+        "ar": "معهد 6 أكتوبر الأزهرى الأعدادى الثانوى بنين",
+        "en": "6th October Azhari Preparatory and Secondary institute (Boys only)"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2492,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة مبارك التجريبية",
+        "en": "Moubarak experimental school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2494,
+      "area_id": 16,
+      "name": {
+        "ar": "حديقه وملاهى تايجر لاند",
+        "en": "Tiger land park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2495,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة 6 أكتوبر الثانوية بنين",
+        "en": "6th October secondary school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2496,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الحي الخامس التجريبية",
+        "en": "fifth district experimental school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2497,
+      "area_id": 16,
+      "name": {
+        "ar": "مدينة الثقافة والعلوم",
+        "en": "Academy of Culture and Science"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2498,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة بدر تايجر",
+        "en": "Badr Tiger school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2503,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة على بن أبى طالب",
+        "en": "Ali Ibin aby Taleb School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2506,
+      "area_id": 41,
+      "name": {
+        "ar": "الحديقة المركزية"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2522,
+      "area_id": 25,
+      "name": {
+        "ar": "الرحاب مول 1",
+        "en": "Al Rehab Mall 1"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2524,
+      "area_id": 30,
+      "name": {
+        "en": "Hayah International Academy"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2528,
+      "area_id": 23,
+      "name": {
+        "ar": "المدرسة البريطانية",
+        "en": "British School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2532,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى 6 أكتوبر العام",
+        "en": "6th October general Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2535,
+      "area_id": 16,
+      "name": {
+        "ar": "مول كنوز النيل",
+        "en": "Kenoz El Neil mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2536,
+      "area_id": 16,
+      "name": {
+        "ar": "مدارس رويال الدولية للغات",
+        "en": "Royal International Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2537,
+      "area_id": 16,
+      "name": {
+        "ar": "مدارس النيل المصرية",
+        "en": "Nile Egyptian Schools October"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2551,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الطلائع التجريبية لغات",
+        "en": "Talaae Islamic Expermintal School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2552,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة مبارك كول",
+        "en": "Moubarak Kol school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2554,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الخليل للغات",
+        "en": "Al-Khaleel School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2555,
+      "area_id": 16,
+      "name": {
+        "ar": "سنتر اللؤلؤة",
+        "en": "Al-Lu'lu'a Centre"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2556,
+      "area_id": 16,
+      "name": {
+        "ar": "سنتر التعمير",
+        "en": "Al-Taameer Center"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2558,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الرضوي",
+        "en": "Al-Radwa School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2560,
+      "area_id": 14,
+      "name": {
+        "ar": "المدرسة البريطانية الدولية بالقاهرة",
+        "en": "British International School in Cairo"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2566,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى جامعة مصر",
+        "en": "MUST hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2570,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الفتح",
+        "en": "Al Fattah school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2577,
+      "area_id": 16,
+      "name": {
+        "ar": "جولدن مول",
+        "en": "Golden mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2578,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى الشرطة",
+        "en": "Police Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2579,
+      "area_id": 16,
+      "name": {
+        "ar": "مركز القاهرة الطبى",
+        "en": "Cairo Medical Center"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2581,
+      "area_id": 16,
+      "name": {
+        "ar": "سيتى سكيب مول",
+        "en": "Cityscape mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2582,
+      "area_id": 16,
+      "name": {
+        "ar": "أجياد مول",
+        "en": "Agyad mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2584,
+      "area_id": 16,
+      "name": {
+        "ar": "سيلا مول",
+        "en": "Silla mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2585,
+      "area_id": 16,
+      "name": {
+        "ar": "مركز د.عصام بليغ للقلب والأوعية",
+        "en": "Dr.Essam Baligh for Cardiovascular and Ultrasound Center"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2587,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة القاهرة للغات",
+        "en": "Cairo Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2588,
+      "area_id": 16,
+      "name": {
+        "ar": "أسواق رنا للجملة",
+        "en": "Ranna Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2589,
+      "area_id": 16,
+      "name": {
+        "ar": "التوحيد والنور"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2591,
+      "area_id": 16,
+      "name": {
+        "ar": "معهد الحصرى الأزهرى للغات",
+        "en": "Al Hosary Azhary Institute of Languages"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2592,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الفيصلية للبنات",
+        "en": "Al-Faisalia school for girls"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2593,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة أم المؤمنين الخاصة"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2594,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى الوادى",
+        "en": "Al Wadi hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2595,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى الصفوة",
+        "en": "Al Safwa hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2598,
+      "area_id": 16,
+      "name": {
+        "ar": "حديقة الجهاز",
+        "en": "October office park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2602,
+      "area_id": 30,
+      "name": {
+        "ar": "المدرسة الإنجليزية الحديثة بالقاهرة",
+        "en": "MES (Modern English School) Cairo"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2603,
+      "area_id": 30,
+      "name": {
+        "ar": "المدرسة الألمانية",
+        "en": "German School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2605,
+      "area_id": 68,
+      "name": {
+        "ar": "هانيميكس مول",
+        "en": "Hanimex Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2608,
+      "area_id": 68,
+      "name": {
+        "ar": "سيلفر ستار مول",
+        "en": "Silver Star Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2609,
+      "area_id": 68,
+      "name": {
+        "en": "Monaliza Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2616,
+      "area_id": 16,
+      "name": {
+        "ar": "سنتر الأردنية",
+        "en": "Al-Ordonia mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2618,
+      "area_id": 16,
+      "name": {
+        "ar": "المدرسة الصينية",
+        "en": "Chinese School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2619,
+      "area_id": 16,
+      "name": {
+        "ar": "سنترالمصطفى",
+        "en": "Al-Mostafa Shopping Center"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2620,
+      "area_id": 16,
+      "name": {
+        "ar": "سنتر النخيل 2",
+        "en": "Al-Nakhil 2"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2622,
+      "area_id": 16,
+      "name": {
+        "ar": "سنتر الربيع",
+        "en": "El-rabea Center"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2623,
+      "area_id": 16,
+      "name": {
+        "ar": "الوجيه سنتر",
+        "en": "El-Wagih Center"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2627,
+      "area_id": 16,
+      "name": {
+        "ar": "مدرسة الحى العاشر التجريبية",
+        "en": "10th district Expermintal School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2634,
+      "area_id": 30,
+      "name": {
+        "ar": "مدرسة الليسيه بلزاك الدولية",
+        "en": "Lycée International Balzac"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2638,
+      "area_id": 70,
+      "name": {
+        "ar": "ميتنج بوينت مول",
+        "en": "Meeting Point Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2639,
+      "area_id": 71,
+      "name": {
+        "ar": "جامعة المستقبل",
+        "en": "Future University in Egypt"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2642,
+      "area_id": 23,
+      "name": {
+        "ar": "سفن ستارز مول",
+        "en": "Seven Stars Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2643,
+      "area_id": 23,
+      "name": {
+        "ar": "سكاى مول",
+        "en": "Sky Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2645,
+      "area_id": 68,
+      "name": {
+        "ar": "داون تاون مول",
+        "en": "Downtown Katameya"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2648,
+      "area_id": 14,
+      "name": {
+        "ar": "أمريكانا بلازا مول",
+        "en": "Americana Plaza"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2649,
+      "area_id": 16,
+      "name": {
+        "ar": "جامعة أكتوبر للعلوم الحديثة والآداب",
+        "en": "October University for Modern Sciences and Arts"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2651,
+      "area_id": 59,
+      "name": {
+        "ar": "جولف سيتى مول العبور",
+        "en": "Golf City Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2663,
+      "area_id": 16,
+      "name": {
+        "ar": "مجمع تجارى",
+        "en": "Market"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2665,
+      "area_id": 16,
+      "name": {
+        "ar": "حديقة مدخل الشباب",
+        "en": "Youth Entance Park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2679,
+      "area_id": 16,
+      "name": {
+        "ar": "أرض ملك جامعة مصر للعلوم والتكنولوجيا",
+        "en": "MUST Land"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2696,
+      "area_id": 16,
+      "name": {
+        "ar": "العدوى مول",
+        "en": "El-Adawi Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2713,
+      "area_id": 14,
+      "name": {
+        "ar": "جالريا 40",
+        "en": "Galleria40"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2729,
+      "area_id": 35,
+      "name": {
+        "ar": "كونكورد بلازا",
+        "en": "Concord Plaza"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2734,
+      "area_id": 16,
+      "name": {
+        "ar": "جلاكسي سينما",
+        "en": "Galaxy Cinema"
+      },
+      "category": "cinema"
+    },
+    {
+      "id": 2762,
+      "area_id": 16,
+      "name": {
+        "en": "Zamzam mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2770,
+      "area_id": 24,
+      "name": {
+        "ar": "المنتجع الصحى للطب النفسى أ.د أحمد عكاشة",
+        "en": "Psychological Health Resort of Prof Dr Ahmed Okasha"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2771,
+      "area_id": 24,
+      "name": {
+        "ar": "مدرسة ليسيه كونكورديا",
+        "en": "Lycee Concordia School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2777,
+      "area_id": 67,
+      "name": {
+        "ar": "مدرسة مصر 2000",
+        "en": "Misr 2000 School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2781,
+      "area_id": 35,
+      "name": {
+        "ar": "مول بوينت 90",
+        "en": "Point 90 Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2782,
+      "area_id": 35,
+      "name": {
+        "ar": "مول جاليريا",
+        "en": "Galleria Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2785,
+      "area_id": 31,
+      "name": {
+        "ar": "مستشفى درة القاهرة",
+        "en": "Durrat Al Qahira Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2787,
+      "area_id": 31,
+      "name": {
+        "ar": "جراند نورث آفينيو مول",
+        "en": "Grand North Avenue Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2788,
+      "area_id": 31,
+      "name": {
+        "ar": "ميد آفينيو مول",
+        "en": "Mid Avenue Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2789,
+      "area_id": 31,
+      "name": {
+        "ar": "ساوث آفينيو مول",
+        "en": "South Avenue Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2802,
+      "area_id": 68,
+      "name": {
+        "en": "Katameya Plaza"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2805,
+      "area_id": 12,
+      "name": {
+        "en": "Royal Pyramids Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2808,
+      "area_id": 30,
+      "name": {
+        "ar": "مدرسة متروبوليتان الدولية",
+        "en": "Metropolitan school"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2815,
+      "area_id": 45,
+      "name": {
+        "en": "Hay el Yasmin Park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2816,
+      "area_id": 45,
+      "name": {
+        "en": "Hay el Yasmin Park 2"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2820,
+      "area_id": 39,
+      "name": {
+        "ar": "الحديقة المركزية",
+        "en": "Central Park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2837,
+      "area_id": 23,
+      "name": {
+        "ar": "مستشفى السلام الدولى",
+        "en": "As-Salam International Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2838,
+      "area_id": 14,
+      "name": {
+        "ar": "مستشفى الشيخ زايد التخصصي",
+        "en": "Sheikh Zayed Specialized Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2840,
+      "area_id": 41,
+      "name": {
+        "ar": "الجامعة المصرية الروسية",
+        "en": "Egyptian Russian University"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2842,
+      "area_id": 14,
+      "name": {
+        "ar": "جامعة القاهرة فرع الشيخ زايد",
+        "en": "Cairo University, Sheikh Zayed Branch"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2843,
+      "area_id": 14,
+      "name": {
+        "ar": "جامعة النيل",
+        "en": "Nile University"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2844,
+      "area_id": 68,
+      "name": {
+        "ar": "المستشفى الجوى التخصصى",
+        "en": "Air Force Specialised Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2846,
+      "area_id": 26,
+      "name": {
+        "en": "Cairo Modern International School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2849,
+      "area_id": 23,
+      "name": {
+        "ar": "سيلفر ستار مول",
+        "en": "Silver Star Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2851,
+      "area_id": 11,
+      "name": {
+        "ar": "معهد الأهرام العالي",
+        "en": "PHI"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2852,
+      "area_id": 39,
+      "name": {
+        "en": "Open Air Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2862,
+      "area_id": 14,
+      "name": {
+        "ar": "وست تاون هب",
+        "en": "Westown Hub SODIC"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2863,
+      "area_id": 2,
+      "name": {
+        "en": "New Capital English Schools"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2866,
+      "area_id": 73,
+      "name": {
+        "en": "German International University of Applied Sciences"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2870,
+      "area_id": 39,
+      "name": {
+        "en": "British International School of Madinaty"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2872,
+      "area_id": 39,
+      "name": {
+        "en": "Madinaty Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2876,
+      "area_id": 39,
+      "name": {
+        "ar": "سينما رينيسانس",
+        "en": "Renaissance Cinema"
+      },
+      "category": "cinema"
+    },
+    {
+      "id": 2878,
+      "area_id": 74,
+      "name": {
+        "ar": "سنتر الميسرة"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2880,
+      "area_id": 51,
+      "name": {
+        "ar": "حديقة"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2882,
+      "area_id": 14,
+      "name": {
+        "en": "4Mix Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2891,
+      "area_id": 16,
+      "name": {
+        "ar": "معهد اكتوبر العالى للهندسة والتكنولوجيا (ادرة اعمال)"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2893,
+      "area_id": 7,
+      "name": {
+        "en": "Catalan clubhouse"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2904,
+      "area_id": 11,
+      "name": {
+        "en": "Talent Language School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2905,
+      "area_id": 35,
+      "name": {
+        "ar": "ميدتاون مول",
+        "en": "Midtown Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2907,
+      "area_id": 39,
+      "name": {
+        "en": "All Seasons Park"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2915,
+      "area_id": 16,
+      "name": {
+        "en": "Melanite"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2923,
+      "area_id": 39,
+      "name": {
+        "en": "East Hub"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2925,
+      "area_id": 45,
+      "name": {
+        "en": "NIS - ElShorouk Campus"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2927,
+      "area_id": 16,
+      "name": {
+        "ar": "جريفولز ايجيبت ( المشروع القومي لمشتقات البلازما )",
+        "en": "Grifols Egypt"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2935,
+      "area_id": 11,
+      "name": {
+        "ar": "مدرسة السادات للتعليم الأساسي"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2936,
+      "area_id": 11,
+      "name": {
+        "ar": "مدرسة عبد المنعم رياض للتعليم الاساسى"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2949,
+      "area_id": 16,
+      "name": {
+        "en": "Omran Trust"
+      },
+      "category": "school"
+    },
+    {
+      "id": 2957,
+      "area_id": 16,
+      "name": {
+        "en": "Dophin Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2959,
+      "area_id": 46,
+      "name": {
+        "ar": "المشروع"
+      },
+      "category": "park"
+    },
+    {
+      "id": 2963,
+      "area_id": 16,
+      "name": {
+        "ar": "مستشفى جامعة ٦ أكتوبر",
+        "en": "October 6 University Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2964,
+      "area_id": 16,
+      "name": {
+        "ar": "جامعة ٦ أكتوبر",
+        "en": "6 of October University"
+      },
+      "category": "university"
+    },
+    {
+      "id": 2969,
+      "area_id": 29,
+      "name": {
+        "ar": "مستشفى القاهرة الجديدة",
+        "en": "New Cairo Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 2977,
+      "area_id": 25,
+      "name": {
+        "ar": "افينيو مول الرحاب",
+        "en": "Avenue Mall Al Rehab"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 2995,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 2996,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 2997,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3001,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3002,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان",
+        "en": "Monorail Wudyan"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3003,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان",
+        "en": "Monorail Wudyan"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3004,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3005,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3006,
+      "area_id": 72,
+      "name": {
+        "ar": "مونوريل وديان",
+        "en": "Monorail Wudyan"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3008,
+      "area_id": 9,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3009,
+      "area_id": 9,
+      "name": {
+        "ar": "مونوريل وديان",
+        "en": "Monorail Cairo"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3010,
+      "area_id": 73,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3011,
+      "area_id": 37,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3012,
+      "area_id": 37,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3013,
+      "area_id": 33,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3014,
+      "area_id": 33,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3015,
+      "area_id": 33,
+      "name": {
+        "ar": "مونوريل وديان"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3016,
+      "area_id": 33,
+      "name": {
+        "ar": "مونوريل",
+        "en": "Monorail Cairo"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3017,
+      "area_id": 33,
+      "name": {
+        "ar": "مونوريل",
+        "en": "Monorail Cairo"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3036,
+      "area_id": 40,
+      "name": {
+        "ar": "القطار الكهربائي الخفيف",
+        "en": "Cairo LRT"
+      },
+      "category": "rail"
+    },
+    {
+      "id": 3038,
+      "area_id": 40,
+      "name": {
+        "ar": "القطار الكهربائي الخفيف",
+        "en": "Cairo LRT"
+      },
+      "category": "rail"
+    },
+    {
+      "id": 3048,
+      "area_id": 40,
+      "name": {
+        "ar": "خط السويس",
+        "en": "Suez Line"
+      },
+      "category": "rail"
+    },
+    {
+      "id": 3049,
+      "area_id": 33,
+      "name": {
+        "ar": "مونوريل"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3050,
+      "area_id": 33,
+      "name": {
+        "ar": "مونوريل"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3051,
+      "area_id": 35,
+      "name": {
+        "ar": "مونوريل"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3052,
+      "area_id": 35,
+      "name": {
+        "ar": "مونوريل",
+        "en": "Monorail Cairo"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3053,
+      "area_id": 23,
+      "name": {
+        "ar": "مونوريل"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3054,
+      "area_id": 23,
+      "name": {
+        "ar": "مونوريل",
+        "en": "Monorail Cairo"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3055,
+      "area_id": 15,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3056,
+      "area_id": 15,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3058,
+      "area_id": 14,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3059,
+      "area_id": 14,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3062,
+      "area_id": 14,
+      "name": {
+        "ar": "West Cairo Monorail مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3064,
+      "area_id": 16,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3066,
+      "area_id": 16,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3068,
+      "area_id": 16,
+      "name": {
+        "ar": "West Cairo Monorail مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3069,
+      "area_id": 16,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3070,
+      "area_id": 16,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3072,
+      "area_id": 16,
+      "name": {
+        "ar": "West Cairo Monorail مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3073,
+      "area_id": 16,
+      "name": {
+        "ar": "West Cairo Monorail مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3075,
+      "area_id": 16,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3078,
+      "area_id": 16,
+      "name": {
+        "ar": "West Cairo Monorail مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3081,
+      "area_id": 16,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3084,
+      "area_id": 18,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3090,
+      "area_id": 18,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3106,
+      "area_id": 18,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3108,
+      "area_id": 18,
+      "name": {
+        "ar": "مونوريل غرب القاهرة"
+      },
+      "category": "monorail"
+    },
+    {
+      "id": 3130,
+      "area_id": 45,
+      "name": {
+        "ar": "خط السويس",
+        "en": "Suez Line"
+      },
+      "category": "rail"
+    },
+    {
+      "id": 3169,
+      "area_id": 14,
+      "name": {
+        "ar": "مستشفى بهية",
+        "en": "Baheya Hospital"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 3170,
+      "area_id": 11,
+      "name": {
+        "ar": "جامعة أكتوبر التكنواوجية"
+      },
+      "category": "university"
+    },
+    {
+      "id": 3193,
+      "area_id": 11,
+      "name": {
+        "ar": "مول بداية ۲"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3195,
+      "area_id": 14,
+      "name": {
+        "ar": "ذاجيت مول",
+        "en": "The Gate Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3198,
+      "area_id": 14,
+      "name": {
+        "ar": "مول كلود 5",
+        "en": "Cloud 5 Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3199,
+      "area_id": 14,
+      "name": {
+        "ar": "الستريب مول 1 (بيفيرلى)",
+        "en": "The Strip Mall 1 (Beverly Hills)"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3200,
+      "area_id": 14,
+      "name": {
+        "ar": "الستريب مول 2 (بيفيرلى)",
+        "en": "The Strip Mall 2 (Beverly Hills)"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3201,
+      "area_id": 14,
+      "name": {
+        "ar": "اسبانا بلازا مول",
+        "en": "Plaza Espana Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3202,
+      "area_id": 14,
+      "name": {
+        "ar": "مدرسة نوروش الدولية",
+        "en": "Norwich International Collage"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3204,
+      "area_id": 14,
+      "name": {
+        "ar": "مدرسه اتيرنيتى فى مصر",
+        "en": "Eternity School of Egypt"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3205,
+      "area_id": 14,
+      "name": {
+        "ar": "سنتر العتابى مول",
+        "en": "El-Ataby Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3208,
+      "area_id": 14,
+      "name": {
+        "ar": "مدرسة الشيخ زايد التجريبية (الحى 11)",
+        "en": "El-Sheikh Zayed Expermintal School (11th District)"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3210,
+      "area_id": 14,
+      "name": {
+        "ar": "أماكن مول",
+        "en": "Amakn Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3211,
+      "area_id": 14,
+      "name": {
+        "ar": "أتاب سكوير مول",
+        "en": "Etapa Square Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3215,
+      "area_id": 14,
+      "name": {
+        "ar": "مدرسة الشيخ زايد الثانوية العسكرية",
+        "en": "El-Sheikh Zayed Military Secondary School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3218,
+      "area_id": 14,
+      "name": {
+        "ar": "مول المعز",
+        "en": "El-Moaz Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3219,
+      "area_id": 14,
+      "name": {
+        "ar": "الكلية الكندية الدولية",
+        "en": "Canadian International College"
+      },
+      "category": "university"
+    },
+    {
+      "id": 3220,
+      "area_id": 14,
+      "name": {
+        "ar": "مدرسة كور ويست كولوج",
+        "en": "Core West College School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3221,
+      "area_id": 14,
+      "name": {
+        "ar": "سنتر اللؤلؤة",
+        "en": "El-Loaloah Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3223,
+      "area_id": 14,
+      "name": {
+        "ar": "سيتى سنتر مول",
+        "en": "City Center Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3225,
+      "area_id": 14,
+      "name": {
+        "ar": "كليو جاردنز مول",
+        "en": "Cleo Gardens Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3226,
+      "area_id": 14,
+      "name": {
+        "ar": "مجرة مول",
+        "en": "Magara Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3227,
+      "area_id": 14,
+      "name": {
+        "ar": "أركان بلازا مول",
+        "en": "Arkan Plaza Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3228,
+      "area_id": 14,
+      "name": {
+        "ar": "المرشدى مول",
+        "en": "El-Morshedy Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3233,
+      "area_id": 14,
+      "name": {
+        "ar": "سيتى مارك مول",
+        "en": "City Mark Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3234,
+      "area_id": 14,
+      "name": {
+        "ar": "أيه بلازا مول (مبنى 1)",
+        "en": "A-Plaza Mall (Tower A)"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3235,
+      "area_id": 14,
+      "name": {
+        "ar": "أيه بلازا مول (مبنى 2)",
+        "en": "A-Plaza Mall (Tower B)"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3236,
+      "area_id": 14,
+      "name": {
+        "ar": "أيه بلازا مول (مبنى 3)",
+        "en": "A-Plaza Mall (Tower C)"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3240,
+      "area_id": 14,
+      "name": {
+        "ar": "باس مول",
+        "en": "Pace Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3241,
+      "area_id": 14,
+      "name": {
+        "ar": "أتيريم مول",
+        "en": "Atrium Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3242,
+      "area_id": 14,
+      "name": {
+        "ar": "حياة مول",
+        "en": "Hayah Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3243,
+      "area_id": 14,
+      "name": {
+        "ar": "سنتر فيلى مول",
+        "en": "Centre Ville Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3244,
+      "area_id": 14,
+      "name": {
+        "ar": "بلازا 34 مول",
+        "en": "Plaza 34 Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3245,
+      "area_id": 14,
+      "name": {
+        "ar": "سنترو زايد مول",
+        "en": "Centro Zayed Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3246,
+      "area_id": 14,
+      "name": {
+        "ar": "أكزيت 14 مول",
+        "en": "Exit 14 Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3247,
+      "area_id": 14,
+      "name": {
+        "ar": "رتزى بلازا مول",
+        "en": "Ritzy Plaza Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3248,
+      "area_id": 14,
+      "name": {
+        "ar": "أجورا مول",
+        "en": "ِAgora Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3249,
+      "area_id": 14,
+      "name": {
+        "ar": "المعهد القومى للأورام",
+        "en": "National Cancer Institute"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 3253,
+      "area_id": 14,
+      "name": {
+        "ar": "زايد بلازا مول",
+        "en": "Zayed Plaza Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3256,
+      "area_id": 14,
+      "name": {
+        "ar": "مول المهندس",
+        "en": "El-Mohandes Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3257,
+      "area_id": 14,
+      "name": {
+        "ar": "مودرن مول",
+        "en": "Modern Mall"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3258,
+      "area_id": 24,
+      "name": {
+        "ar": "حديقة مسجد الودود",
+        "en": "Masjid Al-Wudud Park"
+      },
+      "category": "park"
+    },
+    {
+      "id": 3266,
+      "area_id": 24,
+      "name": {
+        "en": "Platfour"
+      },
+      "category": "mall"
+    },
+    {
+      "id": 3268,
+      "area_id": 24,
+      "name": {
+        "ar": "مستشفى د/ جمال أبو العزايم للطب النفسي وعلاج الإدمان"
+      },
+      "category": "hospital"
+    },
+    {
+      "id": 3269,
+      "area_id": 24,
+      "name": {
+        "en": "Tajan"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3280,
+      "area_id": 26,
+      "name": {
+        "en": "Higher Institute Of Marketing, Commerce & Information Systems"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3294,
+      "area_id": 2,
+      "name": {
+        "en": "Newcastle International School"
+      },
+      "category": "school"
+    },
+    {
+      "id": 3295,
+      "area_id": 16,
+      "name": {
+        "ar": "حدبقه الفيروز 1"
+      },
+      "category": "park"
+    },
+    {
+      "id": 3296,
+      "area_id": 16,
+      "name": {
+        "ar": "حدبقه الفيروز 2"
+      },
+      "category": "park"
+    }
+  ]
+}

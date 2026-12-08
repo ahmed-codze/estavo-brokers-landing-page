@@ -536,6 +536,26 @@
                 }
               }
             }
+          },
+          "finishing_type": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "semi_finished",
+              "fully_finished",
+              "not_finished",
+              "not_specified",
+              "core_and_shell",
+              "fully_furnished",
+              "fully_finished_with_ac",
+              "fully_furnished_with_ac",
+              "fully_finished_with_ac_and_kitchen_cabinets",
+              "flexi",
+              "fully_finished_with_kitchen_cabinets",
+              null
+            ]
           }
         },
         "required": [

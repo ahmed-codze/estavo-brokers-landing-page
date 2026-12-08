@@ -23,3 +23,10 @@ ${sections.map(s=>`<section class="doc-section" id="${s.id}" aria-labelledby="he
 html = html.replace(/(href="\/documentation\/downloads\/)([^"?]+\.json)(")/g,
  (_, prefix, name, suffix) => `${prefix}${name}?v=${hash('downloads/' + name)}${suffix}`);
 fs.writeFileSync(path.join(root, 'documentation/index.html'), html);
+
+// Keep the Swagger explorer on the same content-versioned contract as the guide.
+const swaggerInit = path.join(root, 'documentation/swagger/init.js');
+const initSource = fs.readFileSync(swaggerInit, 'utf8').replace(/complete\.openapi\.json\?v=[^']+/, 'complete.openapi.json?v=' + hash('downloads/complete.openapi.json'));
+fs.writeFileSync(swaggerInit, initSource);
+const swaggerPage = path.join(root, 'documentation/swagger/index.html');
+fs.writeFileSync(swaggerPage, fs.readFileSync(swaggerPage, 'utf8').replace(/src="\.\/init\.js(?:\?v=[^"]+)?"/, 'src="./init.js?v=' + hash('swagger/init.js') + '"'));

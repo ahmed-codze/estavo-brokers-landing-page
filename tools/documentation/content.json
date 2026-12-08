@@ -27,7 +27,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: imported resale unit → attached photos → EGP quote → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Primary inventory is sync-only. Chatbot developer searches use the same first 10 projects in the assigned cities. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
+        "html": "<h3>Choose an implementation path</h3><ul><li><a href=\"#inventory\">Inventory pull</a>: backend credentials → hourly sync → pages → atomic local reconciliation.</li><li><a href=\"#inventory-push\">Inventory push</a>: authenticated receiver → idempotent delivery → acknowledged revisions.</li><li><a href=\"#leads\">CRM</a>: workspace → customer → lead → viewing → acknowledged business outcome.</li><li><a href=\"#analytics\">Analytics</a>: website registration → public tracking configuration → consent → direct PostHog capture.</li><li><a href=\"#media\">AI media</a>: imported resale unit → attached photos → EGP quote → asynchronous job → outputs.</li></ul><h3>Real sandbox, small fixed allowances</h3><p>Ask Estavo for a separate sandbox integration. It uses the real API and real AI: <strong>10 successful chatbot replies, 2 photo-enhancement images, 2 furnished images and 2 tour images</strong>. Each inventory feed exposes one fixed page of at most 10 records. Allowances never renew, cannot be topped up, and are shared across keys, websites and workspaces. The quotas count images, not batches; a two-image job uses both available images. Active reservations count; failed/cancelled media jobs release their allowance. Primary inventory is sync-only. Sandbox inventory shows the same first 10 projects. Sandbox websites must use the sandbox analytics environment.</p><p>Sandbox identity is immutable. Create a separate production integration to launch; do not reuse sandbox credentials. <code>GET /sandbox/usage</code> returns the fixed limits and remaining chat credits. Permission toggles still apply. No simulated success or fake AI output is returned.</p>"
       }
     ]
   },
@@ -116,7 +116,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Production IP restrictions and rotation</h3><p>New production integrations require an allowlist of your servers’ public outbound IPv4/IPv6 addresses before API access. Estavo administrators manage the list. Existing production accounts migrate when their addresses are configured. Sandbox does not support IP restrictions. When ready for production, supply all outbound addresses, including failover servers.</p><p>Request replacement credentials from Estavo. Administrators can rotate credentials with immediate revocation or an agreed overlap of up to 24 hours. Replace the secret in your backend, verify access, then revoke the previous credential. Never send credentials by email.</p>"
+        "html": "<h3>Production IP restrictions and rotation</h3><p>Production access requires your servers’ public outbound IPv4/IPv6 addresses. Sandbox does not support IP restrictions. When ready for production, supply all outbound addresses, including failover servers.</p><p>Request replacement credentials from Estavo. Administrators can rotate credentials with immediate revocation or an agreed overlap of up to 24 hours. Replace the secret in your backend, verify access, then revoke the previous credential. Never send credentials by email.</p>"
       }
     ]
   },
@@ -141,6 +141,814 @@
         "type": "code",
         "label": "Update a lead · PATCH /leads/{lead_id}",
         "text": "{\n  \"revision\": 1,\n  \"status\": \"contacted\"\n}"
+      }
+    ]
+  },
+  {
+    "id": "master-data",
+    "title": "Master data & status codes",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Use these reference IDs and exact enum codes when mapping inventory. <a href=\"/documentation/downloads/master-data.json\" download>Download all master data (JSON)</a>: cities, areas, developers, unit types, amenities, landmarks, finishing types and supported statuses. This dated snapshot is for implementation reference; refresh changing IDs through the API feeds. An empty or null value is not an extra enum option.</p>"
+      },
+      {
+        "type": "table",
+        "label": "Reference lists and refresh endpoints",
+        "head": [
+          "Master list",
+          "Refresh endpoint",
+          "Notes"
+        ],
+        "rows": [
+          [
+            "Cities",
+            "GET /references/cities",
+            "id and translated name"
+          ],
+          [
+            "Areas",
+            "GET /references/areas",
+            "id, city_id and translated name"
+          ],
+          [
+            "Unit types",
+            "GET /references/unit-types",
+            "id, translated name, slug and kind"
+          ],
+          [
+            "Amenities",
+            "GET /references/amenities",
+            "id and translated name"
+          ],
+          [
+            "Developers",
+            "GET /catalog/developers",
+            "Requires a catalogue sync; id and translated name. Push uses developer_id."
+          ],
+          [
+            "Landmarks",
+            "Download master-data.json",
+            "Active landmarks referenced by public project snapshots; used by nearby_locations[].landmark_id."
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Cities · snapshot 8 December 2026",
+        "head": [
+          "ID",
+          "English name",
+          "Arabic name"
+        ],
+        "rows": [
+          [
+            1,
+            "New Cairo",
+            "القاهرة الجديدة"
+          ],
+          [
+            2,
+            "The New Capital",
+            "العاصمة الجديدة"
+          ],
+          [
+            3,
+            "El Mostakbal City",
+            "مدينة المستقبل"
+          ],
+          [
+            4,
+            "El Shorouk City",
+            "مدينة الشروق"
+          ],
+          [
+            5,
+            "6th of October",
+            "السادس من أكتوبر"
+          ],
+          [
+            6,
+            "North Coast",
+            "الساحل الشمالي"
+          ],
+          [
+            7,
+            "Ain Sokhna",
+            "العين السخنة"
+          ],
+          [
+            8,
+            "El Obour City",
+            "مدينة العبور"
+          ],
+          [
+            9,
+            "Badr City",
+            "مدينة بدر"
+          ],
+          [
+            18,
+            "Maadi",
+            "المعادي"
+          ],
+          [
+            19,
+            "Somabay",
+            "سوما باي"
+          ],
+          [
+            22,
+            "Mokattam",
+            "المقطم"
+          ],
+          [
+            23,
+            "Ras Sudr",
+            "رأس سدر"
+          ],
+          [
+            25,
+            "Alexandria",
+            "الإسكندرية"
+          ],
+          [
+            31,
+            "Nasr City",
+            "مدينة نصر"
+          ],
+          [
+            33,
+            "Heliopolis",
+            "مصر الجديدة"
+          ],
+          [
+            35,
+            "New Heliopolis",
+            "هليوبوليس الجديدة"
+          ],
+          [
+            36,
+            "Downtown",
+            "وسط البلد"
+          ],
+          [
+            38,
+            "Old Cairo",
+            "مصر القديمة"
+          ],
+          [
+            42,
+            "Ras El Bar",
+            "رأس البر"
+          ],
+          [
+            43,
+            "Sadat City",
+            "مدينة السادات"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Unit types · snapshot 8 December 2026",
+        "head": [
+          "ID",
+          "English name",
+          "Arabic name"
+        ],
+        "rows": [
+          [
+            1,
+            "Ground Apartment",
+            "شقة دور ارضي"
+          ],
+          [
+            2,
+            "Typical Apartment",
+            "شقة دور علوي"
+          ],
+          [
+            3,
+            "Ground Duplex",
+            "دوبلكس ارضي"
+          ],
+          [
+            4,
+            "Penthouse",
+            "بنتهاوس"
+          ],
+          [
+            5,
+            "Typical Duplex",
+            "دوبلكس دور علوي"
+          ],
+          [
+            6,
+            "Standalone Villa",
+            "فيلا مستقلة"
+          ],
+          [
+            7,
+            "Town House Corner",
+            "تاون هاوس كورنر"
+          ],
+          [
+            8,
+            "Town House Middle",
+            "تاون هاوس ميدل"
+          ],
+          [
+            9,
+            "Twinhouse",
+            "توين هاوس"
+          ],
+          [
+            10,
+            "Ground Challet",
+            "شاليه دور ارضي"
+          ],
+          [
+            11,
+            "Typical Challet",
+            "شاليه دور علوي"
+          ],
+          [
+            12,
+            "Ground Hotels Apartment",
+            "شقة فندقية دور ارضي"
+          ],
+          [
+            13,
+            "Typical Hotels Apartment",
+            "شقة فندقية دور علوي"
+          ],
+          [
+            14,
+            "Ground Service Apartment",
+            "شقة فندقية دور أرضي"
+          ],
+          [
+            15,
+            "Typical Service Apartment",
+            "شقة فندقية دور علوي"
+          ],
+          [
+            101,
+            "Ground Retail",
+            "تجاري دور ارضي"
+          ],
+          [
+            102,
+            "Typical Retail",
+            "تجاري دور علوي"
+          ],
+          [
+            103,
+            "Office",
+            "مكتب"
+          ],
+          [
+            104,
+            "Pharmacy",
+            "صيدلية"
+          ],
+          [
+            105,
+            "Clinic",
+            "عيادة"
+          ],
+          [
+            106,
+            "Laboratory",
+            "معمل"
+          ],
+          [
+            111,
+            "Service Penthouse",
+            "سيرفس بنتهاوس"
+          ],
+          [
+            140,
+            "Studio",
+            "استوديو"
+          ],
+          [
+            144,
+            "Loft",
+            "لوفت"
+          ],
+          [
+            147,
+            "Family House",
+            "فاميلي هاوس"
+          ],
+          [
+            148,
+            "Cabin",
+            "كابين"
+          ],
+          [
+            150,
+            "Building",
+            "مبني"
+          ],
+          [
+            153,
+            "s villa",
+            "إس فيلا"
+          ],
+          [
+            154,
+            "triplex",
+            "تريبلكس"
+          ],
+          [
+            157,
+            "townhouse quatro",
+            "تاون هاوس كواترو"
+          ],
+          [
+            158,
+            "condo",
+            "كوندو"
+          ],
+          [
+            164,
+            "One Story Villa",
+            "ون ستوري فيلا"
+          ],
+          [
+            169,
+            "Shop",
+            "محل"
+          ],
+          [
+            177,
+            "Fourplex",
+            "فوربلكس"
+          ],
+          [
+            178,
+            "Lake House",
+            "منزل على البحيرة"
+          ],
+          [
+            180,
+            "Service Studio",
+            "استوديو فندقي"
+          ],
+          [
+            181,
+            "Service Chalet",
+            "شاليه فندقي"
+          ],
+          [
+            182,
+            "Branded Apartment",
+            "شقة بعلامة تجارية"
+          ],
+          [
+            183,
+            "I Villa",
+            "آي فيلا"
+          ],
+          [
+            185,
+            "I Villa Roof",
+            "آي فيلا روف"
+          ],
+          [
+            187,
+            "Palace",
+            "قصر"
+          ],
+          [
+            188,
+            "I Villa Garden",
+            "آي فيلا جاردن"
+          ],
+          [
+            189,
+            "Garden Millennial",
+            "جاردن ميلينيال"
+          ],
+          [
+            190,
+            "Millennial",
+            "ميلينيال"
+          ],
+          [
+            191,
+            "Beachfront Apt",
+            "شقة على الشاطئ"
+          ],
+          [
+            192,
+            "Iv Beach House",
+            "آي فيلا بيتش هاوس"
+          ],
+          [
+            193,
+            "Apartment 360",
+            "شقة 360"
+          ],
+          [
+            194,
+            "Beachfront Apt 360",
+            "شقة على الشاطئ 360"
+          ],
+          [
+            196,
+            "Hotel Rooms",
+            "غرف فندقية"
+          ],
+          [
+            197,
+            "Beach House",
+            "منزل شاطئي"
+          ],
+          [
+            198,
+            "Basement",
+            "بدروم"
+          ],
+          [
+            199,
+            "Z Villa",
+            "زد فيلا"
+          ],
+          [
+            200,
+            "Gym",
+            "جيم"
+          ],
+          [
+            201,
+            "Sky Villa",
+            "سكاي فيلا"
+          ],
+          [
+            202,
+            "Bank",
+            "بنك"
+          ],
+          [
+            203,
+            "F&B",
+            "F&B"
+          ],
+          [
+            204,
+            "Warehouse",
+            "مخزن"
+          ],
+          [
+            205,
+            "Roof",
+            "روف"
+          ],
+          [
+            206,
+            "Medical Facility",
+            "منشأة طبية"
+          ],
+          [
+            207,
+            "Commercial Building",
+            "مبنى تجاري"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Amenities · snapshot 8 December 2026",
+        "head": [
+          "ID",
+          "English name",
+          "Arabic name"
+        ],
+        "rows": [
+          [
+            1,
+            "Gated Community",
+            "كمبوند مغلق"
+          ],
+          [
+            2,
+            "24/7 Security",
+            "حراسة 24 ساعة"
+          ],
+          [
+            3,
+            "CCTV Surveillance",
+            "كاميرات مراقبة"
+          ],
+          [
+            4,
+            "Commercial Area",
+            "منطقة تجارية"
+          ],
+          [
+            5,
+            "Supermarket",
+            "سوبر ماركت"
+          ],
+          [
+            6,
+            "Pharmacy",
+            "صيدلية"
+          ],
+          [
+            7,
+            "Cafes & Restaurants",
+            "كافيهات ومطاعم"
+          ],
+          [
+            8,
+            "Green Areas",
+            "مساحات خضراء"
+          ],
+          [
+            9,
+            "Walking Tracks",
+            "مسارات مشي وجري"
+          ],
+          [
+            10,
+            "Water Features",
+            "بحيرات / نوافير"
+          ],
+          [
+            11,
+            "Kids Play Area",
+            "منطقة ألعاب أطفال"
+          ],
+          [
+            12,
+            "Clubhouse",
+            "كلوب هاوس"
+          ],
+          [
+            13,
+            "Swimming Pools",
+            "حمامات سباحة"
+          ],
+          [
+            14,
+            "Gym",
+            "جيم"
+          ],
+          [
+            15,
+            "Sports Courts",
+            "ملاعب رياضية"
+          ],
+          [
+            16,
+            "Mosque",
+            "مسجد"
+          ],
+          [
+            17,
+            "Parking",
+            "جراجات"
+          ],
+          [
+            19,
+            "Business Hub",
+            "مركز أعمال"
+          ],
+          [
+            22,
+            "Barbecue Area",
+            "منطقة شواء"
+          ],
+          [
+            23,
+            "Bicycle Lanes",
+            "مسارات دراجات"
+          ],
+          [
+            24,
+            "Electric Car Charging Units",
+            "وحدات شحن السيارات الكهربائية"
+          ],
+          [
+            26,
+            "Concierge",
+            "خدمة كونسيرج"
+          ],
+          [
+            27,
+            "Disability Support",
+            "دعم ذوي الإعاقة"
+          ],
+          [
+            33,
+            "Medical Center",
+            "مركز طبي"
+          ],
+          [
+            37,
+            "Schools",
+            "مدارس"
+          ],
+          [
+            39,
+            "Spa",
+            "سبا"
+          ],
+          [
+            40,
+            "Sports Clubs",
+            "أندية رياضية"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Finishing types",
+        "head": [
+          "Code",
+          "Label"
+        ],
+        "rows": [
+          [
+            "semi_finished",
+            "Semi finished"
+          ],
+          [
+            "fully_finished",
+            "Fully finished"
+          ],
+          [
+            "not_finished",
+            "Not finished"
+          ],
+          [
+            "not_specified",
+            "Not specified"
+          ],
+          [
+            "core_and_shell",
+            "Core and shell"
+          ],
+          [
+            "fully_furnished",
+            "Fully furnished"
+          ],
+          [
+            "fully_finished_with_ac",
+            "Fully finished with ac"
+          ],
+          [
+            "fully_furnished_with_ac",
+            "Fully furnished with ac"
+          ],
+          [
+            "fully_finished_with_ac_and_kitchen_cabinets",
+            "Fully finished with ac and kitchen cabinets"
+          ],
+          [
+            "flexi",
+            "Flexi"
+          ],
+          [
+            "fully_finished_with_kitchen_cabinets",
+            "Fully finished with kitchen cabinets"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Project statuses",
+        "head": [
+          "Code",
+          "Label"
+        ],
+        "rows": [
+          [
+            "available",
+            "Available"
+          ],
+          [
+            "by_request",
+            "By request"
+          ],
+          [
+            "on_hold",
+            "On hold"
+          ],
+          [
+            "sold_out",
+            "Sold out"
+          ],
+          [
+            "launching_soon",
+            "Launching soon"
+          ],
+          [
+            "launching",
+            "Launching"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Project types",
+        "head": [
+          "Code",
+          "Label"
+        ],
+        "rows": [
+          [
+            "residential",
+            "Residential"
+          ],
+          [
+            "mixed_use",
+            "Mixed use"
+          ],
+          [
+            "commercial",
+            "Commercial"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Unit-type kinds",
+        "head": [
+          "Code",
+          "Label"
+        ],
+        "rows": [
+          [
+            "residential",
+            "Residential"
+          ],
+          [
+            "commercial",
+            "Commercial"
+          ],
+          [
+            "mixed",
+            "Mixed"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Payment-plan types",
+        "head": [
+          "Code",
+          "Label"
+        ],
+        "rows": [
+          [
+            "equal",
+            "Equal"
+          ],
+          [
+            "front_loaded",
+            "Front loaded"
+          ],
+          [
+            "back_loaded",
+            "Back loaded"
+          ]
+        ]
+      },
+      {
+        "type": "table",
+        "label": "Resale listing statuses",
+        "head": [
+          "Code",
+          "Label"
+        ],
+        "rows": [
+          [
+            "available",
+            "Available"
+          ],
+          [
+            "reserved",
+            "Reserved"
+          ],
+          [
+            "sold",
+            "Sold"
+          ],
+          [
+            "off_market",
+            "Off market"
+          ]
+        ]
+      },
+      {
+        "type": "html",
+        "html": "<p>Project <code>status</code> uses the project-status codes above. Only <code>available</code> allows active primary unit purchase options. <code>is_active</code> and <code>is_available</code> are booleans, not status strings. <code>deleted: true</code> is a removal/tombstone. Resale listing statuses apply to resale intake; they are not primary project statuses. Sold and off_market resale listings are not publicly listed.</p><p>Finishing codes are the canonical values used by resale <code>finishing_options[].finishing_type</code> and push v6 <code>finishing_type</code>. The compatibility push <code>finishing</code> field can contain a receiver-specific mapped value. Reference IDs must remain numeric IDs; do not map records by translated labels. Full area and developer lists are included in the downloadable JSON.</p>"
       }
     ]
   },
@@ -223,11 +1031,7 @@
       },
       {
         "type": "html",
-        "html": "<h3>Primary inventory city scope</h3><p>Estavo assigns the cities your integration may access. The same city boundary applies to inventory sync, live primary-unit results and chatbot developer searches. A request filter may narrow that scope but cannot expand it. Read <code>primary_inventory_scope.city_ids</code> in the wizard profile; <code>null</code> means all permitted cities.</p><p>Test mode exposes a fixed set of at most the first 10 projects by ID within the assigned cities. When only one city is selected, all test projects are from that city. The project cap also applies to units and chatbot results; changing filters or pagination cannot reveal more projects. Refresh the profile and perform a new full sync after Estavo changes city access. Reconcile your local inventory against that authorized snapshot.</p>"
-      },
-      {
-        "type": "html",
-        "html": "<h3>Delivery choices and data questions</h3><p>Primary inventory is synchronization only: there are no public v1 primary search, budget-search or single-unit lookup endpoints. Earlier /primary/* documentation is superseded. Use catalogue IDs and your local synchronized database for searches and detail pages. Pull, push or both can be enabled; pull is recommended for initial integration because you control retries, reconciliation and the hourly refresh. Push requires a separately configured receiver and agreed activation schedule.</p><p>Project records expose is_active, is_available and status. Unit models represent marketed configurations, not individual apartments or guaranteed stock. The pull unit feed contains eligible published purchase options; it does not expose a separate sold_out flag per model. Apply project tombstones (deleted=true), deactivations and availability changes. With retained snapshot runs, /catalog/unit-changes returns removed unit IDs as deleted=true. Replace local data atomically after a complete full sync; never infer a deletion from a failed or partial download.</p><p>Pull reference and project names are translation maps, with Arabic and English where available; project/developer descriptions are translated where supplied. Missing translations are not a promise of bilingual content. Push v6 uses its documented translated name/description maps alongside English compatibility fields. Its generic partner contract replaces the old customer-specific title without changing schema version 6.</p><p>Published Estavo updates are available in the next successful sync. You can begin one full catalogue sync every hour. This does not guarantee a one-hour delay from a developer’s original price change: source verification and publication happen before export. There is no promised developer-to-publication SLA.</p><p>Coverage varies by city, area and assigned scope. Ask Estavo for a dated coverage breakdown showing distinct developers, projects, unit-type categories and unit models separately. Sandbox exposes a fixed set of at most ten projects from assigned cities, shared with chatbot developer inventory; it is not the full coverage report.</p><p>Commercial scope, pricing and usage rights are provided in the Estavo offer and finalized in the signed contract. Technical access alone does not grant redistribution or wider reuse rights.</p>"
+        "html": "<h3>Delivery choices and data questions</h3><p>Primary inventory is synchronization only: there are no public v1 primary search, budget-search or single-unit lookup endpoints. Earlier /primary/* documentation is superseded. Use catalogue IDs and your local synchronized database for searches and detail pages. Pull, push or both can be enabled; pull is recommended for initial integration because you control retries, reconciliation and the hourly refresh. Push requires a separately configured receiver and agreed activation schedule.</p><p>Project records expose is_active, is_available and status. Unit models represent marketed configurations, not individual apartments or guaranteed stock. The pull unit feed contains eligible published purchase options; it does not expose a separate sold_out flag per model. Apply project tombstones (deleted=true), deactivations and availability changes. With retained snapshot runs, /catalog/unit-changes returns removed unit IDs as deleted=true. Replace local data atomically after a complete full sync; never infer a deletion from a failed or partial download.</p><p>Pull reference and project names are translation maps, with Arabic and English where available; project/developer descriptions are translated where supplied. Missing translations are not a promise of bilingual content. Push v6 uses its documented translated name/description maps alongside English compatibility fields. Its generic partner contract replaces the old customer-specific title without changing schema version 6.</p><p>Published Estavo updates are available in the next successful sync. You can begin one full catalogue sync every hour. This does not guarantee a one-hour delay from a developer’s original price change: source verification and publication happen before export. There is no promised developer-to-publication SLA.</p><p>Coverage varies by city, area and assigned scope. Ask Estavo for a dated coverage breakdown showing distinct developers, projects, unit-type categories and unit models separately. Sandbox exposes the same first 10 projects, shared with chatbot developer inventory; it is not the full coverage report.</p><p>Commercial scope, pricing and usage rights are provided in the Estavo offer and finalized in the signed contract. Technical access alone does not grant redistribution or wider reuse rights.</p>"
       },
       {
         "type": "table",

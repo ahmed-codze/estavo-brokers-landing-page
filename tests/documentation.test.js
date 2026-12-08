@@ -13,7 +13,7 @@ test('partner documentation never instructs readers to use Estavo staff tools',(
  assert.match(d.querySelector('#errors').textContent,/request_id/);
  dom.window.close();
 });
-test('documentation links resolve and references contain no live credentials',()=>{const dom=page();const d=dom.window.document;for(const a of d.querySelectorAll('a[href^="#"]'))assert.ok(d.querySelector(a.getAttribute('href').split('?')[0]),a.href);assert.equal(d.querySelectorAll('.doc-section').length,21);assert.equal(d.querySelector('meta[name="robots"]').content,'noindex,nofollow');for(const a of d.querySelectorAll('[download][href^="/documentation/"]'))assert.ok(fs.existsSync(path.join(__dirname,'..',a.getAttribute('href').split('?')[0])));assert.doesNotMatch(html,/phc_[A-Za-z0-9]{15,}|phx_[A-Za-z0-9]+|estavo_[a-f0-9]{64}/);assert.match(d.body.textContent,/3,600 seconds/);assert.match(d.body.textContent,/finishing_options/);assert.match(d.body.textContent,/directly to PostHog/);});
+test('documentation links resolve and references contain no live credentials',()=>{const dom=page();const d=dom.window.document;for(const a of d.querySelectorAll('a[href^="#"]'))assert.ok(d.querySelector(a.getAttribute('href').split('?')[0]),a.href);assert.equal(d.querySelectorAll('.doc-section').length,require('../tools/documentation/content.json').length);assert.equal(d.querySelector('meta[name="robots"]').content,'noindex,nofollow');for(const a of d.querySelectorAll('[download][href^="/documentation/"]'))assert.ok(fs.existsSync(path.join(__dirname,'..',a.getAttribute('href').split('?')[0])));assert.doesNotMatch(html,/phc_[A-Za-z0-9]{15,}|phx_[A-Za-z0-9]+|estavo_[a-f0-9]{64}/);assert.match(d.body.textContent,/3,600 seconds/);assert.match(d.body.textContent,/finishing_options/);assert.match(d.body.textContent,/directly to PostHog/);});
 test('search finds endpoints, handles no results and renders search as text',()=>{const dom=page();const d=dom.window.document;const input=d.querySelector('#docs-search');input.value='/analytics/configuration';input.dispatchEvent(new dom.window.Event('input'));assert.ok(d.querySelectorAll('#search-results a').length>=1);assert.match(d.querySelector('#search-results').textContent,/Direct PostHog/);input.value='<img src=x onerror=alert(1)>';input.dispatchEvent(new dom.window.Event('input'));assert.equal(d.querySelector('#search-results').hidden,true);assert.match(d.querySelector('#search-status').textContent,/No matching/);input.value='';input.dispatchEvent(new dom.window.Event('input'));assert.equal(d.querySelector('#search-status').textContent,'');dom.window.close();});
 test('copy controls copy exact displayed code and provide failure recovery',async()=>{const dom=page();const d=dom.window.document;let copied;Object.defineProperty(dom.window.navigator,'clipboard',{value:{writeText:async text=>{copied=text;}}});const b=d.querySelector('[data-copy]');b.click();await new Promise(r=>setImmediate(r));assert.equal(copied,d.getElementById(b.dataset.copy).textContent);assert.match(d.querySelector('#copy-status').textContent,/Example copied/);dom.window.navigator.clipboard.writeText=async()=>{throw Error('Denied');};b.click();await new Promise(r=>setImmediate(r));assert.match(d.querySelector('#copy-status').textContent,/copy it manually/);dom.window.close();});
 test('downloaded API additions and resale schema are valid JSON contracts',()=>{for(const name of ['platform.openapi.json','complete.openapi.json','resale.schema.json','inventory-push.schema.json']){const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads',name),'utf8'));assert.ok(data.openapi||data.$schema);}const schema=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads/resale.schema.json'),'utf8'));assert.match(JSON.stringify(schema),/finishing_options/);});
@@ -34,5 +34,21 @@ test('media guidance selects owned resale units, accepts custom styles and quote
   assert.equal(quote.properties.style.enum,undefined);assert.equal(quote.properties.styles.maxItems,10);
   assert.equal(spec.paths['/uploads'],undefined);assert.ok(spec.components.schemas.ServiceJob.required.includes('max_amount_egp'));
  }
+ dom.window.close();
+});
+
+test('master data provides reference IDs and enum codes without sandbox city rules',()=>{
+ const data=JSON.parse(fs.readFileSync(path.join(__dirname,'../documentation/downloads/master-data.json'),'utf8'));
+ for(const key of ['cities','areas','unit_types','amenities','developers']){
+  assert.ok(data[key].length>0,key);
+  for(const row of data[key])assert.equal(typeof row.id,'number');
+ }
+ assert.ok(data.finishing_types.includes('fully_finished'));
+ assert.ok(data.project_statuses.includes('sold_out'));
+ assert.deepEqual(data.resale_listing_statuses,['available','reserved','sold','off_market']);
+ const dom=page();const doc=dom.window.document;
+ assert.ok(doc.querySelector('#master-data'));
+ assert.match(doc.querySelector('#quick-start').textContent,/first 10 projects/);
+ assert.doesNotMatch(doc.body.textContent,/assigned cities|within these cities|city boundary|Primary inventory city scope|existing production accounts migrate/i);
  dom.window.close();
 });
