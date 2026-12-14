@@ -1396,6 +1396,89 @@
     ]
   },
   {
+    "id": "crm",
+    "title": "CRM integration",
+    "blocks": [
+      {
+        "type": "html",
+        "html": "<p>Add Estavo property tools to your existing CRM using the same integration account, setup ID, backend credentials and wizard. Enable <code>crm</code> and the existing capabilities needed by each workflow. Use stable namespaced external IDs such as <code>8x:lead:123</code>; an 8X-specific API or UI extension is not assumed. The CRM adapter implements its own lead-page actions, timeline and agent task delivery.</p>"
+      },
+      {
+        "type": "table",
+        "label": "CRM workflows and permissions",
+        "head": [
+          "Workflow",
+          "Implementation",
+          "Required capabilities"
+        ],
+        "rows": [
+          [
+            "Lead matching",
+            "Store structured requirements on a lead, then GET /crm/leads/{id}/matches. Render match_reasons with each permitted property card.",
+            "crm, leads and primary_inventory or resale_search"
+          ],
+          [
+            "Payment comparison",
+            "POST /crm/leads/{id}/compare with 1–10 property references. Show total EGP price, down payment and installment figures where available.",
+            "crm, leads and permission for each property source"
+          ],
+          [
+            "Branded proposals",
+            "Create and publish /proposals, poll rendering, then record a proposal activity on the lead timeline. Published terms are immutable snapshots.",
+            "crm, leads, proposals and property permissions"
+          ],
+          [
+            "Resale publishing",
+            "Send complete /resale snapshots using stable crm_listing_id, event_id and increasing revisions. Render acknowledgement, validation errors and withdrawal status in the CRM.",
+            "resale_intake"
+          ],
+          [
+            "Lead-context assistant",
+            "POST /crm/leads/{id}/assistant with a stable client_message_id. Pass conversation_id on subsequent turns. Structured requirements provide customer context; do not send private contact data in the message.",
+            "crm, leads, chatbot and inventory permissions"
+          ],
+          [
+            "Follow-up tasks",
+            "Create agent tasks or enable create_followup with lead_id on a saved search. Poll task lists and /events; mirror changes to the CRM using stable IDs.",
+            "crm, leads, saved_searches; business_events for the change feed"
+          ],
+          [
+            "Website activity timeline",
+            "Record consented, identified website activity against the lead, with website_id and opaque visitor_id. Capture browser analytics directly in PostHog under the analytics guide.",
+            "crm, leads, analytics"
+          ]
+        ]
+      },
+      {
+        "type": "code",
+        "label": "Lead requirements · add to POST /leads or PATCH /leads/{id}",
+        "text": "{\n  \"external_id\": \"8x:lead:123\",\n  \"customer_id\": \"<customer_uuid>\",\n  \"requirements\": {\n    \"city_id\": 1,\n    \"area_id\": 1,\n    \"unit_type_id\": 1,\n    \"max_price\": 15000000,\n    \"min_bedrooms\": 3,\n    \"down_payment\": 3000000,\n    \"monthly_budget\": 60000\n  }\n}"
+      },
+      {
+        "type": "html",
+        "html": "<h3>First release</h3><ol><li>Map the CRM customer and lead to Estavo records within the correct workspace. Load valid location and unit-type IDs from reference feeds.</li><li>Add Find matching properties and Compare payment plans actions to the CRM lead page. Matching is bounded and permission scoped; it never changes the customer’s pipeline stage.</li><li>Create an Arabic or English branded proposal from selected property references, publish it, poll until published, and attach its share URL and PDF through the CRM adapter.</li><li>For resale, synchronize only selected listings, surface validation failures and acknowledgements, and withdraw sold or removed stock with newer revisions.</li></ol><h3>Next workflows</h3><ol><li>Add a lead-context assistant using the structured requirements and account-scoped conversation IDs. Successful chatbot turns consume the existing chatbot credits; retry the same message ID and text after timeouts.</li><li>Connect saved searches to leads and enable follow-up creation. Matching runs hourly. The first run establishes a baseline; later changes create tasks. Won or lost leads are excluded. Mirror durable agent tasks and mark them completed or cancelled with the current revision.</li><li>Link consented website activity to an identified lead. Keep contact details and free text out of PostHog. The website_id and visitor_id must match the lead’s existing website and attribution. This is a partner-supplied activity receipt, not a query of raw browsing history. A visitor ID alone is not proof of customer identity; the CRM adapter establishes that link.</li></ol>"
+      },
+      {
+        "type": "code",
+        "label": "Compare properties · POST /crm/leads/{id}/compare",
+        "text": "{\n  \"properties\": [\n    {\n      \"source\": \"primary\",\n      \"id\": 123,\n      \"payment_plan_id\": 456\n    },\n    {\n      \"source\": \"resale\",\n      \"id\": 789\n    }\n  ]\n}"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Matching and payment terms</h3><p>Primary matching uses the existing affordability calculation when both down_payment and monthly_budget are present; city_id is required. These amounts are targets with an approximately ±20% search band, not strict ceilings. Display actual figures and <code>match_reasons.within_budget</code>, including false values. A down-payment or monthly target alone does not activate affordability matching. Resale matching uses total price and property criteria and does not apply primary installment calculations.</p><p>Primary comparisons include <code>payment_schedule</code>: duration_months, down_payment_pct, discount_pct, bulks, installments_start_after and installments_start_after_delivery. Cash purchases have nullable schedule fields. Do not infer resale installment terms. Comparisons are captured snapshots: retrying the same Idempotency-Key returns the original result, while a deliberate refresh uses a new key. Prices and availability must be revalidated before an offer.</p>"
+      },
+      {
+        "type": "code",
+        "label": "Agent task · POST /crm/leads/{id}/tasks",
+        "text": "{\n  \"external_id\": \"8x:task:123\",\n  \"title\": \"Follow up on the property shortlist\",\n  \"due_at\": \"2027-01-15T10:00:00Z\",\n  \"assigned_agent\": \"8x:agent:7\"\n}"
+      },
+      {
+        "type": "html",
+        "html": "<h3>Wizard implementation checklist</h3><p>Refresh the setup profile and fetch this guide plus the scoped platform contract through the existing wizard/MCP. Implement only enabled workflows using the CRM’s current backend, persistence, UI and scheduler. Generate empty credential placeholders, mocked tests and the existing implementation report. Test cross-workspace denial, duplicate writes, stale revisions, missing consent, rate limits and failed proposal rendering. Configure real CRM credentials and API/UI extension points privately after implementation.</p><p>Use backend-only credentials, normal Idempotency-Key UUIDs on platform writes and current revisions on updates. All monetary amounts are EGP. Recheck current price and availability before an offer; exported models and proposals do not reserve stock. No buyer messages or outbound webhooks are introduced. Polling and the CRM adapter deliver agent tasks. Primary catalogue import remains hourly and sync-only; CRM matching is an enabled lead workflow, not a replacement bulk export.</p>"
+      }
+    ]
+  },
+  {
     "id": "leads",
     "title": "Leads & viewings",
     "blocks": [

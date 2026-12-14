@@ -72,3 +72,18 @@ test('current contracts define responses, writes, binary downloads and required 
  assert.ok(push.required.includes('delivery_revision'));assert.ok(push.required.includes('batch_id'));
  assert.ok(push.properties.projects.items.oneOf.some(s=>s.properties?.deleted?.const===true));
 });
+
+
+test('CRM section is searchable, linked, and follows the existing wizard and permission model',()=>{
+ const dom=page();const d=dom.window.document;
+ const crm=d.querySelector('#crm');assert.ok(crm);
+ assert.ok(d.querySelector('nav a[href="#crm"]'));
+ for(const feature of ['Lead matching','Payment comparison','Branded proposals','Resale publishing','Lead-context assistant','Follow-up tasks','Website activity timeline'])assert.match(crm.textContent,new RegExp(feature));
+ assert.match(crm.textContent,/same integration account, setup ID, backend credentials and wizard/);
+ assert.match(crm.textContent,/No buyer messages or outbound webhooks/);
+ assert.match(crm.textContent,/visitor ID alone is not proof/);
+ const search=d.querySelector('#docs-search');search.value='/crm/leads';search.dispatchEvent(new dom.window.Event('input'));
+ assert.match(d.querySelector('#search-results').textContent,/CRM integration/);
+ for(const code of crm.querySelectorAll('pre code'))assert.doesNotThrow(()=>JSON.parse(code.textContent));
+ dom.window.close();
+});
